@@ -1,6 +1,6 @@
 {
-  "exported_at": "2026-11-28T20:23:42Z",
-  "total_tests": 396,
+  "exported_at": "2026-11-29T07:45:23Z",
+  "total_tests": 399,
   "fields": [
     "id",
     "name",
@@ -6166,6 +6166,54 @@
       "source": "auto-scan 2026-11-27",
       "date": "2026-11-27",
       "url": "10.5281/zenodo.24606556"
+    },
+    {
+      "id": "",
+      "name": "Zenodo: Search records and data-extraction sheet for \"IoT ",
+      "domain": "scouting",
+      "D": 0.3391,
+      "r2": 0.9076,
+      "verdict": "D_LT_1",
+      "model_verdict": "S2_LOSES",
+      "delta_aicc": 9.94,
+      "best_alt": "BIEXP",
+      "model_note": "S2 loses to BIEXP (ΔAICc=9.94). S2+dust decomposition: D1=0.6346, D2=0.9136, R²=0.9242, AICc=-398.79. S2+dust does not beat BIEXP. Needs investigation.",
+      "narrative": "D_eff=0.3391, R²=0.9076. D_eff=0.339 < 1 (probe-scale effective parameter). Interference: single-scale S2 insufficient, BIEXP absorbs overlapping processes (ΔAICc=9.94). Not \"S2 false\" — additional structure detected.",
+      "source": "auto-scan 2026-11-29",
+      "date": "2026-11-29",
+      "url": "10.5281/zenodo.24645285"
+    },
+    {
+      "id": "",
+      "name": "Zenodo: Search records and data-extraction sheet for \"IoT ",
+      "domain": "scouting",
+      "D": 9.999,
+      "r2": 0.8388,
+      "verdict": "D_GT_1",
+      "model_verdict": "S2_LOSES",
+      "delta_aicc": 2.22,
+      "best_alt": "EXP",
+      "model_note": "S2 loses to EXP (ΔAICc=2.22).",
+      "narrative": "D_eff=9.9990, R²=0.8388. D_eff=9.999 > 1 (probe-scale effective parameter). Interference: single-scale S2 insufficient, EXP absorbs overlapping processes (ΔAICc=2.22). Not \"S2 false\" — additional structure detected.",
+      "source": "auto-scan 2026-11-29",
+      "date": "2026-11-29",
+      "url": "10.5281/zenodo.24645285"
+    },
+    {
+      "id": "",
+      "name": "Zenodo: Search records and data-extraction sheet for \"IoT ",
+      "domain": "scouting",
+      "D": 0.3185,
+      "r2": 0.8333,
+      "verdict": "D_LT_1",
+      "model_verdict": "S2_LOSES",
+      "delta_aicc": 65.84,
+      "best_alt": "BIEXP",
+      "model_note": "S2 loses to BIEXP (ΔAICc=65.84). S2+dust decomposition: D1=0.2261, D2=1.0927, R²=0.8815, AICc=-1351.68. S2+dust does not beat BIEXP. Needs investigation.",
+      "narrative": "D_eff=0.3185, R²=0.8333. D_eff=0.319 < 1 (probe-scale effective parameter). Interference: single-scale S2 insufficient, BIEXP absorbs overlapping processes (ΔAICc=65.84). Not \"S2 false\" — additional structure detected.",
+      "source": "auto-scan 2026-11-29",
+      "date": "2026-11-29",
+      "url": "10.5281/zenodo.24645285"
     }
   ]
 }
