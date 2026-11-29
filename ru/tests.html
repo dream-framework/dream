@@ -275,7 +275,7 @@
 </div>
 
 <script>
-const LAST_REFRESH = "29 Nov 2026 02:45 EST";
+const LAST_REFRESH = "29 Nov 2026 15:48 EST";
 /* ============================================================================
    D.R.E.A.M — Данные реестра тестов
    ----------------------------------------------------------------------------
@@ -697,6 +697,7 @@ const TESTS = [
   ,{id:"",name:"Zenodo: Search records and data-extraction sheet for \"IoT ",domain:"scouting",D:0.3391,r2:0.9076,verdict:"D_LT_1",model_verdict:"S2_LOSES",delta_aicc:9.9400,best_alt:"BIEXP",model_note:"S2 loses to BIEXP (ΔAICc=9.94). S2+dust decomposition: D1=0.6346, D2=0.9136, R²=0.9242, AICc=-398.79. S2+dust does not beat BIEXP. Needs investigation.",narrative:"D_eff=0.3391, R²=0.9076. D_eff=0.339 < 1 (эффективный параметр масштаба зонда). Интерференция: одномасштабная S2 недостаточна, BIEXP поглощает перекрывающиеся процессы (ΔAICc=9.94). Не \"S2 ложна\" — обнаружена дополнительная структура.",source:"auto-scan 2026-11-29",date:"2026-11-29",url:"10.5281/zenodo.24645285",image:null}
   ,{id:"",name:"Zenodo: Search records and data-extraction sheet for \"IoT ",domain:"scouting",D:9.9990,r2:0.8388,verdict:"D_GT_1",model_verdict:"S2_LOSES",delta_aicc:2.2200,best_alt:"EXP",model_note:"S2 loses to EXP (ΔAICc=2.22).",narrative:"D_eff=9.9990, R²=0.8388. D_eff=9.999 > 1 (эффективный параметр масштаба зонда). Интерференция: одномасштабная S2 недостаточна, EXP поглощает перекрывающиеся процессы (ΔAICc=2.22). Не \"S2 ложна\" — обнаружена дополнительная структура.",source:"auto-scan 2026-11-29",date:"2026-11-29",url:"10.5281/zenodo.24645285",image:null}
   ,{id:"",name:"Zenodo: Search records and data-extraction sheet for \"IoT ",domain:"scouting",D:0.3185,r2:0.8333,verdict:"D_LT_1",model_verdict:"S2_LOSES",delta_aicc:65.8400,best_alt:"BIEXP",model_note:"S2 loses to BIEXP (ΔAICc=65.84). S2+dust decomposition: D1=0.2261, D2=1.0927, R²=0.8815, AICc=-1351.68. S2+dust does not beat BIEXP. Needs investigation.",narrative:"D_eff=0.3185, R²=0.8333. D_eff=0.319 < 1 (эффективный параметр масштаба зонда). Интерференция: одномасштабная S2 недостаточна, BIEXP поглощает перекрывающиеся процессы (ΔAICc=65.84). Не \"S2 ложна\" — обнаружена дополнительная структура.",source:"auto-scan 2026-11-29",date:"2026-11-29",url:"10.5281/zenodo.24645285",image:null}
+  ,{id:"",name:"Zenodo: Label timing corrections for the Expanded Groove M",domain:"scouting",D:1.8695,r2:0.9565,verdict:"D_GT_1",model_verdict:"S2_LOSES",delta_aicc:196.1500,best_alt:"S2_DUST",model_note:"S2 loses to S2_DUST (ΔAICc=196.15).",narrative:"D_eff=1.8695, R²=0.9565. D_eff=1.869 > 1 (эффективный параметр масштаба зонда). Интерференция: одномасштабная S2 недостаточна, S2_DUST поглощает перекрывающиеся процессы (ΔAICc=196.15). Не \"S2 ложна\" — обнаружена дополнительная структура.",source:"auto-scan 2026-11-29",date:"2026-11-29",url:"10.5281/zenodo.24662153",image:null}
 
 ];
 
@@ -982,33 +983,33 @@ document.addEventListener('DOMContentLoaded', () => {
 // META-S2: Display canonical values from server-side computation
 // ═══════════════════════════════════════════════════════════════
 const META_S2_SNAPSHOT = {
-  "n": 355,
-  "d_mle": 1.6214,
-  "lam_mle": 1.4049,
+  "n": 356,
+  "d_mle": 1.624,
+  "lam_mle": 1.4069,
   "ks_p": 0.0,
   "ks_p_lilliefors": 0.0002,
-  "ks_stat_obs": 0.1237,
-  "ks_boot_mean": 0.0332,
-  "ks_boot_95": 0.0478,
-  "d_direct": 2.0615,
-  "r2_direct": 0.9786,
-  "d_linear": 1.615,
-  "r2_linear": 0.9688,
+  "ks_stat_obs": 0.1235,
+  "ks_boot_mean": 0.0331,
+  "ks_boot_95": 0.0471,
+  "d_direct": 2.0625,
+  "r2_direct": 0.9789,
+  "d_linear": 1.6159,
+  "r2_linear": 0.9689,
   "natural": 113,
-  "extraction": 242,
-  "mean": 1.2582,
-  "median": 1.2301,
-  "total": 399,
-  "compared": 383,
+  "extraction": 243,
+  "mean": 1.2599,
+  "median": 1.234,
+  "total": 400,
+  "compared": 384,
   "noise": 9,
   "rejected": 0,
-  "ad_stat": 4.9788,
+  "ad_stat": 4.958,
   "delta_aic_weibull": 0.0,
-  "delta_aic_gamma": 3.56,
-  "delta_aic_lognormal": 56.75,
-  "silverman_p": 0.69,
+  "delta_aic_gamma": 3.79,
+  "delta_aic_lognormal": 57.46,
+  "silverman_p": 0.705,
   "boot_lo": 1.06,
-  "boot_hi": 1.715,
+  "boot_hi": 1.718,
   "date": "2026-11-29"
 };
 

@@ -1,6 +1,6 @@
 {
-  "exported_at": "2026-11-29T07:45:23Z",
-  "total_tests": 399,
+  "exported_at": "2026-11-29T20:48:30Z",
+  "total_tests": 400,
   "fields": [
     "id",
     "name",
@@ -6214,6 +6214,22 @@
       "source": "auto-scan 2026-11-29",
       "date": "2026-11-29",
       "url": "10.5281/zenodo.24645285"
+    },
+    {
+      "id": "",
+      "name": "Zenodo: Label timing corrections for the Expanded Groove M",
+      "domain": "scouting",
+      "D": 1.8695,
+      "r2": 0.9565,
+      "verdict": "D_GT_1",
+      "model_verdict": "S2_LOSES",
+      "delta_aicc": 196.15,
+      "best_alt": "S2_DUST",
+      "model_note": "S2 loses to S2_DUST (ΔAICc=196.15).",
+      "narrative": "D_eff=1.8695, R²=0.9565. D_eff=1.869 > 1 (эффективный параметр масштаба зонда). Интерференция: одномасштабная S2 недостаточна, S2_DUST поглощает перекрывающиеся процессы (ΔAICc=196.15). Не \"S2 ложна\" — обнаружена дополнительная структура.",
+      "source": "auto-scan 2026-11-29",
+      "date": "2026-11-29",
+      "url": "10.5281/zenodo.24662153"
     }
   ]
 }
