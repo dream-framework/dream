@@ -27,370 +27,1392 @@ if ('serviceWorker' in navigator) {
 }
 </script>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Math Forge — Mathematician Track · D.R.E.A.M</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'unsafe-inline'; img-src data: 'self'; connect-src https://api.groq.com; base-uri 'none'; form-action 'none'">
+<title>Math Forge · A course in derivations · D.R.E.A.M</title>
 <link rel="apple-touch-icon" href="/dream/apple-touch-icon.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/dream/apple-touch-icon.png">
 <link rel="icon" type="image/png" href="/dream/img/favicon.png">
 <link rel="icon" type="image/svg+xml" href="/dream/img/icon.svg">
 <meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="DREAM Math Forge">
-<meta name="theme-color" content="#071018">
-<meta name="description" content="Math Forge — mathematician track: definition → theorem → proof → counterexample → visual → test → proof reconstruction. A proof-oriented spine from logic to DREAM.">
+<meta name="theme-color" content="#f6f7f1">
+<meta name="description" content="Math Forge — a course in derivations. Seven units from geometry to a DREAM capstone: build, observe, derive, apply, retrieve. An interactive proof-and-exercise lab in the spirit of a working mathematician's notebook.">
 <script>
-window.MathJax={tex:{inlineMath:[['\\(','\\)'],['$','$']],displayMath:[['\\[','\\]'],['$$','$$']],processEscapes:true},svg:{fontCache:'global'}};
+window.MathJax={startup:{typeset:false},tex:{packages:['base','ams'],inlineMath:[['\\(','\\)'],['$','$']],displayMath:[['\\[','\\]'],['$$','$$']],processEscapes:true},svg:{fontCache:'local'}};
 </script>
-<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js"></script>
 <style>
-:root{--bg:#071018;--panel:#0c1824;--ink:#eff8ff;--muted:#9eb3c5;--line:#294257;--cyan:#6edcff;--gold:#ffd77a;--green:#81e2aa;--violet:#bca3ff;--red:#ff9a9a;--fs:clamp(11px,1.35vh,15px);--sm:clamp(10px,1.15vh,13px);--xs:clamp(9px,1vh,11px)}
-*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:radial-gradient(circle at 10% 0%,rgba(110,220,255,.07),transparent 28%),var(--bg);color:var(--ink);font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;font-size:var(--fs)}
-button,input,textarea{font:inherit}.app{height:100dvh;padding:8px;display:grid;grid-template-rows:auto minmax(0,1fr);gap:8px;max-width:1800px;margin:auto;overflow:hidden}.top{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:42px}.brand{display:flex;align-items:center;gap:9px}.logo{width:38px;height:38px;border-radius:11px;border:1px solid #35536d;display:grid;place-items:center;background:linear-gradient(145deg,rgba(110,220,255,.19),rgba(188,163,255,.14));font-weight:900}.brand h1{font-size:clamp(16px,2vh,20px);margin:0}.brand p{font-size:var(--xs);color:var(--muted);margin:2px 0 0}.topright{display:flex;gap:6px;align-items:center}.btn{border:1px solid #2c465d;background:#0c1b29;color:var(--ink);border-radius:8px;padding:6px 9px;cursor:pointer;font-size:var(--sm)}.btn.primary{background:#16364e;border-color:#3b7fa5}.btn:disabled{opacity:.35;cursor:not-allowed}.progress{font-size:var(--xs);color:#b5c7d6}.layout{min-height:0;display:grid;grid-template-columns:minmax(330px,36vw) minmax(0,1fr);gap:8px;overflow:hidden}.card{background:linear-gradient(180deg,rgba(15,30,46,.95),rgba(8,21,33,.97));border:1px solid #223a4f;border-radius:14px;box-shadow:0 15px 45px rgba(0,0,0,.28);min-height:0;min-width:0}.left{display:grid;grid-template-rows:auto auto minmax(0,1fr) auto;overflow:hidden}.lessonhead{padding:10px 11px 8px;border-bottom:1px solid #233b50}.eyebrow{font-size:var(--xs);text-transform:uppercase;letter-spacing:.1em;color:#8fb5cf}.lessonhead h2{font-size:clamp(18px,2.2vh,24px);margin:3px 0 2px;line-height:1.07}.lessonhead p{font-size:var(--xs);margin:0;color:#9eb3c5}.tabs{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid #22394d}.tab{border:0;border-right:1px solid #22394d;background:#0b1825;color:#9db2c4;padding:7px 3px;font-size:var(--xs);cursor:pointer}.tab.active{background:#143048;color:#fff}.theory{min-height:0;overflow:hidden;padding:11px;display:grid;grid-template-rows:auto minmax(0,1fr);gap:7px}.formula{border:1px solid #35576f;background:#07141f;border-radius:10px;padding:8px;min-height:42px;display:flex;align-items:center;justify-content:center;overflow:hidden}.formula mjx-container{font-size:.94em!important}.formula mjx-container svg{width:auto!important;height:auto!important;max-width:100%!important;background:transparent!important}.theorytext{font-size:clamp(12px,1.55vh,17px);line-height:1.52;color:#e8f1f8;font-weight:540;overflow:auto;padding-right:4px}
-.theorytext .lessonPara{margin:0 0 .72em}
-.theorytext .lessonBullet{margin:.18em 0 .18em 1.15em}
-.theorytext .lessonHeading{font-weight:800;color:#fff;margin:.82em 0 .36em;font-size:1.03em}
-.theorytext mjx-container{max-width:100%;font-size:.94em!important;line-height:1.15}
-.theorytext mjx-container[display="true"]{margin:.42em 0!important;padding:.08em .05em;overflow:hidden;font-size:.93em!important}
-.theorytext mjx-container svg{width:auto!important;height:auto!important;max-width:100%!important;display:inline!important;background:transparent!important}.nav{padding:7px 10px;border-top:1px solid #22394d;display:flex;align-items:center;justify-content:space-between;gap:6px}.right{display:grid;grid-template-rows:minmax(250px,1fr) auto auto;gap:7px;overflow:hidden}.visual{position:relative;overflow:hidden}.visualtop{position:absolute;z-index:2;left:8px;right:8px;top:8px;display:flex;justify-content:space-between;align-items:center;gap:8px}.visualtitle{background:rgba(7,16,24,.84);border:1px solid #36546b;border-radius:999px;padding:5px 8px;font-size:var(--xs);color:#d7e7f2}.sceneControl{display:flex;gap:5px;align-items:center;background:rgba(7,16,24,.84);border:1px solid #36546b;border-radius:999px;padding:4px 7px;font-size:var(--xs)}.sceneControl input{width:140px;accent-color:#78ddff}#viz{width:100%;height:100%;display:block;background:#07111a}.gate{padding:8px;display:grid;grid-template-columns:1fr 1fr;gap:8px}.quiz,.prooflab{border:1px solid #2d485e;background:#091723;border-radius:10px;padding:8px;min-width:0}.quiz h3,.prooflab h3{font-size:var(--xs);text-transform:uppercase;letter-spacing:.08em;color:#9ac7dc;margin:0 0 4px}.q{font-size:var(--sm);line-height:1.3;margin-bottom:6px}.answers{display:grid;grid-template-columns:1fr 1fr;gap:4px}.ans,.stepbtn{border:1px solid #2b465b;background:#0c1b29;color:#e9f3fa;border-radius:7px;padding:5px 6px;cursor:pointer;font-size:var(--xs);text-align:left}.ans.good,.stepbtn.good{border-color:#4d8a68;background:rgba(129,226,170,.08)}.ans.bad{border-color:#8a5558;background:rgba(255,154,154,.07)}.feedback{font-size:var(--xs);min-height:1.2em;margin-top:4px;color:#9eb3c5}.feedback.good{color:var(--green)}.proofsteps{display:flex;gap:4px;flex-wrap:wrap}.proofseq{font-size:var(--xs);color:#cbd9e5;margin-top:5px;min-height:1.3em}.actions{display:flex;gap:5px;margin-top:5px}
-.ai select{height:36px;background:#07141f;border:1px solid #2f4c62;border-radius:8px;color:#eef7ff;padding:4px 6px;font-size:var(--xs)}
-.ai textarea{resize:none;height:36px;background:#07141f;border:1px solid #2f4c62;border-radius:8px;color:#eef7ff;padding:6px 8px;font-size:var(--xs)}
 
-.groqDot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#6d7f8e;margin-right:4px;vertical-align:middle}
-.groqDot.ok{background:#81e2aa}.groqDot.bad{background:#ff9a9a}
+:root{color-scheme:light;--ink:#172e2c;--muted:#506761;--paper:#f6f7f1;--white:#fff;--line:#d9e0d6;--green:#155a48;--pale:#e9f1e9;--amber:#8a4c21;--rust:#a64331}
+*{box-sizing:border-box}html,body{height:100%;margin:0;overflow:hidden}
+body{font:16px/1.45 "Segoe UI",system-ui,sans-serif;color:var(--ink);background:var(--paper)}
+button,input,select,textarea{font:inherit;color:inherit}button,input,select,textarea{border:1px solid var(--line);border-radius:8px;background:white;padding:.48rem .72rem}
+button{cursor:pointer;font-weight:600}button:hover:not(:disabled){border-color:var(--green);background:var(--pale)}
+button:disabled{opacity:.46;cursor:default}button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid #267b64;outline-offset:2px}
+.primary{background:var(--green);border-color:var(--green);color:white}.primary:hover:not(:disabled){background:#104737}
+.app{height:100dvh;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr) auto;padding:0 clamp(16px,4vw,65px);max-width:1660px;margin:auto}
+header,.topline,.steps,footer,.scene-controls,.buttons,.dialog-head,.tutor-pages{display:flex;align-items:center;gap:.55rem}
+header{justify-content:space-between;border-bottom:1px solid var(--line);min-height:64px}
+.brand{font:700 26px/1 Georgia,serif;letter-spacing:-.04em;white-space:nowrap}.brand span{color:var(--rust)}
+.topline{justify-content:space-between;padding:1.05rem 0 .7rem}.unit{margin:0;color:var(--green);font-size:.84rem;font-weight:700;letter-spacing:.045em;text-transform:uppercase}.counter{color:var(--muted);font-size:.9rem}
+main{min-height:0;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(12px,2.5vw,38px);padding-bottom:.5rem}
+.scene,.work{min-height:0;min-width:0;border:1px solid var(--line);border-radius:16px}
+.scene{display:flex;flex-direction:column;padding:clamp(12px,2vw,28px);background:#edf3ec;margin:0}
+.scene figcaption{font-weight:700}.scene svg{width:100%;height:100%;min-height:0;flex:1;display:block}
+.scene-controls{flex-wrap:wrap;justify-content:center}.scene-controls label{display:flex;align-items:center;gap:8px}.scene-controls input[type=range]{accent-color:var(--green);padding:0;width:clamp(65px,12vw,140px)}
+.readout{min-height:2.1em;text-align:center;margin:.25em 0 0;color:#36554b;font-size:.93em}
+.guide-step[aria-pressed=true],#show-me[aria-pressed=true]{background:var(--pale);border-color:var(--green)}
+.scene.task .readout{font-weight:600}
+#guide-done{display:none}
+.work{position:relative;background:white;padding:clamp(12px,2.2vw,32px);display:flex;flex-direction:column}
+.steps{gap:4px;margin-bottom:.6rem;flex-wrap:wrap}.steps button{padding:.32rem .47rem;font-size:.82rem}.steps [aria-current=step]{color:white;background:var(--green);border-color:var(--green)}
+h1,h2,p{margin:0}h1{font:700 clamp(1.65rem,3vw,3rem)/1.04 Georgia,serif;letter-spacing:-.04em;margin:.18rem 0 .46rem}
+h2{font:700 1.5rem Georgia,serif}.kind{color:var(--amber);font-weight:700;font-size:.84rem}.lesson-copy{margin:.45rem 0 .7rem;line-height:1.5}
+.pager-inline{margin-top:auto;min-height:0}.pager-inline button{margin-bottom:.3rem}
+.exercise{border-top:1px solid var(--line);padding-top:.52rem;display:grid;gap:.35rem}.exercise strong{font-size:.96rem}
+#fields{display:flex;flex-wrap:wrap;gap:.45rem}#fields label{display:grid;gap:2px;font-size:.82rem;font-weight:600}#fields input{width:8rem;max-width:100%}#fields input[aria-invalid=true]{border-color:var(--rust)}#fields input[aria-invalid=false]{border-color:var(--green)}
+.feedback{min-height:1.3em;color:var(--muted);font-size:.9em;line-height:1.32}.feedback[data-error=true]{color:#8e322b}.hint{font-size:.88em;color:var(--amber);line-height:1.32}.hint:empty{display:none}
+footer{min-height:60px;justify-content:space-between}footer p{font-size:.85rem;color:var(--muted);text-align:center}footer .buttons{flex-shrink:0}
+mjx-container{font-size:96%!important}mjx-container[display=true]{margin:.35em 0!important;max-width:100%}mjx-container svg{max-width:100%;height:auto}
+dialog{border:1px solid var(--line);border-radius:16px;color:var(--ink);background:white;padding:20px;width:min(620px,94vw);max-height:95dvh;overflow:hidden}
+dialog::backdrop{background:#132b27a6}.dialog-head{justify-content:space-between;margin-bottom:.65rem}.dialog-body{display:grid;gap:.65rem}.dialog-body label{display:grid;gap:4px}.dialog-body p,.dialog-body li{font-size:.92rem}
+.dialog-body a{color:var(--green)}.dialog-body textarea{width:100%;height:4em;resize:none}.small{color:var(--muted);font-size:.88rem}.map-item{display:flex;justify-content:space-between;text-align:left;width:100%;gap:8px}.map-item span:last-child{font-size:.84rem;color:var(--muted);white-space:nowrap}
+#tutor-output{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.35;min-height:5.4em}
+.pane-tabs{display:none}.copy-controls{display:flex;gap:.4rem;align-items:center}.copy-controls span{font-size:.78rem;white-space:nowrap}
+#copy-panel{min-height:0;display:flex;flex-direction:column}.pager-inline{margin-top:0}
+#tutor-settings label input,#tutor-settings label select{min-width:0;width:100%}
+#reply-view{display:grid;gap:.5rem}
+@media(max-height:780px){.topline{padding:.5rem 0}.app header{min-height:49px}footer{min-height:47px}.work,.scene{padding:12px 17px}h1{font-size:clamp(1.48rem,2.65vw,2.45rem)}.lesson-copy{margin:.3rem 0 .5rem}.steps{margin-bottom:.3rem}}
+@media(max-height:690px){.work{font-size:.91rem}.steps button,.exercise button{padding:.27rem .43rem}.exercise{gap:.2rem}.scene{padding:10px}.readout{margin:0}#fields input{padding:.26rem .45rem}}
+@media(max-width:840px) and (min-width:620px){.app{padding:0 12px}main{gap:10px;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr)}.work,.scene{padding:10px}#fields input{width:6rem}}
+@media(max-width:760px),(max-height:560px){
+  .pane-tabs{display:flex;gap:4px;margin:.25rem 0 .42rem}
+  .pane-tabs button{font-size:.83rem;padding:.28rem .53rem}
+  .pane-tabs [aria-pressed=true]{border-color:var(--green);background:var(--pale);color:#124733}
+  .app{padding-left:max(10px,env(safe-area-inset-left));padding-right:max(10px,env(safe-area-inset-right))}
+  .app header{min-height:44px}
+  header .buttons{gap:4px}header button{white-space:nowrap}
+  header button,footer button{padding:.37rem .52rem;font-size:.83rem}
+  .brand{font-size:22px}
+  .topline{padding:.35rem 0}.unit,.counter{font-size:.72rem}
+  main{padding:0;gap:7px}.work,.scene{padding:8px 10px;border-radius:12px}
+  .work{font-size:.92rem}.steps{margin:0;gap:3px}.steps button{font-size:.72rem;padding:.23rem .37rem}
+  .lesson-copy{margin:.2rem 0 .3rem}.copy-controls button{font-size:.78rem;padding:.22rem .4rem}
+  h1{font-size:clamp(1.35rem,4.9vw,1.95rem);margin:.06rem 0 .12rem}.kind{font-size:.76rem}
+  .exercise{padding-top:.3rem}.exercise strong{font-size:.89rem}
+  .feedback,.hint{display:none}
+  #fields{gap:.3rem;flex-wrap:nowrap}#fields label{width:min(32%,9rem);line-height:1.15;font-size:.75rem}
+  #fields input{width:100%;font-size:16px;min-height:27px}
+  .readout{font-size:.78rem;line-height:1.18;min-height:1.3em}
+  .scene-controls{gap:5px;font-size:.76rem}.scene-controls button{font-size:.76rem;padding:.22rem .38rem}
+  .scene-controls input[type=range]{width:clamp(42px,11vw,88px)}
+  .scene figcaption{font-size:.81rem;line-height:1.12}
+  footer{min-height:42px;padding-bottom:env(safe-area-inset-bottom)}footer p{font-size:.72rem}
+  dialog{padding:12px;max-height:94dvh}.dialog-body{gap:.45rem}
+  .dialog-body p,.dialog-body li{font-size:.85rem}.dialog-head{margin-bottom:.4rem}
+  .dialog-head button,.dialog-body button{padding:.3rem .48rem;font-size:.8rem}
+  #tutor-output{min-height:0;font-size:.87rem}#tutor .buttons{flex-wrap:wrap}
+  #tutor textarea,#tutor input,#tutor select{font-size:16px}
+}
+@media(max-width:760px) and (orientation:portrait){
+  main{grid-template-columns:1fr;grid-template-rows:minmax(115px,35%) minmax(0,1fr)}
+  .scene figcaption{text-align:center}
+}
+@media(max-width:760px) and (orientation:portrait) and (min-height:735px){
+  main.guiding{grid-template-rows:minmax(115px,40%) minmax(0,1fr)}
+  .pane-tabs{display:none}
+  .exercise{margin-top:.36rem}
+}
+@media(max-height:455px) and (orientation:landscape){
+  .app header{min-height:36px}.topline{padding:.17rem 0}
+  main{grid-template-columns:minmax(0,.58fr) minmax(0,1fr)}
+  h1{font-size:1.3rem}.work,.scene{padding:5px 8px}
+  .work{font-size:.84rem}.lesson-copy{line-height:1.32}
+  .pane-tabs{margin:.15rem 0 .2rem}.pane-tabs button{padding:.12rem .38rem}
+  .exercise strong{font-size:.82rem}#fields input{padding:1px 6px}
+  .feedback,.hint{display:none}footer{min-height:35px}
+  #tutor-settings{grid-template-columns:1fr 1fr 1fr;align-items:end}
+  #tutor-settings>p,#tutor-settings>.buttons{grid-column:1/-1}
+}
+@media(max-height:355px) and (orientation:landscape){
+  .work:has(#exercise:not([hidden])) h1{display:none}
+  .work:has(#exercise:not([hidden])) .kind{display:none}
+}
+@media(max-width:370px){
+  .app{padding-inline:7px}header .buttons{gap:3px}
+  header button{font-size:.73rem;padding:.35rem .42rem}h1{font-size:1.33rem}
+  .scene-controls label{gap:3px}.scene-controls input[type=range]{width:32px}
+  .scene-controls button{padding-inline:.28rem}
+}
+@media(max-width:440px){
+  header .brand{font-size:18px}
+  header button{font-size:.75rem;padding-inline:.39rem}
+  .counter{flex-shrink:0}
+}
+@media(max-width:760px) and (orientation:portrait) and (max-height:620px){
+  main{grid-template-rows:minmax(145px,25%) minmax(0,1fr)}
+  .work:has(#exercise:not([hidden])) h1{display:none}
+}
+@media(max-width:340px){
+  header .brand{font-size:16px}
+  header button{font-size:.69rem;padding-inline:.30rem}
+}
+@media(max-width:760px) and (orientation:portrait) and (max-height:620px),(max-height:390px) and (orientation:landscape){
+  main.guiding{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr)}
+  main.guiding .work{display:none}
+  main.guiding #guide-done{display:block}
+  main.guiding #controls{flex-wrap:wrap}
+}
 
-.settingsGrid label{font-size:var(--sm);color:#b7c8d6}.settingsGrid input,.settingsGrid select{width:100%;background:#07141f;border:1px solid #35536a;border-radius:8px;color:#eef7ff;padding:8px}
-
-
-.tutorHead h2{margin:0}.tutorHead p{margin:3px 0 0;color:#aebfce;font-size:var(--xs)}
-
-.quickPrompts .btn{font-size:var(--xs);padding:5px 7px}
-
-
-.answerPage mjx-container{max-width:100%;font-size:.95em!important;line-height:1.15}
-.answerPage mjx-container[display="true"]{margin:.45em 0!important;padding:.08em .05em;overflow:hidden;font-size:.94em!important}
-.answerPage mjx-container svg{width:auto!important;height:auto!important;max-width:100%!important;display:inline!important;background:transparent!important}
-.answerPage .tutorPara{margin:0 0 .7em}
-.answerPage .tutorBullet{margin:.18em 0 .18em 1.15em}
-.answerPage .tutorHeading{font-weight:800;color:#fff;margin:.8em 0 .35em;font-size:1.04em}
-.answerPage code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;background:#0a1b29;border:1px solid #29485f;border-radius:4px;padding:1px 4px}.tutorContext p{font-size:var(--xs);line-height:1.35;color:#cbd9e5;margin:4px 0}.tutorContext b{color:#fff}
-.tutorFooter textarea{resize:none;height:44px;background:#07141f;border:1px solid #35536a;border-radius:8px;color:#eef7ff;padding:7px 8px}
-@media(max-height:760px){.settingsGrid input,.settingsGrid select{padding:5px}}
-.overlay{position:fixed;inset:0;background:rgba(3,9,14,.88);backdrop-filter:blur(8px);display:grid;place-items:center;z-index:20}.hidden{display:none!important}.modal{width:min(760px,92vw);background:#0d1d2b;border:1px solid #3b5c74;border-radius:16px;padding:16px}.modal h2{margin:0 0 6px}.modal p{color:#b6c8d6;font-size:var(--sm);line-height:1.45}.roadmap{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:10px}.road{border:1px solid #2e485e;background:#091723;border-radius:9px;padding:8px;font-size:var(--xs)}@media(max-width:1000px){.layout{grid-template-columns:40vw minmax(0,1fr)}.gate{grid-template-columns:1fr}.right{grid-template-rows:minmax(220px,1fr) auto auto}}@media(max-height:760px){:root{--fs:10px;--sm:9px;--xs:8px}.lessonhead{padding:7px 9px 5px}.theory{padding:8px}.formula{min-height:34px;padding:5px}.gate{padding:5px}.quiz,.prooflab{padding:6px}.brand p{display:none}}
-
-.startOverlay{z-index:50}
-.startModal{width:min(820px,94vw);max-height:92dvh;overflow:auto;background:linear-gradient(180deg,#0d1d2b,#081622);border:1px solid #3b5c74;border-radius:18px;padding:24px;box-shadow:0 28px 90px rgba(0,0,0,.62)}
-.startModal h2{font-size:clamp(20px,2.4vh,28px);margin:0 0 8px;line-height:1.1}
-.startModal p{color:#b6c8d6;font-size:var(--sm);line-height:1.5;margin:7px 0}
-.startSummary{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
-.startSum{padding:12px;background:#081522;border:1px solid #314e66;border-radius:10px;text-align:center}
-.startSum b{display:block;font-size:22px;color:var(--cyan)}
-.startSum span{font-size:var(--xs);color:#a9bac8;text-transform:uppercase;letter-spacing:.06em}
-.startActions{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
-.startActions .btn{flex:1;min-width:140px;padding:10px 14px;font-size:var(--sm)}
-/* Groq floating bubble + docked chat panel (matches site bot UI) */
-#groqBubble{position:fixed;right:22px;bottom:22px;width:54px;height:54px;border-radius:50%;background:linear-gradient(135deg,var(--cyan),var(--green));display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:9999;box-shadow:0 4px 20px rgba(0,0,0,.4);transition:transform .2s}
-#groqBubble:hover{transform:scale(1.08) translateY(-2px)}
-#groqBubble .bubble-icon{font-size:21px;color:#071018;font-weight:900}
-#groqBubble .bubble-dot{position:absolute;top:2px;right:2px;width:10px;height:10px;border-radius:50%;background:#ff9a9a;border:2px solid var(--bg)}
-#groqBubble .bubble-dot.ok{background:var(--green)}
-#groqBackdrop{position:fixed;inset:0;background:rgba(0,0,0,.5);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);z-index:9997;display:none}#groqBackdrop.show{display:block}#groqDock{position:fixed;top:calc(var(--vvTop, 0px) + var(--dvh, 100vh)/2);left:calc(var(--vvLeft, 0px) + var(--dvw, 100vw)/2);width:min(880px,calc(var(--dvw, 100vw) - 24px));height:min(560px,calc(var(--dvh, 100vh) - 24px));max-width:calc(var(--dvw, 100vw) - 24px);max-height:calc(var(--dvh, 100vh) - 24px);background:rgba(13,29,43,.92);backdrop-filter:blur(18px) saturate(140%);-webkit-backdrop-filter:blur(18px) saturate(140%);border:1px solid #3b5c74;border-radius:16px;box-shadow:0 20px 60px rgba(0,0,0,.45);z-index:9998;display:none;flex-direction:column;overflow:hidden;transform:translate(-50%,-50%) translateY(16px);opacity:0;transition:transform .2s,opacity .2s}
-#groqDock.show{display:flex;transform:translate(-50%,-50%);opacity:1}
-.groqDockHeader{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;border-bottom:1px solid #2d495f}
-.groqDockHeader h3{margin:0;font-size:14px;color:#eff8ff}
-.groqDockHeader .gear{cursor:pointer;color:#9eb3c5;font-size:16px;background:none;border:none;padding:4px}
-.groqDockHeader .gear:hover{color:var(--cyan)}
-.groqDockModes{display:flex;gap:4px;padding:6px 10px;border-bottom:1px solid #233b50}
-.groqDockModes button{border:1px solid #2d485e;background:#091723;color:#9db2c4;border-radius:6px;padding:4px 8px;font-size:10px;font-weight:700;cursor:pointer}
-.groqDockModes button.active{background:#143b54;border-color:var(--cyan);color:#fff}
-.groqDockMessages{flex:1;overflow-y:auto;padding:10px 14px;font-size:13px;line-height:1.5;color:#e9f3fa}
-.groqDockMessages .msg{margin-bottom:10px;padding:8px 12px;border-radius:10px;max-width:90%}
-.groqDockMessages .msg.user{background:#143048;margin-left:auto;text-align:right}
-.groqDockMessages .msg.bot{background:#0a1b29;border:1px solid #2d495f}
-.groqDockMessages .msg.bot .tutorHeading{font-weight:800;color:#fff;margin:.6em 0 .3em;font-size:1.03em}
-.groqDockMessages .msg.bot .tutorPara{margin:0 0 .5em}
-.groqDockMessages .msg.bot .tutorBullet{margin:.15em 0 .15em 1.1em}
-.groqDockMessages .typing{color:#9eb3c5;font-style:italic}
-.groqDockInput{padding:8px 10px;border-top:1px solid #233b50;display:flex;gap:6px}
-.groqDockInput textarea{flex:1;resize:none;height:40px;background:#07141f;border:1px solid #2f4c62;border-radius:8px;color:#eef7ff;padding:8px 10px;font-size:12px;font-family:inherit;line-height:1.3}
-.groqDockInput button{border:1px solid #2c465d;background:#16364e;color:#eff8ff;border-radius:8px;padding:0 14px;cursor:pointer;font-size:12px;font-weight:700;white-space:nowrap}
-.groqDockInput button:hover{background:#1e4865}
-.groqDockInput button:disabled{opacity:.4;cursor:not-allowed}
-.groqDockFooter{padding:4px 14px 6px;font-size:9px;color:#6d7f8e;text-align:center}
-@media(max-width:900px){#groqBubble{width:48px;height:48px;bottom:16px;right:16px}}
 </style>
 </head>
 <body>
 <div class="app">
-<header class="top">
- <div class="brand"><div class="logo">∴</div><div><h1>Math Forge — Mathematician Track</h1><p>Definition → theorem → proof → counterexample → visual → test → proof reconstruction</p></div></div>
- <div class="topright"><span class="progress" id="progressText"></span><button class="btn" id="startPageBtn">Start</button><button class="btn" id="roadmapBtn">Roadmap</button><button class="btn" id="exportBtn">Save</button><button class="btn" id="importBtn">Load</button><input type="file" id="importFile" accept=".json" class="hidden"></div>
-</header>
-<main class="layout">
- <section class="card left">
-  <div class="lessonhead"><div class="eyebrow" id="eyebrow"></div><h2 id="title"></h2><p>Advance requires both the concept check and proof reconstruction.</p></div>
-  <div class="tabs">
-   <button class="tab active" data-tab="definition">Definition</button><button class="tab" data-tab="intuition">Intuition</button><button class="tab" data-tab="statement">Theorem</button><button class="tab" data-tab="proof">Proof</button><button class="tab" data-tab="counter">Counterexample</button><button class="tab" data-tab="connection">Connections</button>
-  </div>
-  <div class="theory"><div class="formula" id="formula"></div><div class="theorytext" id="theoryText"></div></div>
-  <div class="nav"><button class="btn" id="prevBtn">← Previous</button><button class="btn" id="helpBtn">Teach me</button><button class="btn primary" id="nextBtn" disabled>Next lesson →</button></div>
- </section>
-
- <section class="right">
-  <div class="card visual"><div class="visualtop"><div class="visualtitle" id="visualTitle"></div><div class="sceneControl"><span>explore</span><input id="sceneSlider" type="range" min="0" max="100" value="50"></div></div><svg id="viz" viewBox="0 0 900 520"></svg></div>
-  <div class="card gate">
-   <div class="quiz"><h3>Concept check — required</h3><div class="q" id="question"></div><div class="answers" id="answers"></div><div class="feedback" id="quizFeedback"></div><div class="actions"><button class="btn" id="hintBtn">Hint</button></div></div>
-   <div class="prooflab"><h3>Proof reconstruction — required</h3><div class="q">Click the proof steps in logical order.</div><div class="proofsteps" id="proofSteps"></div><div class="proofseq" id="proofSeq"></div><div class="feedback" id="proofFeedback"></div><div class="actions"><button class="btn" id="undoProofBtn">Undo</button><button class="btn" id="resetProofBtn">Reset proof</button></div></div>
-  </div>
- </section>
+<header><div class="brand">Math <span>Forge</span></div><div class="buttons"><button id="map-open">Course map</button><button id="tutor-open">Groq tutor</button><button id="progress-open">Progress</button></div></header>
+<div class="topline"><p class="unit" id="unit"></p><p class="counter" id="counter"></p></div>
+<main>
+<figure class="scene"><figcaption id="scene-name"></figcaption><svg id="scene" viewBox="0 0 620 405" role="img" aria-labelledby="scene-name scene-description"></svg><div class="scene-controls" id="controls"></div><p class="readout" id="readout"></p></figure>
+<section class="work" aria-labelledby="lesson-title">
+<nav id="steps" class="steps" aria-label="Lesson stages"></nav>
+<p class="kind" id="kind"></p><h1 id="lesson-title"></h1>
+<div class="pane-tabs" aria-label="Lesson view"><button id="lesson-toggle">Read lesson</button><button id="practice-toggle">Work exercise</button></div>
+<div id="copy-panel"><div class="lesson-copy" id="copy"></div><div class="pager-inline copy-controls" id="copy-nav" hidden><button id="copy-prev">Previous text</button><span id="copy-count"></span><button id="copy-next">More text</button></div></div>
+<form id="exercise" class="exercise" novalidate><strong id="prompt"></strong><div id="fields"></div><div class="buttons"><button class="primary" type="submit">Check work</button><button id="show-me" type="button" aria-pressed="false">Show me</button><button id="hint-button" type="button">Hint</button></div><p id="feedback" class="feedback" role="status"></p><p id="hint" class="hint" role="status"></p></form>
+</section>
 </main>
+<footer><button id="back">Previous page</button><p id="gate" aria-live="polite"></p><button id="next" class="primary">Next page</button></footer>
 </div>
+<dialog id="map"><div class="dialog-head"><h2>Course map</h2><button data-close="map">Close</button></div><div class="dialog-body"><p id="map-summary"></p><div id="map-items" class="dialog-body"></div><div class="buttons"><button id="map-prev">Previous group</button><button id="map-next">Next group</button></div></div></dialog>
+<dialog id="progress"><div class="dialog-head"><h2>Progress</h2><button data-close="progress">Close</button></div><div class="dialog-body"><p id="progress-summary"></p><p>Export a backup to move between browsers or file locations. A v5 backup uses a different grading system, so those results cannot unlock these exercises.</p><div class="buttons"><button id="export">Export progress</button><button id="import-open">Import progress</button><input hidden type="file" id="import" accept=".json,application/json"></div><p class="small" id="progress-status" role="status"></p></div></dialog>
+<dialog id="notice"><div class="dialog-head"><h2 id="notice-title"></h2><button data-close="notice">Close</button></div><p id="notice-text"></p></dialog>
+<dialog id="tutor"><div class="dialog-head"><h2>Groq tutor</h2><button data-close="tutor">Close</button></div>
+<div id="tutor-chat" class="dialog-body"><p class="small">Your question and the current exercise context go directly to Groq. The tutor cannot mark exercises complete.</p><div class="buttons"><button id="settings-open">API settings</button><label>Teaching mode <select id="mode"><option>Socratic</option><option>Lecturer</option><option>Examiner</option><option>Proof critic</option></select></label></div><form id="ask-form" class="dialog-body"><label for="question">Question</label><textarea id="question" maxlength="1400" placeholder="Where does this factor come from?" required></textarea><div class="buttons"><button class="primary" id="ask">Ask Groq</button><button type="button" id="reply-open" hidden>Last reply</button></div></form><p class="small" id="tutor-status" role="status"></p><div id="reply-view" hidden><div id="tutor-output"></div><div class="tutor-pages" id="tutor-pages" hidden><button id="tutor-prev">Previous reply page</button><span id="tutor-count"></span><button id="tutor-next">Next reply page</button></div><div><button id="ask-again">Ask another question</button></div></div></div>
+<div id="tutor-settings" class="dialog-body" hidden><p>Use a personal Groq API key. A remembered key is stored in this browser and can be read by scripts with access to this page’s origin. Progress exports exclude credentials. <a href="https://console.groq.com/keys" target="_blank" rel="noopener">Groq API keys</a></p><label>API key <input id="token" type="password" autocomplete="off" spellcheck="false"></label><label>Key storage <select id="storage"><option value="memory">Until this page closes</option><option value="session">This browser tab session</option><option value="local">Remember in this browser</option></select></label><label>Model ID <input id="model" list="models" spellcheck="false"><datalist id="models"></datalist></label><div class="buttons"><button id="discover">Test and load models</button><button id="save-groq" class="primary">Save settings</button><button id="forget">Forget key</button><button id="chat-open">Back to tutor</button></div><p id="settings-status" class="small" role="status"></p></div>
+</dialog>
+<script id="curriculum">
 
-<div class="overlay startOverlay" id="startOverlay"><div class="modal startModal"><h2>Math Forge — Mathematician Track</h2><p>A proof-oriented spine: definition → theorem → proof → counterexample → visual → test → proof reconstruction. Every lesson requires both the concept check and the proof reconstruction to advance. Progress auto-saves locally; export/import a progress file to back it up or move it between devices.</p><div class="startSummary"><div class="startSum"><b id="startLessons"></b><span>lessons</span></div><div class="startSum"><b id="startModules"></b><span>modules</span></div><div class="startSum"><b id="startProgress"></b><span>saved progress</span></div></div><div class="startActions"><button class="btn primary" id="startResumeBtn">Start course</button><button class="btn" id="startFreshBtn">Start from zero</button><button class="btn" id="startLoadBtn">Load progress file</button></div></div></div>
+const stages = ["Construct", "Observe", "Derive", "Apply", "Retrieval"];
+const unitNames = ["Geometry · area, distance and rotation","Calculus · change and accumulation","Linear algebra · maps and scale","Multivariable geometry · local maps and slices","Operators · weights and information","Spacetime and gauge · invariants","Capstone · testing a hypothesis"];
+const tex = String.raw;
+const page = (kind, copy, question, spec, hint, explain) => ({kind,copy,question,fields:spec.split("|").map(field=>{const [label,target]=field.split("=");return {label,target:Number(target)};}),hint,explain});
+const lessons = [];
+function add(id, unit, title, scene, pages) { lessons.push({id,unit,title,scene,pages}); }
 
-<div class="overlay hidden" id="roadmapOverlay"><div class="modal"><h2>Mathematician Track</h2><p>This is a proof-oriented spine. Elementary results receive direct proofs; advanced results are explicitly presented as proof sketches when a full proof requires machinery not yet developed.</p><div class="roadmap" id="roadmap"></div><div style="text-align:right;margin-top:10px"><button class="btn primary" id="closeRoadmap">Close</button></div></div></div>
-<div class="overlay hidden" id="helpOverlay"><div class="modal"><h2 id="helpTitle"></h2><p id="helpText"></p><div id="helpFormula" class="formula"></div><div style="display:flex;justify-content:space-between;gap:8px;margin-top:10px"><button class="btn" id="narrateBtn">▶ Narrate</button><button class="btn primary" id="closeHelp">Let me try</button></div></div></div>
+add("pythagoras",0,"Build the Pythagorean theorem","pyth",[
+page("Construction",tex`Cut four copies of a right triangle with legs \(a,b>0\). Pack them into a square of side \(a+b\), with their right angles in the four outside corners. The blue hole is bounded by the four hypotenuses. Change the legs and switch between the two layouts.`,"For legs 6 and 8, find the outside edge and the total area of all four triangles.","Outer edge=14|Triangle area total=96","One triangle covers half of a 6 by 8 rectangle.","The outside edge is 6 + 8. Four copies cover 4 × 24."),
+page("Observation",tex`The two acute angles of a right triangle add to \(90^\circ\). At each vertex of the blue hole those angles and the hole’s angle fill \(180^\circ\). All four sides of the hole have length \(c\), the hypotenuse.`,"If one acute angle is 32°, compute the other acute angle and the hole angle.","Other acute angle=58|Hole angle=90","Subtract the acute pair from a straight angle.","The hole has four equal sides and four right angles, so its area is c²."),
+page("Theorem · full geometric proof",tex`In the second packing, the same four pieces fill two \(a\times b\) rectangles along their diagonals. The exposed regions are squares of areas \(a^2,b^2\). Subtract equal triangle areas from equal outside areas. What remains is \[c^2=(a+b)^2-2ab=a^2+b^2.\]`,"For legs 5 and 12, compute the outside area and the area left uncovered.","Outer area=289|Uncovered area=169","Subtract four copies of half of 5 × 12.","Both packings leave 169 square units. The hypotenuse is 13."),
+page("Application",tex`Turn the area equality around. When you know the hypotenuse and one leg, the unknown leg’s square is the difference of the two known square areas. A length takes the positive square root.`,"A 17-unit ladder reaches 15 units up a wall. Find the floor distance squared and the floor distance.","Distance squared=64|Distance=8","The ladder is the hypotenuse.","17² − 15² = 64. The distance is 8."),
+page("Retrieval · reconstruct the proof",tex`Picture a large square with four congruent right triangles inside. Say what stays fixed when the pieces move and what the exposed regions look like in each packing. Then reconstruct the area subtraction with fresh lengths.`,"With legs 8 and 15, recover the total area of the moved pieces and the hypotenuse.","Moved area=240|Hypotenuse=17","Four half-rectangles cover two full rectangles.","The leftover area is 529 − 240 = 289 in both packings.")
+]);
+add("distance",0,"Derive distance from coordinates","distance",[
+page("Construction",tex`Join two points by a horizontal segment followed by a vertical segment. This builds a right triangle whose diagonal joins the original points. An oriented displacement can be negative even though the corresponding leg length is positive.`,"From (−2, 5) to (4, 2), compute both signed displacements.","Horizontal=6|Vertical=-3","Subtract start coordinates from end coordinates.","The directed legs are 6 and −3."),
+page("Observation",tex`Sliding both points by the same vector leaves each coordinate difference unchanged. Reversing the direction flips their signs, and squaring removes the signs.`,"Reverse the displacement in the previous construction. Compute the squares of both changes.","Horizontal square=36|Vertical square=9","Reversal gives (−6, 3).","The squared legs remain 36 and 9."),
+page("Derivation",tex`Apply the area proof to the coordinate triangle. For \(\Delta x=x_2-x_1\), \(\Delta y=y_2-y_1\), its diagonal length is \[d=\sqrt{(\Delta x)^2+(\Delta y)^2}.\] Zero legs give the same formula by direct inspection.`,"Find the squared distance between (−4, 2) and (2, 10), then the distance.","Squared distance=100|Distance=10","The legs have lengths 6 and 8.","6² + 8² = 100, so the diagonal is 10."),
+page("Application",tex`A circle of radius \(r\) centered at \((h,k)\) is a level set of squared distance. Its points obey \((x-h)^2+(y-k)^2=r^2\).`,"A radius-5 circle is centered at (2, −1). At x=5, find both y values in increasing order.","Lower y=-5|Upper y=3","The horizontal leg is 3, so the vertical leg has length 4.","Place the two points four units below and above −1."),
+page("Retrieval · extend the construction",tex`In three dimensions, first build a diagonal in the horizontal plane, then use that diagonal as one leg of a new right triangle. Its other leg is the vertical change.`,"For displacements (2, −3, 6), give the horizontal diagonal squared and the final 3D distance.","Planar square=13|3D distance=7","Apply the area identity twice.","The final square is 13 + 36 = 49.")
+]);
+add("trig",0,"Make sine and cosine from a triangle","trig",[
+page("Construction",tex`Draw a ray making an angle \(\theta\) with the positive horizontal axis. Drop a perpendicular from a point on the ray. Its hypotenuse is the radius \(r\). In the first quadrant its legs measure the adjacent and opposite sides.`,"A first-quadrant point is (12, 5). Find its radius and opposite leg.","Radius=13|Opposite=5","Use distance from the origin, then read the vertical component.","The point sits 5 units above the axis and 13 from the origin."),
+page("Observation",tex`Two right triangles on the same ray have equal angles, hence are similar. Doubling the radius doubles both legs. Their ratios to the radius survive, so those ratios depend on angle alone.`,"For the ray through (8, 6), calculate adjacent/radius and opposite/radius.","Adjacent ratio=0.8|Opposite ratio=0.6","The hypotenuse is 10. Fractions such as 4/5 are accepted.","The projection ratios are 4/5 and 3/5."),
+page("Derivation",tex`Divide the ray’s signed coordinates by \(r\) to land on the unit circle. This defines \((\cos\theta,\sin\theta)\) in every quadrant. Dividing \(x^2+y^2=r^2\) by \(r^2\) gives \(\cos^2\theta+\sin^2\theta=1\).`,"In quadrant II, sin θ=5/13. Recover cos² θ and the signed cos θ.","Cosine squared=0.8520710059171598|Cosine=-0.9230769230769231","Use 1 − 25/169, then choose the sign of the horizontal component.","The square is 144/169 and the cosine is −12/13."),
+page("Application",tex`To reconstruct a vector from radius and angle, multiply the unit-circle projections by its radius. The slope is \(y/x=\sin\theta/\cos\theta\) whenever \(x\ne0\).`,"For radius 20, cosine −4/5 and sine 3/5, find x, y, and slope.","x=-16|y=12|Slope=-0.75","Scale both components by 20 before taking their quotient.","The rise/run ratio is 12/(−16) = −3/4."),
+page("Retrieval · rotate the construction",tex`A counterclockwise quarter-turn sends the east direction north and the north direction west. Apply that rule to each component of a vector, then combine them.`,"Rotate the unit vector (3/5, 4/5) counterclockwise 90°. Give its new cosine and sine.","Cosine=-0.8|Sine=0.6","The original vertical component points west after rotation.","The transformation sends (x,y) to (−y,x).")
+]);
+add("functions",1,"Follow a function forward and backward","function",[
+page("Construction",tex`A function assigns one output to each allowed input. Plot \(f(x)=x^2\) on \(\mathbb R\). The vertical projection of an input meets one graph point. A horizontal target line can meet several points.`,"Give the two inputs of f that land on 9, in increasing order.","Lower input=-3|Upper input=3","Think of both signs of the square root.","Opposite inputs can produce the same output."),
+page("Observation",tex`Changing the allowed inputs or targets changes what inversion means. Restrict squaring to \([0,\infty)\) on both sides. Each target now has exactly one inverse image.`,"On that restricted domain, find the inverse values at 16 and 1/4.","Inverse at 16=4|Inverse at 1/4=0.5","Choose the nonnegative square root.","Squaring these values returns the respective targets."),
+page("Derivation",tex`To reverse \(f(x)=3x-4\), undo subtraction before undoing multiplication. From \(y=3x-4\), solve \(x=(y+4)/3\). Substitution in both directions shows this is a two-sided inverse on \(\mathbb R\).`,"For g(x)=4x+6, find the inverse image of 18 and of 0.","Inverse at 18=3|Inverse at 0=-1.5","Subtract 6 from the target and divide by 4.","Plugging 3 and −3/2 into g verifies the inverse."),
+page("Application",tex`Composition feeds one output into another input. With \(f(x)=x^2\) and \(g(x)=x+3\), order determines whether you shift the input or the output.`,"At x=2, compute f(g(x)) and g(f(x)).","f after g=25|g after f=7","Evaluate the inner parentheses first.","Shifting before squaring gives 25. Shifting after gives 7."),
+page("Retrieval · design an inverse",tex`A bijection hits every declared target once. For \(h(x)=(x-2)^2\), retain the part of the graph with \(x\ge 2\) and use targets \(y\ge0\). Reconstruct the inverse by undoing each operation.`,"Find the allowed input giving output 16, and its excluded twin.","Allowed input=6|Excluded twin=-2","Inputs four units either side of 2 both square to 16 after the shift.","The restricted inverse is 2 + √y.")
+]);
+add("limits",1,"Control the error in a limit","limit",[
+page("Construction",tex`Take \(f(x)=3x+1\) near \(x=2\). The x-distance to 2 is input error. The y-distance to 7 is output error. The panels show a horizontal output band and the input interval that lands in it.`,"At x=1.8, compute the absolute input and output errors.","Input error=0.2|Output error=0.6","Compare with x=2 and y=7.","The slope triples the magnitude of the input error."),
+page("Observation",tex`The expression \(|(3x+1)-7|=3|x-2|\) controls every nearby point. If the target band has half-width \(\varepsilon\), use an input band with half-width \(\delta=\varepsilon/3\).`,"Find δ for output tolerances 0.12 and 0.003.","First δ=0.04|Second δ=0.001","Work backward by dividing the tolerance by 3.","Strictly inside either input band means strictly inside its output band."),
+page("Derivation · nonlinear bound",tex`Near \(x=2\), factor \(|x^2-4|=|x-2||x+2|\). If \(|x-2|<1\), then \(1<x<3\), so \(|x+2|<5\). Choosing \(\delta=\min(1,\varepsilon/5)\) proves the limit is 4.`,"Using this rule, calculate δ for ε=0.2 and for ε=10.","Small δ=0.04|Large δ=1","The bound on the second factor requires the neighborhood cap.","The rule gives min(1, 0.04) and min(1, 2)."),
+page("Application",tex`A limit concerns nearby inputs. Define \(g(x)=3x+1\) for \(x\ne2\) and \(g(2)=99\). This change affects the value at 2 while leaving the punctured neighborhood intact.`,"At x=2, give the limit and the actual function value.","Limit=7|Value=99","Apply the linear error bound away from the center.","The graph has a hole at 7 and an isolated value at 99."),
+page("Retrieval · build the bound",tex`Try \(f(x)=x^2\) at \(x=3\). Factor the difference from 9 and use \(|x-3|<1\). Find a uniform upper bound on the remaining factor and choose an input band.`,"Give the tight upper bound from that interval for |x+3| and its resulting δ for ε=0.14.","Factor bound=7|Chosen δ=0.02","The greatest possible x is approached at 4.","The factor is less than 7, so 0.14/7 gives the desired band.")
+]);
+add("slope",1,"Derive a tangent from secants","slope",[
+page("Construction",tex`Plot \(f(x)=x^2\). Join \((2,4)\) to \((2+h,(2+h)^2)\). The line joining two distinct points is a secant. Move the second point toward the first from either side.`,"With h=1/2, compute the rise and the secant slope.","Rise=2.25|Slope=4.5","Subtract 4 from 2.5², then divide by h.","The secant measures average change over the interval."),
+page("Observation",tex`The secant remains meaningful for negative \(h\): rise and run are both signed. A tangent slope emerges if both sides give the same limit.`,"At x=2, calculate the secant slopes for h=−1/4 and h=1/4.","Left slope=3.75|Right slope=4.25","Use (2+h)² − 4 as the numerator.","The two slopes bracket 4."),
+page("Derivation",tex`At a general point \(x\), expand before taking the limit. \[\frac{(x+h)^2-x^2}{h}=2x+h\quad (h\ne0).\] As \(h\to0\), the derivative is \(2x\). The term \(h^2\) in the increase is the error of the tangent prediction.`,"At x=3 and h=0.1, compute the linear prediction for the increase, and its signed error (actual minus prediction).","Prediction=0.6|Error=0.01","Use 2x times h for the prediction.","The exact change is 0.61, so the error is h²."),
+page("Application",tex`For a composition, track small changes through successive maps. If a differentiable inner function gives \(\Delta u=g'(x)h+o(h)\), and a differentiable outer function gives \(\Delta v=f'(u)\Delta u+o(\Delta u)\), the first-order multiplier is \(f'(g(x))g'(x)\).`,"For (3x+1)² at x=2, find the outer derivative at the inner value and the final slope.","Outer derivative=14|Final slope=42","The inner value is 7 and its derivative is 3.","The two local slopes multiply."),
+page("Retrieval · rebuild from differences",tex`Expand \((x+h)^3-x^3\). The coefficient of \(h\) survives after division by \(h\) and passage to the limit. This recovers the derivative without invoking a memorized power rule.`,"For x=2, give the coefficients of h and h² in that expansion.","Coefficient of h=12|Coefficient of h²=6","Expand the cubic and cancel x³.","The full change is 12h + 6h² + h³.")
+]);
+add("integral",1,"Derive accumulation and the FTC","integral",[
+page("Construction",tex`Partition \([0,2]\) into equal intervals. For \(f(x)=x\), each right-endpoint rectangle has width \(\Delta x\) and height equal to its right endpoint. The integral is the limit of sums of these signed areas.`,"With four rectangles, find their width and the right-endpoint sum.","Width=0.5|Sum=2.5","Heights are 0.5, 1, 1.5 and 2.","Multiply the sum of heights by 1/2."),
+page("Observation",tex`For this rising line, each left rectangle underestimates and each right rectangle overestimates. Their difference comes from the constant extra height \(\Delta x\) in every bin.`,"For eight equal bins on [0,2], calculate the left sum and the right-minus-left gap.","Left sum=1.75|Gap=0.5","The gap is 8 rectangles of width and height 1/4.","The upper sum is 2.25 and the gap shrinks as the mesh shrinks."),
+page("Theorem · proof of the accumulation derivative",tex`For continuous \(f\), set \(A(x)=\int_0^x f(t)\,dt\). The quotient \([A(x+h)-A(x)]/h\) is the mean height on the short interval between \(x\) and \(x+h\). Its minimum and maximum tend to \(f(x)\) by continuity. Squeezing gives \(A'(x)=f(x)\).`,"For f(t)=t, compute the mean height from 2 to 2.4 and its limit as the right endpoint tends to 2.","Mean height=2.2|Limit=2","The strip is a trapezoid. Its mean height averages the endpoint heights.","The mean height approaches the curve height at x=2."),
+page("Application",tex`If \(F'=f\), then \(A-F\) has zero derivative and is constant by the mean value theorem. Therefore \(\int_a^b f=F(b)-F(a)\). For \(f(x)=2x+3\), use \(F(x)=x^2+3x\).`,"Calculate the signed integrals on [0,2] and [−2,−1].","First integral=10|Second integral=0","Evaluate the primitive at the right endpoint and subtract its value at the left.","In the second interval, equal positive and negative regions cancel."),
+page("Retrieval · combine change and totals",tex`A velocity \(v(t)=3t^2\) accumulated over time gives displacement. The cubic derivative you previously derived supplies a primitive.`,"Compute displacement from t=1 to t=3 and instantaneous velocity at t=3.","Displacement=26|Velocity=27","Integrate using t³ and evaluate velocity directly.","The displacement is 27 − 1, while v(3)=3×9.")
+]);
+// CALCULUS_END
 
+add("linear",2,"Build a matrix from its columns","linear",[
+page("Construction",tex`Pick a map that sends the unit steps \(e_1,e_2\) to \(u=(2,1)\), \(v=(1,2)\). Draw the image of a grid cell by laying the two arrows tail-to-head. The matrix stores these arrows as columns.`,"Build the image of (1,1) and give its two components.","x image=3|y image=3","Add a single copy of each image arrow.","That grid corner lands at u + v."),
+page("Observation",tex`Linearity means \(T(ae_1+be_2)=aT(e_1)+bT(e_2)\). Negative coefficients reverse the corresponding arrows. This rule determines the entire map from its two columns.`,"For the displayed columns, find T(2,−1).","x image=3|y image=0","Take twice the first column minus the second.","(4,2) − (1,2) = (3,0)."),
+page("Derivation",tex`Composing maps means transforming each column of the first map by the second map. If \(A=[u\ v]\), the columns of \(BA\) are \(Bu,Bv\). This gives the usual row-by-column rule directly.`,"Apply A with the displayed columns first, then B(x,y)=(y,3x). Find the first column of BA.","First entry=1|Second entry=6","The first column is where the first unit step ends up.","The step lands at (2,1) and B sends it to (1,6)."),
+page("Application",tex`For \(P(x,y)=x+2y\), an input is in the null space when \(x+2y=0\). This direction can be added to any input while preserving its observed output.`,"Set y=1 and find x for a null vector. Add this vector to (4,0) and compute the resulting observation.","Null x=-2|Observation=4","Solve x+2=0, then feed (4+x,1) into P.","The shifted input (2,1) still produces 4."),
+page("Retrieval · recover coefficients",tex`When the columns are independent, expressing an output in their basis recovers the unique input. Use one equation for each output coordinate and eliminate one unknown.`,"For u=(2,1) and v=(1,2), find a,b such that au+bv=(7,8).","a=2|b=3","From 2a+b=7 replace b with 7−2a in a+2b=8.","The coordinates satisfy both equations.")
+]);
+add("determinant",2,"Derive the determinant as signed area","area",[
+page("Construction",tex`Map the unit square by \(T(x,y)=(2x+ky,3y)\). Its edges are \((2,0)\) and \((k,3)\). Slide the top edge sideways. The perpendicular height stays fixed.`,"With k=5, compute the base length and area.","Base=2|Area=6","Use the perpendicular height, which is 3.","Shearing moves the top and preserves this area."),
+page("Observation",tex`For edge \(u=(a,c)\), the perpendicular \(n=(-c,a)\) has the same length. Project the other edge \(v=(b,d)\) onto \(n/\|u\|\) to get signed height. Multiplying by the base cancels \(\|u\|\).`,"For u=(3,4), v=(1,3), calculate n·v and the signed height.","Dot product=5|Signed height=1","n=(−4,3) and its length is 5.","The dot product is −4+9, and dividing by 5 gives the height."),
+page("Derivation",tex`The signed area of the image cell is \(n\cdot v=ad-bc=\det T\). If \(u=0\), the formula is zero and the cell collapses. Absolute value gives geometric area, and swapping the columns flips the sign.`,"For edges (2,3) then (4,1), compute signed and ordinary area.","Signed area=-10|Area=10","Use 2×1 − 4×3, then take the magnitude.","A negative signed area flags a reversal of orientation."),
+page("Application",tex`A linear map sends edges \(he_1,ke_2\) to \(hu,kv\). For positive \(h,k\), the new area equals \(hk|\det T|\); thus the same multiplier applies to every axis-aligned input rectangle.`,"A width-2, height-3 input rectangle is mapped by columns (1,2),(3,1). Find the signed determinant and output area.","Signed determinant=-5|Output area=30","Multiply the 6 input square units by the magnitude of the determinant.","The signed determinant is 1−6. Area uses its absolute value."),
+page("Retrieval · detect collapse",tex`Zero signed area means the image edge vectors are dependent. The square then collapses into a segment or point. A dependent pair produces a nonzero input direction sent to zero.`,"With columns (2,3),(6,9), give the determinant and the first component of a null vector whose second component is 1.","Determinant=0|First component=-3","The second column is three times the first.","The input (−3,1) cancels the two columns.")
+]);
+add("jacobian",3,"Build the Jacobian from local moves","jacobian",[
+page("Construction",tex`Warp a small square by \(F(x,y)=(x+y^2,xy)\) near \(p=(2,1)\). The teal curve traces the exact image relative to \(F(p)\). The dashed parallelogram uses the two first-order directions. Shrink the square to compare them.`,"Evaluate F(2,1) and give both components.","First component=3|Second component=2","Substitute the base point into each output formula.","This is the anchor for all displacement calculations."),
+page("Observation",tex`First move only \(x\). The changes are \((h,h)\). Next move only \(y\). The changes are \((2h+h^2,2h)\). Divide each by \(h\) and shrink \(h\) to see the image of each unit input step.`,"Find the two entries of the y-column in the limit.","Top entry=2|Bottom entry=2","Divide the y-step changes by h before taking the limit.","The columns encode output changes per unit input change."),
+page("Derivation · differentiability",tex`For a simultaneous step \((h,k)\), expansion gives \[(h+2k,h+2k)+(k^2,hk).\] The remainder divided by \(\sqrt{h^2+k^2}\) tends to zero. Therefore \(DF(p)\) is the local linear map with rows \((1,2),(1,2)\). Partial derivatives alone do not guarantee this remainder property.`,"For h=0.2, k=−0.1, find the first linear component and both exact remainder components.","First linear=0|First remainder=0.01|Second remainder=-0.02","Use k² and hk for the two leftovers.","Here the linear prediction vanishes in both components."),
+page("Application",tex`At \((a,b)\), the two rows for this map are \((1,2b)\) and \((b,a)\). They apply to a displacement at that specific base point. The base point itself maps by \(F\).`,"At p=(3,1), predict the two output changes for input step (0.1,0.2).","First change=0.5|Second change=0.7","Apply the rows (1,2) and (1,3) to the small step.","The first-order prediction is (0.5,0.7)."),
+page("Retrieval · recompute from expansion",tex`For \(G(x,y)=(xy,x^2-y)\), expand at \((1,3)\). Isolate the terms linear in a move \((h,k)\). The powers and products of increments are the remainder.`,"Give both entries of the x-column, then the second entry of the y-column.","First x entry=3|Second x entry=2|Second y entry=-1","Collect coefficients of h first, then of k.","The two linear terms are 3h+k and 2h−k.")
+]);
+add("scale",3,"Convert area with a local scale","polar",[
+page("Construction",tex`Polar coordinates give \(P(r,\theta)=(r\cos\theta,r\sin\theta)\), with angles in radians. Increase \(r\) for a radial step. Increase \(\theta\) for a tangential step: the arc length of the latter is \(r\,\Delta\theta\).`,"At r=4, a 0.2-radian turn and a radial move of 0.3 give what arc length and first-order patch area?","Arc length=0.8|Patch area=0.24","Use radial width times arc length.","The infinitesimal edges meet at a right angle."),
+page("Observation",tex`The radial derivative is a unit arrow. The angular derivative points along its counterclockwise quarter-turn and has length \(r\). Their signed parallelogram area is \(r\).`,"When r=3 and θ=π/2, find the horizontal and vertical components of the angular derivative.","Horizontal=-3|Vertical=0","At the top of the circle a counterclockwise turn moves left.","The angular column is (−r sin θ,r cos θ)."),
+page("Derivation · change of variables",tex`The determinant is \(r\cos^2\theta+r\sin^2\theta=r\), so area is \(r\,dr\,d\theta\). The change-of-variables theorem justifies patch summation for a \(C^1\) diffeomorphism between open regions. For polar coordinates use \(r>0\) and an angular interval without duplicate coverage, handling null boundary sets separately.`,"For 1≤r≤3 and an angular width of 0.5 radians, integrate the area factor. Give the radial integral and total area.","Radial integral=4|Area=2","Use the primitive r²/2 before multiplying by angular width.","The annular sector has area (9−1)/2 times 0.5."),
+page("Application · distinguish scale from orientation",tex`A negative determinant reverses orientation. Ordinary area always uses its magnitude. A vanishing determinant signals degeneration of the linear model at that point, while a nonlinear map can still enclose area on a finite neighborhood.`,"For F(x,y)=(x+y²,xy), find the signed scale and ordinary area factor at (1,1).","Signed scale=-1|Area factor=1","Use the rows (1,2) and (1,1).","The signed determinant is 1×1−2×1."),
+page("Retrieval · density conversion",tex`For a one-to-one linear map with \(|\det A|>0\), a uniform input mass spreads over an output region whose area is multiplied by \(|\det A|\). The output density is mass divided by stretched area.`,"An input region has area 2, density 9, and the map has determinant −3. Find output area and density.","Output area=6|Output density=3","First conserve mass, then divide by the stretched area.","The mass remains 18, spread over 6 square units.")
+]);
+add("fibers",3,"Slice space into fibers","fiber",[
+page("Construction",tex`For \(f(x,y)=x+y\), the fiber over \(s\) is the set \(x+y=s\). Sweep the level slider through the unit square. Each fiber is a line in the plane, cut to a segment by the square.`,"At s=1/2, give the nonzero axis intercept and the squared segment length.","Intercept=0.5|Length squared=0.5","The endpoints are (s,0) and (0,s).","The two squared coordinate differences add to 1/2."),
+page("Observation",tex`A tangent move along a fiber changes \(x\) and \(y\) by opposite amounts. The gradient \((1,1)\) is perpendicular to those moves. For a regular level of a differentiable scalar map, differentiating along any level curve gives \(\nabla f\cdot v=0\).`,"For f(x,y)=2x+y, use a fiber tangent with x-component 1. Find its y-component and the squared gradient length.","Tangent y=-2|Gradient squared=5","Require (2,1)·(1,v)=0.","The tangent is (1,−2) and the normal has squared length 5."),
+page("Derivation · a straight strip",tex`A unit normal to \(x+y=s\) is \((1,1)/\sqrt2\). A normal move of size \(d\) raises \(x+y\) by \(\sqrt2\,d\). Thus a level increment \(\Delta s\) produces physical strip width \(\Delta s/\sqrt2\).`,"For f(x,y)=3x+4y, calculate the normal speed of f and the strip width for level increment 0.2.","Normal speed=5|Strip width=0.04","The unit normal is the gradient divided by its length.","Moving along it changes the output five times as fast as physical distance."),
+page("Application · clipping the fiber",tex`For \(1<s<2\), the level line hits the top and right edges of the unit square. Its axis-aligned legs now each have length \(2-s\), giving segment length \(\sqrt2(2-s)\).`,"At s=1.4, find the x-coordinate of the top intersection and the squared fiber length.","Top x=0.4|Squared length=0.72","Set y=1 for the top intersection. The two legs each have length 0.6.","The segment spans 0.6 units horizontally and vertically."),
+page("Retrieval · from level back to distance",tex`Parallel fibers in the plane are separated along a normal. For \(f(x,y)=6x+8y\), reconstruct the conversion between a difference in levels and the actual separation.`,"Find the normal speed and the distance between levels 2 and 7.","Normal speed=10|Distance=0.5","Divide level change by the gradient length.","The level difference is 5, giving half a unit.")
+]);
+// GEOMETRY_END
 
+add("coarea",3,"Derive a coarea calculation","fiber",[
+page("Construction",tex`Stack the fibers of \(f(x,y)=x+y\) over the unit square. A stack of levels \(s\) to \(s+\Delta s\) makes a diagonal strip. Along each strip, use length as the measure on a fiber.`,"At s=0.6, give the fiber length divided by √2 and the squared normal width of a level band of width 0.2.","Rescaled length=0.6|Width squared=0.02","Below level 1 the segment joins (s,0) and (0,s). Width is Δs/√2.","The two factors account separately for slice length and thickness."),
+page("Observation",tex`For a uniform point in the unit square, the mass of a narrow strip is approximately its fiber length times physical width. Dividing by the level width gives the output density \(p(s)=\text{length}/\sqrt2\).`,"Compute p(0.25) and p(1.25).","First density=0.25|Second density=0.75","Below 1 use s. Above 1 use 2−s.","The density rises to 1 and then falls to 0 at level 2."),
+page("Theorem · local proof sketch",tex`For Lipschitz \(f:\mathbb R^n\to\mathbb R^m\), \(n\ge m\), coarea states \[\int gJ_m f\,dx=\int_{\mathbb R^m}\!\int_{f^{-1}(s)}g\,d\mathcal H^{n-m}\,ds,\quad J_m f=\sqrt{\det(Df Df^T)}.\] Here \(g\) is nonnegative measurable and the inner measure generalizes curve length. At smooth full-rank points, use the levels as transverse coordinates and change variables. The general theorem needs measure-theoretic arguments beyond that local sketch.`,"For f(x,y)=3x+4y and a fiber segment of length 10, find J₁ and the contribution to output density from unit input density.","J₁=5|Density contribution=2","The row (3,4) gives J₁=5. Use g=1/J₁ on the source region.","A 10-unit segment with transverse factor 1/5 contributes density 2."),
+page("Application · integrate a push-forward",tex`To push ordinary mass through a smooth regular scalar map, integrate the input density divided by \(\|\nabla f\|\) along each fiber. Critical regions require separate analysis; a constant map, for example, can place mass on a single output value.`,"For the unit-square example, compute P(s≤0.5) and P(s≥1.5).","Lower probability=0.125|Upper probability=0.125","Integrate the two triangular density tails.","Each tail is a triangle with base and height 1/2."),
+page("Retrieval · choose the right Jacobian",tex`Consider \(f(x,y,z)=(2x,3y)\) on the unit cube. The fibers over interior target points run parallel to the z-axis. The two rows of the derivative are orthogonal.`,"Find the fiber length, transverse Jacobian J₂, and push-forward density.","Fiber length=1|J₂=6|Density=0.1666666666666667","Multiply the two orthogonal row lengths and divide fiber length by that scale.","A 2 by 3 target rectangle at density 1/6 carries unit mass.")
+]);
+add("operators",4,"Build an integral operator from a sum","kernel",[
+page("Construction",tex`A row of matrix weights turns sampled values into one output. For \(K(x,y)=1+xy\), make the weights for a midpoint approximation to \((Tf)(x)=\int_0^1 K(x,y)f(y)\,dy\).`,"At x=2, using two bins, compute K(2,1/4) and K(2,3/4).","First kernel value=1.5|Second kernel value=2.5","The sample positions are the bin midpoints.","The two source positions contribute with different weights."),
+page("Observation",tex`When the input is \(f(y)=y\), multiply each midpoint sample by its kernel value and the bin width. Refining the partition turns weighted sums into an integral for continuous inputs and kernels.`,"At x=2 using two bins, give the first weighted contribution and the sum of both contributions.","First contribution=0.1875|Total=1.125","Use weight × sample × 1/2 for each bin.","The contributions are 3/16 and 15/16."),
+page("Derivation · an exact operator",tex`Distribute the integrand with \(K(x,y)=1+xy\). Then \((Tf)(x)=m_0+xm_1\), where \(m_0=\int_0^1 f(y)\,dy\) and \(m_1=\int_0^1 y f(y)\,dy\). The integral kernel is the weighting rule. The operator’s null space is the set of inputs with both moments zero.`,"For f(y)=y², compute m₀ and m₁.","Zeroth moment=0.3333333333333333|First moment=0.25","Integrate y² and y³ over [0,1].","Only these two numbers survive the operator."),
+page("Application · null direction",tex`Try \(g(y)=6y^2-6y+1\). Compute both moments directly. Combining the result with linearity shows which features can be changed in a source with exactly the same output.`,"Compute both moments of g and (T(1+g))(2).","Zeroth moment=0|First moment=0|Output=2","The antiderivatives give 2−3+1 and 3/2−2+1/2 for the moments of g.","The output is T1(2)=1+2/2."),
+page("Retrieval · recover what survives",tex`Two observations of the affine output can recover the two moments. The input function may still vary by any null direction. Separating a recoverable observable from the full input is an identifiability calculation.`,"If Tf(0)=3 and Tf(2)=7, compute m₁ and Tf(−1).","First moment=2|Output at −1=1","Compute the slope from the given output values.","The observable curve is 3+2x.")
+]);
+add("minkowski",5,"Derive a boost that preserves the light cone","minkowski",[
+page("Construction",tex`Use units with light speed 1 and plot \((t,x)\) with time vertical. Light from the origin has \(x=\pm t\). Define the interval \(q=-t^2+x^2\). Its sign classifies separations as timelike, null or spacelike.`,"Compute q for (t,x)=(5,3) and (3,5).","First interval=-16|Second interval=16","Square the coordinates and give the time square a minus sign.","Equal Euclidean lengths can have different Minkowski intervals."),
+page("Observation",tex`Use null coordinates \(u=t+x,\ v=t-x\), so \(q=-uv\). Stretch \(u\) by \(k>0\) and squeeze \(v\) by \(1/k\). Their product, and hence the interval, is fixed.`,"For (t,x)=(5,3) and k=2, compute u′ and v′.","u prime=16|v prime=1","The original pair is u=8, v=2.","This transformation preserves the product 16."),
+page("Derivation",tex`Return to spacetime via \(t'=(u'+v')/2,\ x'=(u'-v')/2\). This yields a boost with diagonal entries \((k+k^{-1})/2\) and off-diagonal entries \((k-k^{-1})/2\) in the \((t,x)\) order. These preserve \(\eta=\operatorname{diag}(-1,1)\) through \(\Lambda^T\eta\Lambda=\eta\).`,"For (5,3) and k=2, compute t′ and x′.","t prime=8.5|x prime=7.5","Add and subtract the transformed null coordinates before dividing by 2.","Their squares differ by −16 using the time-first convention."),
+page("Application",tex`Boosts in this one spatial direction multiply their null-coordinate scale factors. Undo the transformation by using the reciprocal scale factor.`,"Compose k=2 followed by k=3. Find the combined scale and transformed x for the event (t,x)=(2,2).","Combined scale=6|x prime=12","The event has u=4 and v=0.","The transformed u is 24. The event stays on the light ray."),
+page("Retrieval · retain the invariant",tex`Suppose you remember only the null rays and the factorization \(q=-(t+x)(t-x)\). Reconstruct what reciprocal stretching does at a fresh event, then check interval preservation numerically.`,"For (t,x)=(4,2) and k=3, find the new v and the invariant interval.","New v=0.6666666666666666|Interval=-12","The original v is 2 and original u is 6.","The product remains 12, hence q=−12.")
+]);
+add("phase",5,"Compose rotations as complex phases","trig",[
+page("Construction",tex`A complex number \(a+ib\) records a planar vector. Set \(i^2=-1\). Multiplying by \(i\) sends \(a+ib\) to \(-b+ia\), the counterclockwise quarter-turn you built on the unit circle.`,"Multiply 3−4i by i. Give its real and imaginary components.","Real=4|Imaginary=3","Distribute i and replace i² by −1.","The quarter-turn sends (3,−4) to (4,3)."),
+page("Observation",tex`Ordinary multiplication gives \((a+ib)(c+id)=(ac-bd)+i(ad+bc)\). A unit number \(a+ib\) acts by the matrix with columns \((a,b),(-b,a)\), which are perpendicular and both unit length.`,"Multiply (3+4i)/5 by (4+3i)/5. Give both components.","Real=0|Imaginary=1","The two real products cancel. The imaginary parts add.","The product is exactly i."),
+page("Derivation · angle addition",tex`For \(z(\theta)=\cos\theta+i\sin\theta\), the multiplication matrix rotates its input by \(\theta\). Composing two rotations adds their angles, giving \(z(\alpha)z(\beta)=z(\alpha+\beta)\). Write \(z(\theta)=e^{i\theta}\) using the conventional complex-phase notation.`,"Add the phase angles of i and (1+i)/√2 in degrees, and give the sign of the real part as +1 or −1.","Angle=135|Real sign=-1","Their angles are 90° and 45°.","The product lies in quadrant II."),
+page("Application · phase modulo a turn",tex`Angles that differ by a full turn give the same phase. The inverse of a unit complex number conjugates it, corresponding to reversing the rotation.`,"Multiply phases of 300° and 150°. Give the resulting angle and its inverse angle, each in [0,360).","Result angle=90|Inverse angle=270","Reduce the summed angle modulo 360.","450° wraps to 90°, and −90° wraps to 270°."),
+page("Retrieval · compare net turns",tex`Phase changes around a circuit add under multiplication. A zero net phase can come from cancellation or a nonzero integer number of full turns.`,"For turns of 170°, 140° and 50°, give the net angle reduced to [0,360) and the unreduced number of full turns.","Reduced angle=0|Unreduced turns=1","Add all three before reducing.","One full turn gives the identity phase.")
+]);
+// OPERATORS_END
 
+add("circulation",5,"Build circulation from an oriented boundary","circulation",[
+page("Construction",tex`Trace a rectangle counterclockwise from \((0,0)\) to \((w,0)\), \((w,h)\), \((0,h)\), and back. The 1-form \(A=Bx\,dy\) assigns a path contribution: multiply the vertical increment by \(Bx\) along each straight edge.`,"For width 3, height 2, B=4, compute the bottom and right edge contributions.","Bottom=0|Right=24","Bottom has dy=0. Right has x=3 and total dy=2.","The right edge contributes 4×3×2."),
+page("Observation",tex`On adjacent rectangles with the same orientation, the shared edge is traversed in opposite directions. Line integrals on that edge cancel when the rectangles are combined.`,"At x=1, two rectangles share a vertical edge of height 3. For B=2, find each side’s contribution.","From left=6|From right=-6","The left rectangle’s right edge goes up. The right rectangle’s left edge goes down.","The sum is zero."),
+page("Derivation · rectangular case of Green’s theorem",tex`For a \(C^1\) field \(P\,dx+Q\,dy\), the right-minus-left contributions integrate \(Q(w,y)-Q(0,y)\). Apply the FTC across the rectangle to get the integral of \(\partial_xQ\). The bottom-minus-top contributions similarly give the integral of \(-\partial_y P\).`,"For P=2y, Q=5x on a width-2, height-3 rectangle, compute the curl coefficient and boundary circulation.","Curl coefficient=3|Circulation=18","Subtract ∂P/∂y from ∂Q/∂x and multiply by area.","Both edge differences give the same result: 30−12=18."),
+page("Theorem · Stokes bridge",tex`Generalized Stokes gives \(\int_M d\omega=\int_{\partial M}\omega\) on a compact oriented smooth manifold with boundary for smooth forms of the appropriate degree. The rectangle argument proves the planar rectangular case, with oriented piecewise-smooth edges. A proof in charts uses a partition of unity and local cancellation.`,"If the curl is −2 over a region of area 5, give the counterclockwise circulation and the reversed circulation.","Positive orientation=-10|Reversed=10","Reversing the boundary multiplies the integral by −1.","The bulk curl integral gives −10 in the positive orientation."),
+page("Retrieval · choose a field for a given flux",tex`Suppose \(A=Bx\,dy\). Derive its circulation around a width-4, height-3 rectangle by comparing the vertical edges. Then reconstruct the constant \(B\) needed for a specified result.`,"Find B for counterclockwise circulation 18 and the circulation for the clockwise loop with that B.","B=1.5|Clockwise=-18","The factor linking B and circulation is the oriented area.","The area is 12, so B=18/12.")
+]);
+add("wilson",5,"Derive a gauge-invariant Wilson loop","wilson",[
+page("Construction",tex`Assign a unit complex phase to each oriented edge. Its phase transports a reference from the edge’s start to its end. Traversing an edge backward uses its inverse. A path multiplies the phases along its edges.`,"Four edges carry angle shifts 60°, 120°, 240°, and −90°. Give the net angle before and after reduction to [0,360).","Unreduced=330|Reduced=330","Add all four in the given orientation.","These shifts give a phase of 330°, equivalent to −30°."),
+page("Observation · gauge change",tex`Let a vertex reference change by the phase \(g_v=e^{i\phi_v}\), using the convention \(U'_{a\to b}=g_b U_{a\to b}g_a^{-1}\). Internal vertex phases cancel as one edge’s endpoint becomes the next edge’s start.`,"Edges 30°, 40°. Vertex shifts 10°, 50°, 20°. Find the new total and its change.","New total=80|Change=10","The endpoint shift is 20°−10°. The 50° cancels.","The two transformed edges have angles 70° and 10°."),
+page("Derivation · from holonomy to Wilson trace",tex`The ordered product around a loop based at \(v\) transforms as \(H'=g_v H g_v^{-1}\). For \(U(1)\) this equals \(H\). For matrix groups the trace is invariant by cyclicity, so the Wilson observable can be taken as \(\operatorname{tr}H\) in a chosen representation. Matrix factors retain path order.`,"Let H=[0 −1; 1 0] and g=diag(2,1/2) in SL(2,R). Find the upper-right entry of gHg⁻¹ and its trace.","Upper-right=-4|Trace=0","Conjugating a matrix by a diagonal matrix multiplies its (1,2) entry by the first diagonal value divided by the second.","The matrix changed under conjugation while its trace stayed fixed."),
+page("Application · Abelian flux",tex`For a smooth \(U(1)\) potential \(A\) defined on a spanning surface, the oriented boundary loop has \(W=\exp(i\oint A)=\exp(i\int dA)\) by Stokes. Flux is in radians. The exponential preserves it modulo \(2\pi\).`,"A surface has total flux 5π/2. Give the real and imaginary parts of W.","Real=0|Imaginary=1","Remove one full 2π turn.","The loop phase is π/2 modulo 2π."),
+page("Retrieval · compare winding and phase",tex`A single Abelian Wilson phase can agree for different fluxes. Reconstruct how exponentiation loses whole turns. Gauge invariance alone supplies no unique integer label from one such observation.`,"Two fluxes are π/3 and 7π/3. Give their difference in full turns and their common real part.","Full turns apart=1|Common real=0.5","Subtract the fluxes, then divide by 2π.","The phase is the same for both because their angles differ by 2π.")
+]);
+add("dream",6,"Test a DREAM-style retention hypothesis","dream",[
+page("Construction · toy model",tex`Treat the v5 source → kernel → observable → retention chain as a proposal. In this explicit toy model a source is \((s_1,s_2)\), and \(K_\lambda(s_1,s_2)=(s_1,\lambda s_2)\) for \(0\le\lambda\le1\). Only the sum of the filtered components is observed.`,"At λ=1/2 with source (3,4), find the filtered second component and the observation.","Filtered second=2|Observation=5","Multiply the second coordinate by λ, then add the first.","The observable compresses the two filtered components to one number."),
+page("Observation · test identifiability",tex`Fix \(\lambda=1/2\). Build a nonzero source shift that preserves the observation. Every source can be perturbed by this shift and remain in the same fiber of the observation map.`,"Use second-coordinate shift 4. Find the needed first-coordinate shift and the resulting observation for the shifted source from the prior page.","First shift=-2|Observation=5","Solve Δs₁+(1/2)Δs₂=0.","The new source (1,8) has the same observation as (3,4)."),
+page("Derivation · established linear algebra",tex`Two readings at distinct known values \(a,b\) give \(o_a=s_1+a s_2\), \(o_b=s_1+b s_2\). Subtract and divide by \(b-a\) to recover \(s_2\). Then recover \(s_1=o_a-a s_2\). This is an exact result for the declared model.`,"At a=1/4 and b=3/4, observations are 4 and 8. Recover both source components.","First component=2|Second component=8","A difference of 4 comes from a λ change of 1/2.","The solution (2,8) reproduces both readings."),
+page("DREAM hypothesis · stress test",tex`Hypothesis to test: stronger suppression reveals a stable spectral component. In the toy model, across readings, measurement error in the difference is amplified by \(1/|b-a|\) when reconstructing the second component. A claim of stability needs stated noise bounds and a precise observable.`,"With |b−a|=0.05 and each reading wrong by at most 0.01, find the worst difference error and worst recovered second-component error.","Difference error=0.02|Recovered error=0.4","Errors can have opposite signs. Divide the difference error by 0.05.","Closer parameter values make this inverse estimate less stable."),
+page("Retrieval · bound the claim",tex`Compare two models with an observation at one shared parameter. Ask what evidence would distinguish the models and under what error tolerance. This capstone proves statements about its toy map. A proposed physical DREAM connection needs its own definitions, derivation and tests.`,"At λ=1/2 compare sources (3,4) and (1,8). What is their observation difference there, and its absolute value at λ=1?","Difference at half=0|Gap at one=2","Apply the observation map at the two settings.","One shared reading leaves ambiguity. A second sufficiently separated reading can distinguish these sources.")
+]);
 
-
-<script>
-const LESSONS=[{"id": "logic-quantifiers", "module": "Foundations", "title": "Statements, quantifiers, and negation", "definition": "A proposition is a declarative statement that is either true or false. A predicate P(x) becomes a proposition after x is specified or quantified. The universal quantifier ∀ means 'for every'; the existential quantifier ∃ means 'there exists.'", "intuition": "Quantifiers tell you how much evidence is required. To prove ∀x P(x), handle an arbitrary x. To disprove it, one counterexample is enough. To prove ∃x P(x), one witness is enough.", "statement": "Negating a quantified statement swaps the quantifier and negates the predicate: ¬(∀x P(x)) ⇔ ∃x ¬P(x), and ¬(∃x P(x)) ⇔ ∀x ¬P(x).", "proof": "For ¬(∀x P(x)): saying 'it is not true that every x satisfies P' means at least one x fails P. That is exactly ∃x ¬P(x). The second equivalence is analogous.", "counter": "Common error: negating ∀x P(x) as ∀x ¬P(x). 'Not every student passed' does not mean 'every student failed'; it means at least one failed.", "connection": "This logic appears everywhere: ε-δ limits, compactness, continuity, convergence, and theorem hypotheses are quantifier structures.", "formula": "\\neg(\\forall x\\,P(x))\\iff \\exists x\\,\\neg P(x)", "visual": "logic", "exercise": {"q": "What is the correct negation of 'for every real x, x² ≥ 0'?", "a": ["There exists a real x with x² < 0", "For every real x, x² < 0", "There exists a real x with x² ≥ 0", "For every real x, x² ≤ 0"], "correct": 0, "why": "Negating ∀ swaps it to ∃, and ≥ becomes <."}, "proofsteps": ["Assume the universal claim is false.", "Then it cannot be the case that P(x) holds for every x.", "Therefore at least one x must fail P.", "Hence ∃x ¬P(x)."], "help": "Switch ∀↔∃ first, then negate the inner claim."}, {"id": "functions", "module": "Foundations", "title": "Functions, injectivity, surjectivity, inverse", "definition": "A function f:A→B assigns each x∈A exactly one value f(x)∈B. It is injective if f(x₁)=f(x₂) implies x₁=x₂. It is surjective if every y∈B equals f(x) for some x∈A. It is bijective if both hold.", "intuition": "Injective means no two inputs collide. Surjective means no target point is missed. Bijective means perfect one-to-one correspondence.", "statement": "A function has a two-sided inverse f⁻¹:B→A exactly when f is bijective.", "proof": "If f has an inverse, f(x₁)=f(x₂) implies applying f⁻¹ gives x₁=x₂, so f is injective. Also for any y∈B, x=f⁻¹(y) satisfies f(x)=y, so f is surjective. Conversely, if f is bijective, every y has exactly one preimage x; define f⁻¹(y)=x.", "counter": "f(x)=x² from ℝ to ℝ is neither injective nor surjective: x and −x collide, and negative outputs are missed. Restricting domain and codomain to [0,∞) makes it bijective.", "connection": "Inverse functions become inverse linear maps, coordinate changes, inverse problems, and local inverses via the inverse function theorem.", "formula": "f^{-1}\\circ f=\\operatorname{id}_A,\\qquad f\\circ f^{-1}=\\operatorname{id}_B", "visual": "functionmap", "exercise": {"q": "Why does f(x)=x² fail to have an inverse ℝ→ℝ?", "a": ["It is not injective and not surjective", "It is continuous", "It has a derivative", "Its graph is curved"], "correct": 0, "why": "Both x and −x map to the same value, and negative values are never reached."}, "proofsteps": ["Assume f has a two-sided inverse.", "Equality f(x₁)=f(x₂) survives applying f⁻¹.", "Therefore x₁=x₂, so f is injective.", "For any y, x=f⁻¹(y) satisfies f(x)=y, so f is surjective."], "help": "Think collisions (injective) and missed targets (surjective)."}, {"id": "contradiction", "module": "Proof Craft", "title": "Proof by contradiction: √2 is irrational", "definition": "A proof by contradiction assumes the negation of the desired conclusion and derives an impossibility.", "intuition": "Temporarily enter the world in which the claim is false. If the assumptions force a contradiction, that world cannot exist.", "statement": "√2 is irrational.", "proof": "Assume √2=a/b in lowest terms. Then a²=2b², so a is even: a=2k. Substitution gives b²=2k², so b is even. Thus a and b share factor 2, contradicting lowest terms.", "counter": "A contradiction must contradict an assumption or known fact, not merely produce something surprising.", "connection": "Contradiction recurs in analysis, number theory, topology, uniqueness proofs, and nonexistence arguments.", "formula": "\\sqrt2=\\frac ab\\Rightarrow a^2=2b^2\\Rightarrow 2\\mid a\\text{ and }2\\mid b\\;\\bot", "visual": "sqrt2", "exercise": {"q": "What is the contradiction in the classic √2 proof?", "a": ["a and b are both even despite being chosen coprime", "a² is positive", "b is nonzero", "2 is prime"], "correct": 0, "why": "If both are even, a/b was not in lowest terms."}, "proofsteps": ["Assume √2=a/b in lowest terms.", "Derive a²=2b², so a is even.", "Write a=2k and derive b is even.", "This contradicts the assumption that a and b are coprime."], "help": "The proof needs a minimal representation, then shows that representation was not minimal."}, {"id": "trig-euler", "module": "Geometry & Trigonometry", "title": "Unit circle, complex phase, and Euler’s formula", "definition": "For angle θ on the unit circle, the point has coordinates (cosθ,sinθ). Euler’s formula identifies the same rotation with e^{iθ}=cosθ+i sinθ.", "intuition": "Trigonometric functions are projections of a rotating unit vector. Complex exponentials package the two projections into one algebraic object.", "statement": "Multiplying unit complex numbers adds their angles: e^{iα}e^{iβ}=e^{i(α+β)}.", "proof": "Use Euler’s formula, multiply (cosα+i sinα)(cosβ+i sinβ), group real and imaginary parts, and apply the angle-addition identities.", "counter": "Angles are measured in radians in calculus identities such as d/dx sin x=cos x. Degrees introduce a conversion factor.", "connection": "Complex phases lead to Fourier analysis, oscillations, quantum phase, gauge holonomy, and Wilson loops.", "formula": "e^{i\\theta}=\\cos\\theta+i\\sin\\theta", "visual": "unitcircle", "exercise": {"q": "What does multiplication by e^{iθ} do geometrically?", "a": ["Rotates by θ without changing length", "Doubles the radius", "Reflects across x-axis", "Translates right"], "correct": 0, "why": "Its modulus is 1 and its argument is θ."}, "proofsteps": ["Write both factors using Euler’s formula.", "Multiply and group real and imaginary parts.", "Apply sine and cosine addition identities.", "Recognize e^{i(α+β)}."], "help": "Think rotation first, coordinates second."}, {"id": "vector-space", "module": "Linear Algebra", "title": "Vector spaces, span, independence, and basis", "definition": "A vector space is a set with vector addition and scalar multiplication satisfying the vector-space axioms. Span is all linear combinations. A list is independent if only the zero coefficient combination gives zero. A basis is an independent spanning set.", "intuition": "A basis is a coordinate language. Spanning says the vocabulary can express everything; independence says no basis word is redundant.", "statement": "Coordinates relative to a basis are unique.", "proof": "If v=Σaᵢbᵢ=Σcᵢbᵢ, subtract to get Σ(aᵢ−cᵢ)bᵢ=0. Independence forces every aᵢ−cᵢ=0.", "counter": "Two collinear vectors in ℝ² may span only a line. Three vectors in ℝ² can span the plane but cannot all be independent.", "connection": "Basis choice underlies matrices, Fourier series, eigenbases, tangent spaces, function spaces, and numerical approximation.", "formula": "v=\\sum_{i=1}^n c_i b_i", "visual": "basis", "exercise": {"q": "Why are coordinates in a basis unique?", "a": ["Independence prevents two different coefficient lists from representing the same vector", "Spanning alone guarantees uniqueness", "Every basis is orthogonal", "Matrices are square"], "correct": 0, "why": "Subtract two representations and use independence."}, "proofsteps": ["Assume two basis expansions of the same vector.", "Subtract the expansions.", "Obtain a linear combination equal to zero.", "Use independence to conclude every coefficient difference is zero."], "help": "Span gives existence; independence gives uniqueness."}, {"id": "linear-map", "module": "Linear Algebra", "title": "Linear maps, kernel, image, rank–nullity", "definition": "A linear map T:V→W satisfies T(av+bw)=aT(v)+bT(w). Its kernel is {v:T(v)=0}; its image is {T(v):v∈V}.", "intuition": "The kernel is what the map cannot see. The image is what the map can produce.", "statement": "For finite-dimensional V, dim V = dim ker T + dim im T.", "proof": "Choose a basis of ker T and extend it to a basis of V. The images of the added basis vectors form a basis of im T. Counting gives rank–nullity.", "counter": "A nonzero kernel means T is not injective: v and v+k have the same image for any k∈ker T.", "connection": "Rank–nullity is the finite-dimensional core of identifiability, inverse problems, gauge redundancy, and information loss.", "formula": "\\dim V=\\dim\\ker T+\\dim\\operatorname{im}T", "visual": "linear", "exercise": {"q": "If T:ℝ⁵→ℝ³ has rank 3, what is nullity?", "a": ["2", "3", "5", "8"], "correct": 0, "why": "Rank–nullity gives 5=nullity+3."}, "proofsteps": ["Choose a basis of ker T.", "Extend it to a basis of V.", "Show images of the added vectors span im T.", "Show those images are independent; count dimensions."], "help": "Count input directions as visible directions + invisible directions."}, {"id": "eigen", "module": "Linear Algebra", "title": "Eigenvalues and eigenvectors — from definition to geometry", "definition": "For T:V→V, a nonzero vector v is an eigenvector with eigenvalue λ if T(v)=λv. The line through v is invariant under T.", "intuition": "Most vectors change length and direction. An eigenvector is a preferred direction that does not turn; λ says how it scales or flips.", "statement": "λ is an eigenvalue of a square matrix A exactly when det(A−λI)=0.", "proof": "Av=λv with v≠0 iff (A−λI)v=0 has a nonzero solution. A square matrix has a nontrivial kernel exactly when it is singular, equivalent to determinant zero.", "counter": "The zero vector is not an eigenvector. Also, real matrices can have complex eigenvalues.", "connection": "Eigenstructure controls Aⁿ, normal modes, differential equations, PCA, quantum observables, PSD operators, spectral geometry, and kernel operators.", "formula": "Av=\\lambda v\\quad\\Longleftrightarrow\\quad \\det(A-\\lambda I)=0", "visual": "eigen", "exercise": {"q": "What is the defining geometric property of an eigenvector?", "a": ["Its direction is preserved up to scaling/sign", "Its length is always 1", "It lies in the kernel", "It is perpendicular to every vector"], "correct": 0, "why": "Av=λv means the image lies on the same line as v."}, "proofsteps": ["Start from Av=λv with v≠0.", "Rearrange to (A−λI)v=0.", "A nonzero solution means A−λI has nontrivial kernel.", "For a square matrix this is equivalent to determinant zero."], "help": "Definition first: invariant direction. The determinant equation is a consequence."}, {"id": "projection", "module": "Linear Algebra", "title": "Inner products, orthogonality, projection, least squares", "definition": "An inner product ⟨u,v⟩ measures alignment and induces ||v||=√⟨v,v⟩. Vectors are orthogonal when ⟨u,v⟩=0. Orthogonal projection onto a subspace gives the closest point in that subspace.", "intuition": "Projection decomposes v into a visible component inside the subspace and a perpendicular residual.", "statement": "If p is the orthogonal projection of v onto S, then p uniquely minimizes ||v−s|| over s∈S.", "proof": "For any s∈S, v−s=(v−p)+(p−s), and the terms are orthogonal. Pythagoras gives ||v−s||²=||v−p||²+||p−s||².", "counter": "Dropping a coordinate is not generally orthogonal projection unless the geometry/basis makes it so.", "connection": "Least squares, Fourier coefficients, regression, Hilbert spaces, quantum amplitudes, and signal decomposition are projection problems.", "formula": "v=p+r,\\qquad p\\in S,\\ r\\perp S", "visual": "projection", "exercise": {"q": "Why is orthogonal projection the closest point in a subspace?", "a": ["Pythagoras adds a nonnegative squared residual for every other candidate", "Projection preserves all lengths", "The subspace is finite", "Dot products are always positive"], "correct": 0, "why": "Any other candidate adds the orthogonal component p−s."}, "proofsteps": ["Decompose v−s=(v−p)+(p−s).", "Use orthogonality.", "Apply Pythagoras.", "Conclude every other s has at least as large distance."], "help": "Closest-point proof = right triangle + Pythagoras."}, {"id": "sequence-limit", "module": "Analysis", "title": "Sequences and ε–N convergence", "definition": "a_n→L if for every ε>0 there exists N such that n≥N implies |a_n−L|<ε.", "intuition": "You choose any tolerance. I must eventually trap every later term inside it.", "statement": "1/n→0.", "proof": "Given ε>0, choose N>1/ε. Then n≥N implies 1/n≤1/N<ε.", "counter": "Seeing many terms near a number is not proof; the definition controls all sufficiently late terms.", "connection": "This quantifier pattern is the prototype for function limits, continuity, series, metric convergence, and operator convergence.", "formula": "\\forall\\varepsilon>0\\ \\exists N\\ \\forall n\\ge N:\\ |a_n-L|<\\varepsilon", "visual": "sequence", "exercise": {"q": "For a_n=1/n, which choice guarantees |a_n|<ε for all n≥N?", "a": ["Choose N>1/ε", "Choose N=ε", "Choose N<ε", "Any N works"], "correct": 0, "why": "If n≥N>1/ε then 1/n<ε."}, "proofsteps": ["Let ε>0 be arbitrary.", "Choose N>1/ε.", "For n≥N, compare 1/n with 1/N.", "Conclude |1/n−0|<ε."], "help": "Solve the desired inequality for N."}, {"id": "epsilon-delta", "module": "Analysis", "title": "Function limits and ε–δ reasoning", "definition": "lim_{x→a}f(x)=L means: for every ε>0 there exists δ>0 such that 0<|x−a|<δ implies |f(x)−L|<ε.", "intuition": "The output challenge ε is announced first. You choose an input tolerance δ that guarantees it.", "statement": "lim_{x→2}(3x+1)=7.", "proof": "|(3x+1)−7|=3|x−2|. Given ε>0 choose δ=ε/3.", "counter": "δ generally depends on ε. One fixed δ rarely proves a nonconstant limit.", "connection": "ε–δ formalizes stability of outputs under small input perturbations.", "formula": "\\forall\\varepsilon>0\\ \\exists\\delta>0:\\ 0<|x-a|<\\delta\\Rightarrow|f(x)-L|<\\varepsilon", "visual": "epsilon", "exercise": {"q": "For f(x)=3x+1 at x→2, a valid δ is:", "a": ["ε/3", "3ε", "ε²", "1/ε"], "correct": 0, "why": "Output error is 3 times input error."}, "proofsteps": ["Start with |f(x)−L|<ε.", "Simplify to 3|x−2|<ε.", "Choose δ=ε/3.", "Verify the implication."], "help": "Work backward from the output inequality."}, {"id": "derivative-mvt", "module": "Calculus", "title": "Derivative, Mean Value Theorem, and monotonicity", "definition": "f'(a)=lim_{h→0}[f(a+h)−f(a)]/h is the limiting secant slope and first-order linear approximation coefficient.", "intuition": "Zoom into a smooth curve near a point; it increasingly resembles its tangent line.", "statement": "If f is continuous on [a,b] and differentiable on (a,b), some c satisfies f'(c)=[f(b)−f(a)]/(b−a).", "proof": "Subtract the secant line ℓ: g=f−ℓ has g(a)=g(b). Rolle’s theorem gives g'(c)=0, hence f'(c)=ℓ'.", "counter": "A discontinuity or corner can invalidate the theorem’s hypotheses.", "connection": "MVT turns local derivative information into global monotonicity, uniqueness, and error bounds.", "formula": "f'(c)=\\frac{f(b)-f(a)}{b-a}", "visual": "mvt", "exercise": {"q": "If f'(x)>0 everywhere on an interval, what does MVT imply?", "a": ["f is strictly increasing there", "f is constant", "f has no values", "f must be quadratic"], "correct": 0, "why": "For x₂>x₁, MVT gives f(x₂)−f(x₁)=f'(c)(x₂−x₁)>0."}, "proofsteps": ["Build the endpoint secant line ℓ.", "Define g=f−ℓ so g(a)=g(b).", "Apply Rolle’s theorem.", "Rearrange g'(c)=0 to obtain the secant slope."], "help": "Some tangent is parallel to the endpoint secant."}, {"id": "ftc", "module": "Calculus", "title": "Integral and Fundamental Theorem of Calculus", "definition": "The Riemann integral is a limit of sums f(x_i*)Δx. The accumulation function A(x)=∫_a^x f(t)dt records signed area accumulated up to x.", "intuition": "Move the endpoint by tiny h; the extra area is approximately f(x)h, so area accumulates at rate f(x).", "statement": "If f is continuous, A'(x)=f(x).", "proof": "[A(x+h)−A(x)]/h=(1/h)∫_x^{x+h}f(t)dt, the average value of f on the shrinking interval. Continuity makes this approach f(x).", "counter": "Bad discontinuities can spoil pointwise differentiability of the accumulation function.", "connection": "FTC unifies differentiation and integration as inverse local/global operations.", "formula": "\\frac{d}{dx}\\int_a^x f(t)\\,dt=f(x)", "visual": "ftc", "exercise": {"q": "Why does the difference quotient for A become an average value of f?", "a": ["A(x+h)−A(x)=∫_x^{x+h}f and division by h divides by interval width", "Derivatives equal zero", "f is periodic", "Area is always positive"], "correct": 0, "why": "The numerator is exactly newly accumulated area over width h."}, "proofsteps": ["Write A(x+h)−A(x)=∫_x^{x+h}f.", "Divide by h.", "Recognize an average value.", "Use continuity as h→0."], "help": "New area ≈ height × tiny width."}, {"id": "jacobian-gradient", "module": "Multivariable Calculus", "title": "Derivative as a linear map: Jacobian and gradient", "definition": "Differentiability of F:ℝⁿ→ℝᵐ at x means F(x+h)=F(x)+DF_x(h)+o(||h||). DF_x is linear; its coordinate matrix is the Jacobian. For scalar f, Df_x(h)=∇f(x)·h.", "intuition": "The derivative is fundamentally the best local linear transformation, not merely a list of partial derivatives.", "statement": "For unit u, D_u f=∇f·u≤||∇f||, with equality in the gradient direction.", "proof": "Apply Cauchy–Schwarz: ∇f·u≤||∇f||||u||=||∇f||.", "counter": "Existence of all partial derivatives at a point does not alone guarantee differentiability.", "connection": "Jacobians control coordinate changes, local invertibility, coarea factors, nonlinear dynamics, and backpropagation.", "formula": "F(x+h)=F(x)+J_F(x)h+o(\\|h\\|)", "visual": "jacobian", "exercise": {"q": "Why does the gradient point in steepest-increase direction?", "a": ["Cauchy–Schwarz maximizes ∇f·u when u is parallel to ∇f", "Gradients are always unit", "Contours are circles", "Hessian is zero"], "correct": 0, "why": "Directional derivative is a dot product with a unit vector."}, "proofsteps": ["Write D_u f=∇f·u.", "Apply Cauchy–Schwarz.", "Use ||u||=1.", "Equality occurs when u is parallel to ∇f."], "help": "Directional derivative = projection of gradient onto your direction."}, {"id": "metric-compact", "module": "Analysis", "title": "Metric spaces, open sets, compactness", "definition": "A metric space has a distance d satisfying positivity, symmetry, and triangle inequality. A set is compact if every open cover has a finite subcover.", "intuition": "Compactness is a hidden finiteness principle inside an infinite set.", "statement": "In ℝⁿ, compact iff closed and bounded. Continuous functions on compact sets attain extrema.", "proof": "For the extreme-value result, f(K) is compact because continuous images of compact sets are compact. A nonempty compact subset of ℝ contains its supremum and infimum.", "counter": "[0,∞) is closed but not compact; (0,1) is bounded but not compact.", "connection": "Compactness powers existence proofs, subsequence extraction, operator theory, PDE, and optimization.", "formula": "K\\text{ compact}\\Rightarrow f(K)\\text{ compact for continuous }f", "visual": "compact", "exercise": {"q": "Which set is compact in ℝ?", "a": ["[0,1]", "(0,1)", "[0,∞)", "ℝ"], "correct": 0, "why": "By Heine–Borel, compact subsets of ℝ are exactly closed and bounded."}, "proofsteps": ["Take continuous f on compact K.", "Continuous images preserve compactness.", "Therefore f(K) is compact in ℝ.", "A compact subset of ℝ contains its supremum and infimum."], "help": "In Euclidean space: compact = closed + bounded."}, {"id": "hilbert-kernel", "module": "Operators & Function Spaces", "title": "L², bounded operators, integral kernels", "definition": "L² consists of functions with finite ∫|f|². It is a Hilbert space with inner product ⟨f,g⟩=∫f ḡ. An integral operator can be (Tf)(x)=∫K(x,y)f(y)dy.", "intuition": "Linear algebra survives in infinite dimensions: vectors become functions, matrices become operators, and matrix entries become a kernel K(x,y).", "statement": "If K∈L²(X×Y), the associated integral operator is bounded L²(Y)→L²(X).", "proof": "For each x, Cauchy–Schwarz gives |Tf(x)|²≤(∫|K(x,y)|²dy)||f||². Integrating x yields ||Tf||²≤||K||²_{L²(X×Y)}||f||².", "counter": "Not every linear operator on an infinite-dimensional normed space is bounded.", "connection": "This bridges to smoothing kernels, Green operators, quantum operators, signal transforms, and the DREAM kernel picture.", "formula": "(Tf)(x)=\\int K(x,y)f(y)\\,dy", "visual": "kernel", "exercise": {"q": "What plays the role of a matrix entry in an integral operator?", "a": ["The kernel K(x,y)", "The norm ||f|| only", "The variable x alone", "The integration sign alone"], "correct": 0, "why": "K(x,y) weights how source y contributes to output x."}, "proofsteps": ["Apply Cauchy–Schwarz to the y-integral.", "Bound |Tf(x)|² by a kernel factor times ||f||².", "Integrate the bound over x.", "Recognize the L² norm of K."], "help": "Matrix sum Σ_j A_ijv_j becomes integral ∫K(x,y)f(y)dy."}, {"id": "inverse-problems", "module": "Operators & Function Spaces", "title": "Null spaces, identifiability, inverse problems", "definition": "Given y=Tx, an inverse problem asks for x. Identifiability means distinct admissible inputs produce distinct observations. A nontrivial kernel destroys uniqueness for linear T.", "intuition": "If the forward process erases a direction, no algorithm can uniquely reconstruct that direction from output alone.", "statement": "If k∈ker T and k≠0, then T(x+k)=T(x).", "proof": "Linearity gives T(x+k)=Tx+Tk=Tx.", "counter": "Regularization can select a preferred solution but cannot restore information absent from the data.", "connection": "Central to tomography, deblurring, ML, inverse PDEs, gauge redundancy, and kernel/push-forward interpretation.", "formula": "k\\in\\ker T\\Rightarrow T(x+k)=T(x)", "visual": "inverse", "exercise": {"q": "If T has a nonzero kernel, what fails immediately?", "a": ["Uniqueness of the inverse", "Linearity", "Existence of outputs", "Triangle inequality"], "correct": 0, "why": "Inputs differing by a kernel vector produce identical data."}, "proofsteps": ["Take nonzero k∈ker T.", "Compare x and x+k.", "Use linearity.", "Since Tk=0, outputs are identical."], "help": "Kernel directions are invisible to the measurement."}, {"id": "manifold-stokes", "module": "Geometry & Topology", "title": "Manifolds, differential forms, and Stokes’ theorem", "definition": "A smooth manifold is locally modeled on ℝⁿ via compatible charts. Differential k-forms are coordinate-independent objects designed for integration over oriented k-dimensional pieces.", "intuition": "Coordinates are descriptions, not the geometry itself. Forms are built so integration behaves correctly under coordinate changes.", "statement": "Generalized Stokes theorem: ∫_M dω = ∫_{∂M}ω.", "proof": "A full proof uses partitions of unity: reduce to coordinate patches, apply Euclidean Stokes locally, and cancel contributions on internal patch boundaries.", "counter": "Orientation and regularity hypotheses matter.", "connection": "This contains FTC, Green’s theorem, divergence theorem, and classical Stokes theorem.", "formula": "\\int_M d\\omega=\\int_{\\partial M}\\omega", "visual": "stokes", "exercise": {"q": "What is the structural message of Stokes’ theorem?", "a": ["Bulk derivative integral equals boundary integral of the original form", "Every manifold is flat", "All boundaries vanish", "Coordinates are unique"], "correct": 0, "why": "It converts an interior derivative integral into a boundary integral."}, "proofsteps": ["Cover the manifold by coordinate charts.", "Use a partition of unity.", "Apply Euclidean Stokes on each piece.", "Internal boundaries cancel; only ∂M remains."], "help": "Boundary and bulk are two descriptions of the same differential structure."}, {"id": "wilson", "module": "Gauge & Topology", "title": "Connection, curvature, holonomy, Wilson loops", "definition": "A connection describes parallel transport. In Abelian U(1), locally use a 1-form A; curvature is F=dA. A Wilson loop is W(γ)=exp(i∮_γ A).", "intuition": "Move a phase reference around a closed loop. If it returns changed, the loop detected accumulated gauge/geometric structure.", "statement": "For Abelian U(1), Stokes gives ∮_{∂Σ}A=∫_ΣF, hence W(∂Σ)=exp(i∫_ΣF), when the fields are appropriately defined.", "proof": "Apply Stokes to A: ∫_{∂Σ}A=∫_ΣdA. Substitute F=dA and exponentiate.", "counter": "W(γ)=1 alone does not uniquely determine an integer topological charge without additional global/bundle assumptions.", "connection": "Wilson loops connect local connection data to global loop observables.", "formula": "W(\\gamma)=\\exp\\!\\left(i\\oint_\\gamma A\\right)", "visual": "wilson", "exercise": {"q": "In Abelian gauge theory, what does curvature satisfy locally?", "a": ["F=dA", "F=A² always", "F=0 always", "F is a coordinate scalar"], "correct": 0, "why": "For U(1), curvature is the exterior derivative of the connection 1-form."}, "proofsteps": ["Let γ=∂Σ.", "Apply generalized Stokes to A.", "Replace dA by curvature F.", "Exponentiate to obtain the Wilson-loop phase relation."], "help": "Connection lives on paths; curvature is local; holonomy is the accumulated closed-loop effect."}, {"id": "minkowski", "module": "Relativity", "title": "Minkowski metric and Lorentz invariance", "definition": "Minkowski spacetime is ℝ⁴ with metric signature (−,+,+,+) or the opposite convention. The interval is ds²=−c²dt²+dx²+dy²+dz².", "intuition": "Observers disagree on space and time separately but agree on spacetime interval and causal structure.", "statement": "Lorentz transformations satisfy ΛᵀηΛ=η.", "proof": "For x'=Λx, x'^Tηx'=x^TΛ^TηΛx=x^Tηx.", "counter": "Lorentz transformations are not Euclidean rotations because the metric has mixed signs.", "connection": "ΛᵀηΛ=η is the indefinite-metric analogue of QᵀQ=I.", "formula": "\\Lambda^T\\eta\\Lambda=\\eta", "visual": "minkowski", "exercise": {"q": "What does a Lorentz transformation preserve?", "a": ["The Minkowski interval", "Euclidean spatial distance alone", "Time coordinate alone", "Every coordinate separately"], "correct": 0, "why": "Space and time mix, but the spacetime quadratic form remains invariant."}, "proofsteps": ["Write x'=Λx.", "Compute x'^Tηx'.", "Insert Λ^TηΛ=η.", "Conclude invariance."], "help": "Compare Lorentz transformations with rotations: both preserve a metric."}, {"id": "coarea", "module": "Measure & Geometry", "title": "Fibers, Jacobians, push-forwards, coarea", "definition": "For F:M→N with dim M≥dim N, a fiber F⁻¹(y) is the set of source points mapping to y. Coarea decomposes integration on M into integration over y and then along fibers.", "intuition": "Regroup source points by which output they produce. Local compression is controlled by a Jacobian factor.", "statement": "One form is ∫_M gJ_F = ∫_N(∫_{F⁻¹(y)}g dH^{m−n})dy, under standard regularity assumptions.", "proof": "A full proof is a geometric-measure-theory theorem. Locally choose coordinates adapted to F, use ordinary change of variables in normal directions, integrate tangent/fiber directions, then patch.", "counter": "Small Jacobian can enhance push-forward density, but does not automatically create a singularity; integrability and fiber geometry matter.", "connection": "Coarea links level sets, fibers, Jacobians, tomography, geometric measure theory, and DREAM-style focusing.", "formula": "\\int_M gJ_F=\\int_N\\left(\\int_{F^{-1}(y)}g\\,d\\mathcal H^{m-n}\\right)dy", "visual": "coarea", "exercise": {"q": "What is a fiber F⁻¹(y)?", "a": ["All source points mapped to the same output y", "The derivative matrix only", "A coordinate axis", "The kernel of every map"], "correct": 0, "why": "A fiber is the preimage of one target point."}, "proofsteps": ["Use local coordinates adapted to F.", "Separate normal/output directions from tangent/fiber directions.", "Apply change of variables to output directions.", "Integrate remaining directions along fibers and patch locally."], "help": "Coarea = integrate by output value, then along all source points sharing that value."}, {"id": "dream-synthesis", "module": "DREAM Bridge", "title": "Kernel → push-forward → focusing → retention → spectrum", "definition": "Treat the framework as a composition of mathematical structures: an operator/kernel maps source data to observables; non-invertibility limits identifiability; push-forward geometry may concentrate density; retention laws encode scale dependence; spectral counting laws encode scaling dimension.", "intuition": "Do not treat formulas as isolated facts. Ask what space each object lives in, what map acts, what is invariant, and what information is lost.", "statement": "O(x)=∫K_λ(x;X)Φ(X)dμ(X) is mathematically an integral transform. Claims about invertibility, focusing, retention, or spectral dimension each require separate hypotheses.", "proof": "There is no single theorem proving an entire framework. The rigorous task is modular: establish operator assumptions, analyze kernel/null space, justify any push-forward/coarea step, derive or fit retention under explicit assumptions, and test spectral scaling separately.", "counter": "A visually good fit or suggestive analogy is not a proof of mechanism. Mathematical equivalence, empirical fit, and physical interpretation are different claims.", "connection": "Logic identifies claims; analysis controls limits; operator theory handles invertibility; geometry handles Jacobians/fibers; topology handles loop invariants.", "formula": "O(x)=\\int K_\\lambda(x;X)\\Phi(X)\\,d\\mu(X)", "visual": "dream", "exercise": {"q": "How should a multi-stage mathematical framework be evaluated?", "a": ["Verify the hypotheses and derivation of each bridge separately", "Treat all formulas as one theorem", "Assume a fit proves mechanism", "Ignore identifiability"], "correct": 0, "why": "Different layers require different assumptions and evidence."}, "proofsteps": ["Identify spaces, objects, and maps.", "State hypotheses needed at each step.", "Separate exact derivation from modeling assumptions or empirical fits.", "Test identifiability and alternatives before interpreting the synthesis."], "help": "Do not believe a chain because it is elegant; verify every link."}];
-const $=id=>document.getElementById(id), $$=q=>[...document.querySelectorAll(q)];
-let state={index:0,tab:"definition",quizPassed:{},proofPassed:{},proofPick:[],slider:50};
-try{const s=JSON.parse(localStorage.getItem("mathforge.progress.v1"));if(s)state={...state,...s}}catch{}
-const save=()=>localStorage.setItem("mathforge.progress.v1",JSON.stringify(state));
-const lesson=()=>LESSONS[state.index], passed=()=>!!state.quizPassed[lesson().id]&&!!state.proofPassed[lesson().id];
-function typeset(){if(window.MathJax?.typesetPromise)MathJax.typesetPromise().catch(()=>{})}
-
-function escapeLessonHtml(s){
- return String(s??"")
-  .replace(/&/g,"&amp;")
-  .replace(/</g,"&lt;")
-  .replace(/>/g,"&gt;")
-  .replace(/"/g,"&quot;")
-  .replace(/'/g,"&#039;");
-}
-function autoMathifyLessonText(s){
- let t=escapeLessonHtml(s).replace(/\r\n/g,"\n");
-
- // Protect explicit MathJax delimiters if they already exist.
- const stash=[];
- t=t.replace(/\\\[[\s\S]*?\\\]|\\\([\s\S]*?\\\)|\$\$[\s\S]*?\$\$|\$[^$\n]+\$/g,m=>{
-   const k="@@MATH"+stash.length+"@@";stash.push(m);return k;
- });
-
- // Wrap compact math-like tokens containing clear operators or arrows.
- t=t.replace(/(^|[\s(])([^\s<>{}]{0,80}(?:=|≤|≥|≠|→|⇔|∈|⊂|⊆|<|>)[^\s<>{}]{0,80})(?=[\s).,;:]|$)/g,
-   (m,p1,p2)=>`${p1}\\(${p2}\\)`);
-
- // Wrap compact function/map signatures such as f:A→B or T:V→W if still unwrapped.
- t=t.replace(/(^|[\s(])([A-Za-z][A-Za-z0-9'⁻^-]*:[^\s]{1,40}→[^\s]{1,40})(?=[\s).,;:]|$)/g,
-   (m,p1,p2)=>`${p1}\\(${p2}\\)`);
-
- // Restore protected math.
- stash.forEach((m,i)=>{t=t.replaceAll("@@MATH"+i+"@@",m)});
- return t;
-}
-function lessonTextToHtml(raw){
- let s=autoMathifyLessonText(raw);
- const lines=s.split("\n");
- let out=[], inList=false;
- for(const ln0 of lines){
-  const ln=ln0.trimEnd();
-  if(!ln.trim()){
-   if(inList){out.push("</div>");inList=false}
-   continue;
-  }
-  const trimmed=ln.trim();
-  const heading=trimmed.match(/^#{1,4}\s+(.+)$/);
-  const bullet=trimmed.match(/^[-*]\s+(.+)$/);
-  const numbered=trimmed.match(/^\d+[.)]\s+(.+)$/);
-
-  if(heading){
-   if(inList){out.push("</div>");inList=false}
-   out.push(`<div class="lessonHeading">${heading[1]}</div>`);
-  }else if(bullet || numbered){
-   if(!inList){out.push("<div>");inList=true}
-   out.push(`<div class="lessonBullet">• ${bullet?bullet[1]:numbered[1]}</div>`);
-  }else{
-   if(inList){out.push("</div>");inList=false}
-   out.push(`<div class="lessonPara">${ln}</div>`);
-  }
- }
- if(inList)out.push("</div>");
- return out.join("");
-}
-
-function setMath(id,tex){$(id).innerHTML=`\\[${tex}\\]`}
-function render(){
- const L=lesson();$("eyebrow").textContent=`${L.module} · Lesson ${state.index+1} of ${LESSONS.length}`;$("title").textContent=L.title;setMath("formula",L.formula);$("theoryText").innerHTML=lessonTextToHtml(L[state.tab]);
- $$(".tab").forEach(b=>b.classList.toggle("active",b.dataset.tab===state.tab));renderQuiz();renderProof();drawScene();
- $("prevBtn").disabled=state.index===0;$("nextBtn").disabled=!passed();$("progressText").textContent=`${LESSONS.filter(x=>state.quizPassed[x.id]&&state.proofPassed[x.id]).length}/${LESSONS.length} lessons proven`;typeset();save();
-}
-function renderQuiz(){
- const L=lesson(),done=!!state.quizPassed[L.id];$("question").textContent=L.exercise.q;$("answers").innerHTML=L.exercise.a.map((a,i)=>`<button class="ans ${done&&i===L.exercise.correct?"good":""}" data-i="${i}" ${done?"disabled":""}>${a}</button>`).join("");
- $("quizFeedback").className="feedback "+(done?"good":"");$("quizFeedback").textContent=done?L.exercise.why:"";
- $$(".ans").forEach(b=>b.onclick=()=>{if(+b.dataset.i===L.exercise.correct){state.quizPassed[L.id]=true;render()}else{b.classList.add("bad");$("quizFeedback").textContent="Not yet. Return to Definition/Theorem or use Hint.";setTimeout(()=>b.classList.remove("bad"),600)}})
-}
-function shuffled(L){let a=L.proofsteps.map((t,i)=>({t,i})),seed=L.id.split("").reduce((n,c)=>n+c.charCodeAt(0),0);for(let i=a.length-1;i>0;i--){seed=(seed*9301+49297)%233280;let j=Math.floor(seed/233280*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
-function renderProof(){
- const L=lesson(),done=!!state.proofPassed[L.id];$("proofSteps").innerHTML=shuffled(L).map(o=>`<button class="stepbtn ${done?"good":""}" data-o="${o.i}" ${done?"disabled":""}>${o.t}</button>`).join("");
- $("proofSeq").textContent=done?"Proof order verified.":state.proofPick.length?`Selected: ${state.proofPick.map(i=>i+1).join(" → ")}`:"";$("proofFeedback").className="feedback "+(done?"good":"");$("proofFeedback").textContent=done?"Logical dependency reconstructed.":"";
- $$(".stepbtn").forEach(b=>b.onclick=()=>{state.proofPick.push(+b.dataset.o);if(state.proofPick.length===L.proofsteps.length){let ok=state.proofPick.every((v,i)=>v===i);if(ok){state.proofPassed[L.id]=true;state.proofPick=[];render()}else{$("proofFeedback").textContent="The statements may be true, but the dependency order is wrong. Reset and ask which step justifies the next.";state.proofPick=[];setTimeout(renderProof,650)}}else renderProof()})
-}
-$$(".tab").forEach(b=>b.onclick=()=>{state.tab=b.dataset.tab;render()});
-$("prevBtn").onclick=()=>{if(state.index>0){state.index--;state.tab="definition";state.proofPick=[];render()}};
-$("nextBtn").onclick=()=>{if(passed()&&state.index<LESSONS.length-1){state.index++;state.tab="definition";state.proofPick=[];render()}};
-$("hintBtn").onclick=()=>{$("quizFeedback").textContent=lesson().help};
-$("undoProofBtn").onclick=()=>{state.proofPick.pop();renderProof()};$("resetProofBtn").onclick=()=>{state.proofPick=[];renderProof()};
-$("helpBtn").onclick=()=>{$("helpTitle").textContent=`Teach me: ${lesson().title}`;$("helpText").textContent=`Definition: ${lesson().definition}  Intuition: ${lesson().intuition}`;setMath("helpFormula",lesson().formula);$("helpOverlay").classList.remove("hidden");typeset()};
-$("closeHelp").onclick=()=>$("helpOverlay").classList.add("hidden");
-$("narrateBtn").onclick=()=>{if("speechSynthesis"in window){speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(`${lesson().title}. ${lesson().definition}. ${lesson().intuition}`);u.rate=.92;speechSynthesis.speak(u)}};
-$("roadmapBtn").onclick=()=>{$("roadmap").innerHTML=[...new Set(LESSONS.map(x=>x.module))].map(m=>`<div class="road"><b>${m}</b><br>${LESSONS.filter(x=>x.module===m).map(x=>x.title).join("<br>")}</div>`).join("");$("roadmapOverlay").classList.remove("hidden")};$("closeRoadmap").onclick=()=>$("roadmapOverlay").classList.add("hidden");
-$("exportBtn").onclick=()=>{const blob=new Blob([JSON.stringify(state,null,2)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="mathforge-progress.json";a.click();URL.revokeObjectURL(a.href)};
-$("importBtn").onclick=()=>$("importFile").click();$("importFile").onchange=async e=>{try{state={...state,...JSON.parse(await e.target.files[0].text())};render()}catch{alert("Invalid progress file.")}};
-$("sceneSlider").oninput=e=>{state.slider=+e.target.value;drawScene();save()};
-
-// (old Groq code removed — replaced by floating bubble UI)
-
-
-function S(tag,a={},t=""){let e=document.createElementNS("http://www.w3.org/2000/svg",tag);Object.entries(a).forEach(([k,v])=>e.setAttribute(k,v));if(t)e.textContent=t;return e}
-function clear(){let v=$("viz");v.innerHTML="";v.append(S("rect",{x:0,y:0,width:900,height:520,fill:"#07111a"}));return v}
-function line(v,x1,y1,x2,y2,c="#6edcff",w=2,d=""){let e=S("line",{x1,y1,x2,y2,stroke:c,"stroke-width":w});if(d)e.setAttribute("stroke-dasharray",d);v.append(e)}
-function circ(v,cx,cy,r,c="#6edcff",f="none",w=2){v.append(S("circle",{cx,cy,r,stroke:c,fill:f,"stroke-width":w}))}
-function txt(v,x,y,t,c="#dceaf4",s=15,a="middle"){v.append(S("text",{x,y,fill:c,"font-size":s,"text-anchor":a,"font-family":"system-ui"},t))}
-function arrow(v,x1,y1,x2,y2,c="#6edcff",w=3){line(v,x1,y1,x2,y2,c,w);let a=Math.atan2(y2-y1,x2-x1),L=10;line(v,x2,y2,x2-L*Math.cos(a-.5),y2-L*Math.sin(a-.5),c,w);line(v,x2,y2,x2-L*Math.cos(a+.5),y2-L*Math.sin(a+.5),c,w)}
-function axes(v){line(v,60,260,840,260,"#526b7f",1);line(v,450,40,450,480,"#526b7f",1)}
-function drawScene(){
- const L=lesson(),v=clear(),t=state.slider/100;$("visualTitle").textContent=`Visual model · ${L.title}`;
- switch(L.visual){
- case"logic":txt(v,150,80,"Universe","#9eb3c5",16);v.append(S("rect",{x:80,y:110,width:740,height:300,rx:25,fill:"#0d1b28",stroke:"#36566f"}));circ(v,335,260,115,"#6edcff","rgba(110,220,255,.05)",3);txt(v,335,260,"P(x) true");circ(v,610,260,75,"#ff9a9a","rgba(255,154,154,.05)",3);txt(v,610,260,"fails P");txt(v,450,455,"¬∀ means: at least one counterexample exists","#ffd77a",18);break;
- case"functionmap":[150,220,290,360].forEach((y,i)=>{circ(v,210,y,18,"#6edcff","#10283a");circ(v,690,y,18,"#bca3ff","#251d38");txt(v,210,y+5,String(i+1),"#fff",13);txt(v,690,y+5,String.fromCharCode(97+i),"#fff",13)});[0,1,2,3].forEach((i)=>arrow(v,230,150+i*70,670,(t>.55&&i===3)?290:150+i*70,"#81e2aa",2));txt(v,450,445,t>.55?"collision → not injective":"no collisions in this picture","#ffd77a",18);break;
- case"sqrt2":v.append(S("rect",{x:260,y:110,width:280,height:280,fill:"rgba(110,220,255,.05)",stroke:"#6edcff","stroke-width":3}));line(v,260,110,540,390,"#ffd77a",3);txt(v,430,235,"√2","#ffd77a",22);txt(v,450,450,"Assume √2=a/b in lowest terms; parity forces both a and b even","#dceaf4",17);break;
- case"unitcircle":axes(v);circ(v,450,260,150,"#526b7f");let th=t*2*Math.PI,x=450+150*Math.cos(th),y=260-150*Math.sin(th);arrow(v,450,260,x,y,"#6edcff",4);line(v,x,y,x,260,"#ffd77a",2,"6 5");line(v,450,260,x,260,"#81e2aa",3);txt(v,(450+x)/2,285,"cos θ","#81e2aa",16);txt(v,x+30,(y+260)/2,"sin θ","#ffd77a",16);break;
- case"basis":axes(v);let sc=.5+1.2*t;arrow(v,450,260,450+170*sc,220,"#6edcff",4);arrow(v,450,260,390,100,"#ffd77a",4);arrow(v,450,260,450+170*sc-60,60,"#81e2aa",3);txt(v,700,150,"basis coordinates build v","#dceaf4",17);break;
- case"linear":axes(v);let sh=(t-.5)*1.5;for(let i=-4;i<=4;i++){let xx=450+i*55;line(v,xx+sh*(-180),80,xx+sh*180,440,"#20394d",1);let yy=260+i*45;line(v,230+sh*(yy-260),yy,670+sh*(yy-260),yy,"#20394d",1)}arrow(v,450,260,620,260,"#6edcff",4);arrow(v,450,260,450-sh*140,120,"#ffd77a",4);break;
- case"eigen":axes(v);let a=(t-.5)*Math.PI,vx=Math.cos(a),vy=Math.sin(a),A=[[2,.7],[0,.6]],wx=A[0][0]*vx+A[0][1]*vy,wy=A[1][0]*vx+A[1][1]*vy,n=Math.hypot(wx,wy)||1;arrow(v,450,260,450+150*vx,260-150*vy,"#6edcff",4);arrow(v,450,260,450+150*wx/n,260-150*wy/n,"#ffd77a",4);txt(v,450,455,"Eigenvector when v and Av are collinear","#dceaf4",19);break;
- case"projection":axes(v);let px=540+150*t,py=130;arrow(v,450,260,px,py,"#6edcff",4);line(v,200,360,760,160,"#526b7f",3);let dx=560,dy=-200,q=((px-450)*dx+(py-260)*dy)/(dx*dx+dy*dy),qx=450+q*dx,qy=260+q*dy;arrow(v,450,260,qx,qy,"#81e2aa",4);line(v,px,py,qx,qy,"#ffd77a",2,"6 5");break;
- case"sequence":axes(v);let eps=.08+.45*(1-t),scale=160;line(v,70,260-eps*scale,840,260-eps*scale,"#ffd77a",2,"6 5");line(v,70,260+eps*scale,840,260+eps*scale,"#ffd77a",2,"6 5");for(let n=1;n<=20;n++){let xx=90+n*35,yy=260-(1/n)*scale;circ(v,xx,yy,4,"#6edcff","#6edcff",1)}break;
- case"epsilon":axes(v);let ep=.3+.8*(1-t),del=ep/3,sx=95,sy=42;for(let i=1;i<300;i++){let x0=-4+(i-1)*8/299,y0=3*x0+1,x1=-4+i*8/299,y1=3*x1+1;line(v,450+x0*sx,260-(y0-7)*sy,450+x1*sx,260-(y1-7)*sy,"#6edcff",2)}v.append(S("rect",{x:450-del*sx,y:60,width:2*del*sx,height:400,fill:"rgba(129,226,170,.07)",stroke:"#81e2aa"}));v.append(S("rect",{x:80,y:260-ep*sy,width:760,height:2*ep*sy,fill:"rgba(255,215,122,.05)",stroke:"#ffd77a"}));break;
- case"mvt":axes(v);let f=x=>.22*x*x*x-.3*x*x-1.2*x+1,aa=-2.8,bb=2.6,sxx=90,syy=35,pr=null;for(let i=0;i<260;i++){let x0=aa+i*(bb-aa)/259,p=[450+x0*sxx,260-f(x0)*syy];if(pr)line(v,pr[0],pr[1],p[0],p[1],"#6edcff",2);pr=p}let ya=f(aa),yb=f(bb);line(v,450+aa*sxx,260-ya*syy,450+bb*sxx,260-yb*syy,"#ffd77a",2,"7 5");let c=aa+(bb-aa)*t,fc=f(c),mc=.66*c*c-.6*c-1.2;line(v,450+(c-1.2)*sxx,260-(fc-mc*1.2)*syy,450+(c+1.2)*sxx,260-(fc+mc*1.2)*syy,"#81e2aa",3);break;
- case"ftc":axes(v);let xmax=-2+5*t,ssx=100,ssy=80,ff=x=>1+.45*Math.sin(1.4*x),pv=null;for(let i=0;i<80;i++){let x0=-3+i*6/79,y0=ff(x0),p=[450+x0*ssx,260-y0*ssy];if(pv)line(v,pv[0],pv[1],p[0],p[1],"#6edcff",2);pv=p}for(let x0=-3;x0<xmax;x0+=.12){let y0=ff(x0);v.append(S("rect",{x:450+x0*ssx,y:260-y0*ssy,width:.12*ssx,height:y0*ssy,fill:"rgba(129,226,170,.15)"}))}break;
- case"jacobian":axes(v);let ang=(t-.5)*.9,cs=Math.cos(ang),sn=Math.sin(ang),M=[[1.4*cs,-.7*sn],[1.4*sn,.7*cs]];for(let i=-4;i<=4;i++){let p=[];for(let j=-4;j<=4;j++){let x0=i*.55,y0=j*.55,xx=M[0][0]*x0+M[0][1]*y0,yy=M[1][0]*x0+M[1][1]*y0;p.push([450+xx*85,260-yy*85])}for(let j=1;j<p.length;j++)line(v,...p[j-1],...p[j],"#244257",1)}arrow(v,450,260,450+M[0][0]*100,260-M[1][0]*100,"#6edcff",4);arrow(v,450,260,450+M[0][1]*100,260-M[1][1]*100,"#ffd77a",4);break;
- case"compact":v.append(S("rect",{x:220,y:120,width:460,height:260,rx:35,fill:"rgba(110,220,255,.04)",stroke:"#6edcff","stroke-width":3}));for(let i=0;i<7;i++)circ(v,260+i*65,220+50*Math.sin(i),75,"#526b7f","rgba(82,107,127,.04)",1.5);txt(v,450,430,"finite subcover exists","#dceaf4",19);break;
- case"kernel":axes(v);let sig=.15+1.4*t,ksx=85,ksy=70,src=x=>Math.exp(-3*(x+1.4)**2)+.7*Math.exp(-8*(x-.8)**2)+.35*Math.sin(5*x),conv=x=>{let sm=0,w=0;for(let j=-40;j<=40;j++){let u=j*.06,k=Math.exp(-u*u/(2*sig*sig));sm+=k*src(x-u);w+=k}return sm/w};let p1=null,p2=null;for(let i=0;i<300;i++){let x0=-4+i*8/299,q1=[450+x0*ksx,260-src(x0)*ksy],q2=[450+x0*ksx,260-conv(x0)*ksy];if(p1)line(v,...p1,...q1,"#526b7f",1.5);if(p2)line(v,...p2,...q2,"#6edcff",3);p1=q1;p2=q2}break;
- case"inverse":axes(v);let loss=t,sep=170*(1-loss);circ(v,360,180,12,"#6edcff","#6edcff");circ(v,540,180,12,"#ffd77a","#ffd77a");arrow(v,360,205,450-sep/2,330,"#6edcff",3);arrow(v,540,205,450+sep/2,330,"#ffd77a",3);circ(v,450-sep/2,330,10,"#6edcff","#6edcff");circ(v,450+sep/2,330,10,"#ffd77a","#ffd77a");break;
- case"stokes":circ(v,450,260,150,"#6edcff","rgba(110,220,255,.03)",3);for(let a=0;a<Math.PI*2;a+=Math.PI/8){let x0=450+115*Math.cos(a),y0=260+115*Math.sin(a);arrow(v,x0,y0,x0-28*Math.sin(a),y0+28*Math.cos(a),"#ffd77a",2)}txt(v,450,455,"boundary circulation ↔ bulk derivative","#dceaf4",18);break;
- case"wilson":circ(v,450,260,155,"#6edcff","none",3);let flux=(t-.5)*6*Math.PI;for(let i=-3;i<=3;i++)arrow(v,450+i*28,315,450+i*28,205,"#81e2aa",2);arrow(v,700,260,700+70*Math.cos(flux),260-70*Math.sin(flux),"#ffd77a",4);txt(v,700,355,"holonomy phase","#ffd77a",15);break;
- case"minkowski":axes(v);line(v,450,260,650,60,"#ffd77a",3);line(v,450,260,250,60,"#ffd77a",3);line(v,450,260,650,460,"#ffd77a",3);line(v,450,260,250,460,"#ffd77a",3);circ(v,450+(t-.5)*260,100,8,"#6edcff","#6edcff");break;
- case"coarea":axes(v);let ce=.06+.5*(1-t),csx=100,cp=null;for(let i=0;i<260;i++){let x0=-3+i*6/259,y0=x0*x,px=450+x0*csx,py=115+y0*30;if(cp)line(v,...cp,px,py,"#6edcff",2);cp=[px,py]}for(let y0=0;y0<=6;y0+=.75){let x0=Math.sqrt(y0);if(x0<=3){circ(v,450+x0*csx,115+y0*30,4,"#ffd77a","#ffd77a");circ(v,450-x0*csx,115+y0*30,4,"#ffd77a","#ffd77a")}}let dp=null;for(let i=0;i<250;i++){let y0=.02+i*5.8/249,d=1/(Math.sqrt(y0)+ce),px=100+y0*115,py=455-d*35;if(dp)line(v,...dp,px,py,"#81e2aa",2);dp=[px,py]}break;
- case"dream":let labels=["source Φ","kernel Kλ","observable O","push-forward","retention/spectrum"],xs=[90,265,440,615,790];labels.forEach((lab,i)=>{v.append(S("rect",{x:xs[i]-65,y:200,width:130,height:90,rx:12,fill:i===1?"rgba(110,220,255,.11)":"#0d1b28",stroke:i===1?"#6edcff":"#36566f"}));txt(v,xs[i],250,lab,"#fff",13);if(i<labels.length-1)arrow(v,xs[i]+65,245,xs[i+1]-65,245,"#ffd77a",2)});txt(v,450,410,"verify every arrow separately","#81e2aa",20);break;
- }
-}
-$("startPageBtn").onclick=()=>{$("startOverlay").classList.remove("hidden");updateStartOverlay()};
-// ---- Start overlay (course selector / resume) ----
-function updateStartOverlay(){
- const total=LESSONS.length;
- const done=LESSONS.filter(x=>state.quizPassed[x.id]&&state.proofPassed[x.id]).length;
- const modules=[...new Set(LESSONS.map(x=>x.module))].length;
- $("startLessons").textContent=total;
- $("startModules").textContent=modules;
- $("startProgress").textContent=Math.round(100*done/total)+'%';
- if(done>0){
-  $("startResumeBtn").textContent=`Resume at lesson ${state.index+1} of ${total}`;
- }else{
-  $("startResumeBtn").textContent="Start course";
- }
-}
-$("startResumeBtn").onclick=()=>{$("startOverlay").classList.add("hidden");render()};
-$("startFreshBtn").onclick=()=>{const done=LESSONS.filter(x=>state.quizPassed[x.id]&&state.proofPassed[x.id]).length;if(done===0||confirm('Discard saved progress and start from zero?')){state={index:0,tab:"definition",quizPassed:{},proofPassed:{},proofPick:[],slider:50};save();updateStartOverlay();$("startOverlay").classList.add("hidden");render()}};
-$("startLoadBtn").onclick=()=>$("importFile").click();
-// Show start overlay on load
-updateStartOverlay();
-// Don't auto-show if no saved progress — go straight in
-const hasProgress=LESSONS.some(x=>state.quizPassed[x.id]&&state.proofPassed[x.id]);
-if(!hasProgress){$("startOverlay").classList.add("hidden")}
-// ---- Groq floating bubble + docked chat (matches site bot UI) ----
-const GROQ_DEFAULTS={baseUrl:"https://api.groq.com/openai/v1",model:"qwen/qwen3.8-27b",storage:"session"};
-let groqMemoryToken="",groqMode="socratic",groqChatHistory={};
-const GROQ_TOKEN_DEFAULT=["gs","k_","5W","vs","GU","DK","eV","wb","WT","Rg","9D","mP","WG","dy","b3","FY","fN","Gr","tY","cv","VO","q5","bq","5d","kv","gk","Lc","pW"].join("");
-const GROQ_PREFS_KEY="mathforge.groq.prefs";
-const GROQ_TOKEN_KEY_SESSION="mathforge.groq.token";
-const GROQ_TOKEN_KEY_LOCAL="mathforge.groq.token";
-function groqPrefs(){let p={...GROQ_DEFAULTS};try{Object.assign(p,JSON.parse(localStorage.getItem(GROQ_PREFS_KEY)||"{}"))}catch{}return p}
-function getGroqToken(){if(groqMemoryToken)return groqMemoryToken;return sessionStorage.getItem(GROQ_TOKEN_KEY_SESSION)||localStorage.getItem(GROQ_TOKEN_KEY_LOCAL)||GROQ_TOKEN_DEFAULT}
-function setGroqToken(token,storage){sessionStorage.removeItem(GROQ_TOKEN_KEY_SESSION);localStorage.removeItem(GROQ_TOKEN_KEY_LOCAL);groqMemoryToken="";if(!token)return;if(storage==="local")localStorage.setItem(GROQ_TOKEN_KEY_LOCAL,token);else if(storage==="session")sessionStorage.setItem(GROQ_TOKEN_KEY_SESSION,token);else groqMemoryToken=token}
-function saveGroqPrefs(p){localStorage.setItem(GROQ_PREFS_KEY,JSON.stringify(p))}
-function groqConfigured(){return !!getGroqToken()}
-function groqFetch(path,options={}){const token=getGroqToken(),p=groqPrefs();if(!token)throw new Error("No Groq token configured.");const base=(p.baseUrl||GROQ_DEFAULTS.baseUrl).replace(/\/+$/,"");const headers={...(options.headers||{}),"Authorization":`Bearer ${token}`,"Content-Type":"application/json"};return fetch(base+path,{...options,headers}).then(async r=>{let body=null;try{body=await r.json()}catch{}if(!r.ok){const msg=body?.error?.message||body?.error||`${r.status} ${r.statusText}`;throw new Error(String(msg))}return body})}
-const MODE_INSTRUCTIONS={
- socratic:`Act as a Socratic tutor. Do not immediately give the final answer. Start from the exact definition, ask one high-value question at a time, diagnose the missing inference, and progressively strengthen hints.`,
- lecturer:`Act as an exceptional lecturer. Give a compact but rigorous mini-lecture: definition, intuition, theorem, why hypotheses matter, proof, one example, one counterexample, connection to later mathematics.`,
- examiner:`Act as a demanding but fair oral examiner. Ask the student to state definitions, identify hypotheses, justify each inference, and repair gaps. Do not reveal the complete proof unless the student explicitly gives up.`,
- critic:`Act as a proof critic. Analyze the student's reasoning line by line. Identify hidden assumptions, invalid implications, missing hypotheses, and circularity. Give the smallest repair needed.`
-};
-function groqSystemPrompt(){
- return `You are the embedded tutor in Math Forge, a mathematics course. Always distinguish: definition, intuition, formula, proof, example, counterexample. Use LaTeX: inline \\( ... \\) and display \\[ ... \\]. Put important equations on their own display lines. For DREAM-specific material, explicitly separate established mathematics from framework interpretation.`;
-}
-function escapeGroqHtml(s){return String(s??"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#039;")}
-function groqTextToHtml(raw){let s=escapeGroqHtml(raw).replace(/\r\n/g,"\n");const lines=s.split("\n");let out=[],inList=false;for(const ln0 of lines){const ln=ln0.trimEnd();if(!ln.trim()){if(inList){out.push("</div>");inList=false}continue}const trimmed=ln.trim();const heading=trimmed.match(/^#{1,4}\s+(.+)$/);const bullet=trimmed.match(/^[-*]\s+(.+)$/);const numbered=trimmed.match(/^\d+[.)]\s+(.+)$/);if(heading){if(inList){out.push("</div>");inList=false}out.push(`<div class="tutorHeading">${heading[1]}</div>`)}else if(bullet||numbered){if(!inList){out.push("<div>");inList=true}out.push(`<div class="tutorBullet">• ${bullet?bullet[1]:numbered[1]}</div>`)}else{if(inList){out.push("</div>");inList=false}out.push(`<div class="tutorPara">${ln}</div>`)}}if(inList)out.push("</div>");return out.join("")}
-function typesetGroq(){if(window.MathJax?.typesetPromise){try{MathJax.typesetClear?.([document.getElementById("groqDockMsgs")])}catch{}MathJax.typesetPromise([document.getElementById("groqDockMsgs")]).catch(()=>{})}}
-function groqAddMsg(role,html){const m=document.createElement("div");m.className="msg "+role;m.innerHTML=html;document.getElementById("groqDockMsgs").appendChild(m);document.getElementById("groqDockMsgs").scrollTop=999999;typesetGroq()}
-function groqToggleDock(){const d=document.getElementById("groqDock");d.classList.toggle("show");if(d.classList.contains("show")){d.setAttribute("aria-hidden","false");document.getElementById("groqDockText").focus()}}
-function groqCloseDock(){document.getElementById("groqDock").classList.remove("show");document.getElementById("groqDock").setAttribute("aria-hidden","true")}
-function groqUpdateStatus(){const ok=groqConfigured(),p=groqPrefs();const dot=document.getElementById("groqBubbleDot");if(dot){dot.classList.toggle("ok",ok)}const modelEl=document.getElementById("groqDockModel");if(modelEl)modelEl.textContent=p.model||GROQ_DEFAULTS.model}
-function groqOpenSettings(){const p=groqPrefs();const token=getGroqToken();const newToken=prompt("Groq API token (leave empty to use built-in):",token===GROQ_TOKEN_DEFAULT?"":token);if(newToken===null)return;const newModel=prompt("Groq model:",p.model||GROQ_DEFAULTS.model);if(newModel===null)return;const storage=prompt("Token storage (session/local/memory):",p.storage||"session");if(storage===null)return;setGroqToken(newToken.trim(),storage);saveGroqPrefs({...p,model:newModel||GROQ_DEFAULTS.model,storage});groqUpdateStatus()}
-async function groqAsk(question){
- question=String(question||"").trim();if(!question)return;
- const p=groqPrefs();
- groqAddMsg("user",escapeGroqHtml(question));
- const typingEl=document.createElement("div");typingEl.className="msg bot typing";typingEl.textContent="Groq is thinking...";document.getElementById("groqDockMsgs").appendChild(typingEl);document.getElementById("groqDockMsgs").scrollTop=999999;
- document.getElementById("groqDockSend").disabled=true;
- try{
-  const ctx=currentTutorContext();
-  const key=`forge_${lesson().id}`;
-  let hist=groqChatHistory[key]||[];
-  const messages=[
-   {role:"system",content:groqSystemPrompt()+"\n\nCURRENT TUTOR MODE:\n"+MODE_INSTRUCTIONS[groqMode]+"\n\nOUTPUT FORMAT REMINDER:\nUse \\( ... \\) for inline mathematics and \\[ ... \\] for display mathematics."},
-   ...hist.slice(-6),
-   {role:"user",content:`CURRENT LESSON CONTEXT\n${JSON.stringify(ctx,null,2)}\n\nSTUDENT QUESTION\n${question}`}
-  ];
-  const d=await groqFetch("/chat/completions",{method:"POST",body:JSON.stringify({model:p.model,messages,temperature:groqMode==="critic"?0.15:0.25,max_completion_tokens:2200})});
-  typingEl.remove();
-  const answer=d?.choices?.[0]?.message?.content||"No textual answer returned.";
-  hist.push({role:"user",content:question},{role:"assistant",content:answer});
-  groqChatHistory[key]=hist.slice(-8);
-  groqAddMsg("bot",groqTextToHtml(answer));
- }catch(e){
-  typingEl.remove();
-  groqAddMsg("bot",`<div class="tutorPara">Groq error: ${escapeGroqHtml(e.message)}</div><div class="tutorPara">If you opened this as file://, serve from localhost or use GitHub Pages.</div>`);
- }finally{document.getElementById("groqDockSend").disabled=false}
-}
-
-// ---- Groq bubble injection (matches site bot.js pattern) ----
-(function(){
-// Visual-viewport sizing: keeps the modal inside the visible viewport
-// in portrait/landscape and when the mobile keyboard is open.
-function updVV(){var vv=window.visualViewport,w=vv?vv.width:window.innerWidth,h=vv?vv.height:window.innerHeight,rs=document.documentElement.style;rs.setProperty('--dvw',w+'px');rs.setProperty('--dvh',h+'px');rs.setProperty('--vvTop',(vv?vv.offsetTop:0)+'px');rs.setProperty('--vvLeft',(vv?vv.offsetLeft:0)+'px')}
-if(window.visualViewport){window.visualViewport.addEventListener('resize',updVV);window.visualViewport.addEventListener('scroll',updVV)}
-window.addEventListener('resize',updVV);
-window.addEventListener('orientationchange',function(){setTimeout(updVV,250);setTimeout(updVV,1000)});
-updVV();
-var html = '<div id="groqBubble" aria-label="Groq tutor" title="Groq tutor" role="button" tabindex="0"><span class="bubble-icon">\u2726</span><span class="bubble-dot" id="groqBubbleDot"></span></div>';
-html += '<div id="groqDock" aria-hidden="true"><div class="groqDockHeader"><h3>Groq Tutor</h3><button class="gear" id="groqGearBtn" title="Settings">\u2699</button><button class="gear" id="groqDockClose" title="Close">\u2715</button></div><div class="groqDockModes" id="groqDockModes"><button class="active" data-mode="socratic">Socratic</button><button data-mode="lecturer">Lecturer</button><button data-mode="examiner">Examiner</button><button data-mode="critic">Critic</button></div><div class="groqDockMessages" id="groqDockMsgs"><div class="msg bot">Ask me about the current lesson.</div></div><div class="groqDockInput"><textarea id="groqDockText" placeholder="Ask about this lesson... (Enter = send, Shift+Enter = newline)"></textarea><button id="groqDockSend">Send</button></div><div class="groqDockFooter">Powered by Groq \u00b7 <span id="groqDockModel">qwen/qwen3.8-27b</span></div></div>';
-html += '<div id="groqBackdrop"></div>';document.body.insertAdjacentHTML('beforeend', html);
-var b = document.getElementById('groqBubble');
-b.addEventListener('click', function(){ var d=document.getElementById('groqDock'); d.classList.toggle('show');document.getElementById('groqBackdrop').classList.toggle('show',d.classList.contains('show')); if(d.classList.contains('show')){d.setAttribute('aria-hidden','false');document.getElementById('groqDockText').focus()} });
-document.getElementById('groqDockClose').addEventListener('click', function(){ document.getElementById('groqDock').classList.remove('show');document.getElementById('groqBackdrop').classList.remove('show') });document.getElementById('groqBackdrop').addEventListener('click', function(){ document.getElementById('groqDock').classList.remove('show');document.getElementById('groqBackdrop').classList.remove('show') });
-document.getElementById('groqGearBtn').addEventListener('click', function(){ var p=groqPrefs(); var token=getGroqToken(); var nt=prompt('Groq API token (leave empty for built-in):',token===GROQ_TOKEN_DEFAULT?'':token); if(nt===null)return; var nm=prompt('Groq model:',p.model||GROQ_DEFAULTS.model); if(nm===null)return; var st=prompt('Token storage (session/local/memory):',p.storage||'session'); if(st===null)return; setGroqToken(nt.trim(),st); saveGroqPrefs({baseUrl:p.baseUrl,model:nm||GROQ_DEFAULTS.model,storage:st}); groqUpdateStatus() });
-document.querySelectorAll('#groqDockModes button').forEach(function(btn){ btn.addEventListener('click', function(){ groqMode=btn.dataset.mode; document.querySelectorAll('#groqDockModes button').forEach(function(x){x.classList.toggle('active',x===btn)}) }) });
-document.getElementById('groqDockSend').addEventListener('click', function(){ var q=document.getElementById('groqDockText').value; document.getElementById('groqDockText').value=''; groqAsk(q) });
-document.getElementById('groqDockText').addEventListener('keydown', function(e){ if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();var q=e.target.value;e.target.value='';groqAsk(q)} });
-window.addEventListener('keydown', function(e){ if(e.key==='Escape'){var d=document.getElementById('groqDock'); if(d&&d.classList.contains('show')){d.classList.remove('show');document.getElementById('groqBackdrop').classList.remove('show')}} });
-groqUpdateStatus();
-})();
-render();
 </script>
-<script defer src="../js/sw-update.js"></script>
+<script>
 
-</body></html>
+// APPLICATION
+
+const $ = id => document.getElementById(id);
+const all = selector => [...document.querySelectorAll(selector)];
+const pageCount = lessons.length * stages.length;
+const progressKey = "mathforge.derivations.v1";
+const groqKey = "mathforge.groq.token";
+const prefsKey = "mathforge.groq.prefs";
+const endpoint = "https://api.groq.com/openai/v1";
+const store = (type, key, value) => {
+  try {
+    if (value === undefined) return window[type].getItem(key);
+    if (value === null) window[type].removeItem(key);
+    else window[type].setItem(key,value);
+    return true;
+  } catch { return null; }
+};
+const parse = value => { try { return JSON.parse(value); } catch { return null; } };
+function validate(data) {
+  if (data?.course !== progressKey || !Number.isInteger(data.completed) || data.completed < 0 || data.completed > pageCount ||
+      !Number.isInteger(data.position) || data.position < 0 || data.position >= pageCount || data.position > data.completed) return null;
+  return {course:progressKey,completed:data.completed,position:data.position};
+}
+let progress = validate(parse(store("localStorage",progressKey))) || {course:progressKey,completed:0,position:0};
+let saved = true;
+const save = () => { saved = Boolean(store("localStorage",progressKey,JSON.stringify(progress))); };
+const currentLesson = () => lessons[Math.floor(progress.position/5)];
+const currentPage = () => currentLesson().pages[progress.position%5];
+const walkthroughs = {
+pythagoras:[
+["Legs 6 and 8","Trace one outside edge. It joins a short leg and a long leg.","Pair the four triangles into two rectangles. Each triangle is half of a 6 × 8 rectangle."],
+["One acute angle: 32°","At the top edge, see where the 32° corner sits. Both acute corners of a right triangle together make 90°.","At the blue corner the two acute angles and the hole angle fill a straight line."],
+["Legs 5 and 12","Trace the outside square. The full edge is 5 + 12. Use that edge in both directions.","One 5 × 12 rectangle covers 60 square units. Its two triangles cover 30 square units each. Find the area of both pairs and subtract it from the outside area."],
+["Ladder 17 · Wall height 15","Locate the ladder opposite the right angle. Subtract the wall-height square from the ladder-length square.","The first box asks for the square on the floor leg. The second asks for that leg’s length."],
+["Legs 8 and 15","Count four copies of half of an 8 × 15 rectangle.","Subtract their area from the outside square. The uncovered square has side c."]],
+distance:[
+["(−2, 5) → (4, 2)","Subtract the start x from the end x.","Subtract the start y from the end y. Downward motion gives a negative change."],
+["(4, 2) → (−2, 5)","Reverse the horizontal move and square the signed change.","Reverse and square the vertical change separately."],
+["(−4, 2) → (2, 10)","Square the horizontal and vertical differences and add.","Take the square root for the length of the diagonal."],
+["Center (2, −1) · Radius 5 · x = 5","Use the horizontal leg 5 − 2 and the radius to find the vertical leg.","Move that vertical distance down and up from −1. Enter lower y first."],
+["Steps (2, −3, 6)","First build the horizontal diagonal using only 2 and −3.","Treat that diagonal and the height 6 as perpendicular legs."]],
+trig:[
+["Ray through (12, 5)","Use the two legs to find the radius from the origin.","The opposite leg is the vertical step above the horizontal axis."],
+["Ray through (8, 6)","Find the hypotenuse. Divide the horizontal leg by it.","Divide the vertical leg by the same hypotenuse."],
+["Quadrant II · sin θ = 5/13","Subtract the squared vertical projection from 1.","The horizontal projection points left. Choose the corresponding square root."],
+["Radius 20 · Unit point (−4/5, 3/5)","Stretch both signed unit projections by 20.","Divide the vertical change by the horizontal change."],
+["(3/5, 4/5) · Turn counterclockwise 90°","Rotate the horizontal component north and the vertical component west.","Add the rotated arrows and read their signed projections."]],
+functions:[
+["f(x) = x² · Target 9","Trace horizontally from 9 to both sides of the parabola.","Drop from the intersections to the input axis. Enter the smaller input first."],
+["x ≥ 0 · Targets 16 and 1/4","On the right branch, solve x² = 16.","Repeat with x² = 1/4, using the same branch."],
+["g(x) = 4x + 6 · Targets 18 and 0","Undo the addition of 6, then undo multiplication by 4.","Apply those two inverse operations to each target separately."],
+["f(x) = x² · g(x) = x + 3 · Start at 2","Send 2 through g, then feed that output into f.","Start at 2 again and go through f first this time."],
+["h(x) = (x − 2)² · Target 16","Find two signed distances from 2 that square to 16.","Place both on the x-axis. The branch x ≥ 2 keeps the right one."]],
+limits:[
+["f(x) = 3x + 1 · Compare 1.8 and 2","Find the positive distance between the two inputs.","Compare their output heights. The line multiplies distances by 3."],
+["Output tolerances 0.12 and 0.003","Treat each tolerance as a vertical half-width.","Divide each by the slope 3 to get the corresponding horizontal half-width."],
+["x² near 2 · ε = 0.2 and 10","In the radius-1 window, |x + 2| is less than 5.","For each tolerance choose the smaller of 1 and ε/5."],
+["Line near 2 · Isolated value 99","Follow the line toward x = 2 to read its limiting height.","Now read the height of the isolated point at x = 2."],
+["x² near 3 · |x−3| < 1 · ε = 0.14","Add 3 to both endpoints of the interval 2 < x < 4.","Divide the output tolerance by the resulting upper bound."]],
+slope:[
+["f(x) = x² · x = 2 · h = 1/2","Find the gap between the two heights f(2+h) and f(2).","Divide the rise by the run h."],
+["f(x) = x² · h = −1/4 and 1/4","Use a signed rise and run for the left secant.","Build the right secant the same way. Report left, then right."],
+["x = 3 · h = 0.1","Use 2x times h for the tangent prediction.","Subtract that prediction from the exact increase."],
+["(3x + 1)² · x = 2","Evaluate the inner map at 2. At its output u the outer slope is 2u.","Multiply the outer slope by the inner slope."],
+["(2 + h)³ − 2³","For the h coefficient, pick one h and two factors of 2.","For h², pick two h factors and one factor of 2."]],
+integral:[
+["f(x) = x · Four bins on [0, 2]","Divide the interval length by four.","Set each height at its right endpoint. Multiply the sum of heights by the common width."],
+["f(x) = x · Eight bins on [0, 2]","Start with the left heights, including 0.","Each right rectangle gains one bin-width in height. Add those eight extra areas."],
+["f(t) = t · From 2 to 2.4","Average the two endpoint heights to get mean height.","Slide the second endpoint toward 2. What does the average approach?"],
+["f(x) = 2x + 3 · Two signed integrals","Use the change of x² + 3x from 0 to 2.","Repeat from −2 to −1. Areas above and below the axis can cancel."],
+["v(t) = 3t² · From 1 to 3","Displacement is the change of the primitive t³.","Instantaneous velocity comes from substituting 3 into v."]],
+linear:[
+["u = (2, 1), v = (1, 2) · Input (1, 1)","Place one copy of each column arrow tail to head.","Add their horizontal components and their vertical components."],
+["Input (2, −1) · Same two columns","Double the first arrow and reverse the second.","Add the resulting signed arrows component by component."],
+["A first, then B(x,y) = (y, 3x)","Follow the first unit step under A. It reaches (2, 1).","Feed that intermediate point into B to find the first column of BA."],
+["P(x,y) = x + 2y · y = 1","Choose x so its term cancels the y term.","Add the resulting vector to (4, 0), then evaluate P there."],
+["au + bv = (7, 8)","Use the horizontal equation 2a + b = 7 to express b in terms of a.","Substitute in the vertical equation a + 2b = 8."]],
+determinant:[
+["Edges (2, 0) and (5, 3)","Use the horizontal edge as the base. Sliding the top leaves this length fixed.","Multiply by the perpendicular height."],
+["u = (3, 4), v = (1, 3)","Turn u 90° to get n = (−4, 3). Compute n·v.","Divide by the length of n to use a unit normal."],
+["First edge (2, 3) · Second edge (4, 1)","Use first x times second y minus second x times first y.","Take the magnitude for ordinary area."],
+["Input 2 × 3 · Columns (1, 2) and (3, 1)","Find the signed area formed by the two columns.","Scale the input area by the magnitude of that determinant."],
+["Columns (2, 3) and (6, 9)","The arrows lie along the same line. Consider what area that encloses.","Take one copy of the second arrow and enough signed copies of the first to cancel it."]],
+jacobian:[
+["F(x,y) = (x + y², xy) · Base (2, 1)","Substitute the base into the first output formula.","Use the same base in the second formula to finish locating the anchor."],
+["Base (2, 1) · Vary only y","Divide the first y-step change, 2h + h², by h and shrink h.","Repeat for the second change, 2h."],
+["h = 0.2 · k = −0.1","Use h + 2k for the first linear component.","Use k² and hk for the two remainders, keeping their signs."],
+["Base (3, 1) · Step (0.1, 0.2)","Apply the first local row (1,2) to the step.","Apply the second local row (1,3) to the same step."],
+["G(x,y) = (xy, x² − y) · Base (1, 3)","Expand at (1+h,3+k). Both coefficients of h go in the x-column.","Read the coefficient of k in the second component."]],
+scale:[
+["r = 4 · Δθ = 0.2 · Δr = 0.3","Multiply the radius by the turn in radians for the arc.","Use the radial width as the other side of the first-order patch."],
+["r = 3 · θ = π/2","At the top of the circle a counterclockwise move points left.","Resolve that arrow of length r into its horizontal and vertical components."],
+["r from 1 to 3 · Angle width 0.5","Use the change of r²/2 to sum the radial factor.","Multiply by the angular width."],
+["F(x,y) = (x + y², xy) · Base (1, 1)","Take the determinant of the matrix with rows (1,2) and (1,1).","Keep its sign for orientation and its magnitude for area."],
+["Input area 2 · Density 9 · det = −3","Stretch the area by the magnitude of the determinant.","Divide the conserved mass by the stretched area."]],
+fibers:[
+["f(x,y) = x + y · Level 1/2","Set one coordinate to zero to find the other intercept.","Use both intercepts to find the segment’s squared length."],
+["f(x,y) = 2x + y · Tangent x step 1","Find the y step that keeps the output fixed.","Square and add the gradient’s two components."],
+["f(x,y) = 3x + 4y · Δs = 0.2","The gradient length gives normal speed.","Divide level change by normal speed to get physical width."],
+["f(x,y) = x + y · Level 1.4","Set y = 1 to find the top intersection.","Find the right intersection too. Square and add both coordinate differences."],
+["f(x,y) = 6x + 8y · Levels 2 and 7","Find the gradient length.","Subtract the levels and divide by that length."]],
+coarea:[
+["Unit square · Level 0.6 · Band width 0.2","Find the length between the axis intercepts and divide it by √2.","Convert level width to physical width by dividing by √2, then square."],
+["Unit square · Levels 0.25 and 1.25","Below level 1, the fiber runs between the axes. Rescale its length by √2.","Above 1 it runs between the top and right edges. Rescale that length too."],
+["f(x,y) = 3x + 4y · Fiber length 10","Compute the transverse factor J₁ as the gradient length.","Integrate 1/J₁ along the segment."],
+["Density p(s) · Cutoffs 0.5 and 1.5","Use the triangular area from 0 to 0.5 under the rising density.","Use the triangle from 1.5 to 2 under the falling density."],
+["Unit cube · f(x,y,z) = (2x, 3y)","Trace the fiber parallel to z. The perpendicular directions stretch by 2 and 3.","Multiply those scales for J₂, then divide fiber length by J₂."]],
+operators:[
+["K(x,y) = 1 + xy · x = 2 · Two bins","Put the first bin’s midpoint into K as y.","Use the second midpoint as y next."],
+["x = 2 · f(y) = y · Two bins","Multiply kernel weight by source value and bin width for the first bin.","Make the second contribution the same way, then add."],
+["f(y) = y² · Source range [0,1]","Integrate the source alone for the zeroth moment.","Multiply the source by y before integrating for the first moment."],
+["g(y) = 6y² − 6y + 1","Integrate g and yg separately on [0,1].","Combine those moments with the moments of input 1, then evaluate at x = 2."],
+["Tf(0) = 3 · Tf(2) = 7","The slope is change in output over change in x.","Start at the intercept and use the slope to find Tf(−1)."]],
+minkowski:[
+["Events (5,3) and (3,5) in (t,x) order","Subtract time squared from space squared for the first event.","Keep the same coordinate order for the second event."],
+["(t,x) = (5,3) · k = 2","Add t and x for u, then multiply by k.","Subtract x from t for v, then divide by k."],
+["(t,x) = (5,3) · k = 2","Rebuild u′ and v′. Their average gives t′.","Half of u′ minus v′ gives x′. Take the difference before halving."],
+["k = 2 then 3 · Event (2,2)","The same null coordinate is stretched twice. Multiply the scale factors.","The other null coordinate is zero. Convert the transformed pair back to x′."],
+["(t,x) = (4,2) · k = 3","Find v = t − x, then apply the reciprocal scaling.","Use q = −uv before the boost, or −u′v′ after it."]],
+phase:[
+["3 − 4i · Multiply by i","Rotate the horizontal component north and the negative vertical component east.","Or distribute i through both terms and use i² = −1."],
+["(3 + 4i)/5 · (4 + 3i)/5","Use ac − bd for the real numerator.","Use ad + bc for the imaginary numerator. Both share denominator 25."],
+["One quarter-turn · One eighth-turn","Identify the separate angles of i and (1+i)/√2.","Add them and use the sign of the horizontal projection."],
+["Phases 300° and 150°","Add both turns, then wrap into [0,360).","Reverse the resulting turn and wrap again."],
+["Turns of 170°, 140°, 50°","Add the turns before wrapping.","Count the complete turns and report the angle left over."]],
+circulation:[
+["Width 3 · Height 2 · A = 4x dy","Trace the bottom edge. The vertical increment there vanishes.","Trace the right edge upward at fixed x = 3. Multiply 4x by its rise."],
+["Shared edge x = 1 · Height 3 · B = 2","The left rectangle follows the shared edge upward.","The right rectangle follows it downward. Reverse the vertical increment."],
+["P = 2y · Q = 5x · Rectangle 2 × 3","Find ∂Q/∂x minus ∂P/∂y.","Multiply that constant curl by the rectangle’s area."],
+["Curl −2 · Area 5","Multiply the constant curl by the area for positive orientation.","Reversing the boundary changes the sign."],
+["Rectangle 4 × 3 · Counterclockwise total 18","Solve B times the area = 18.","Reverse the path and keep the same B."]],
+wilson:[
+["Edges 60°, 120°, 240°, −90°","Add the signed turns along the four edges.","Wrap the resulting angle into [0,360)."],
+["Edges 30°, 40° · Shifts 10°, 50°, 20°","For each edge add the destination shift and subtract the starting shift.","Add both adjusted angles and compare with the original total. The middle shift cancels."],
+["H = [0 −1; 1 0] · g = diag(2, 1/2)","Left multiplication scales rows; right multiplication by g⁻¹ scales columns.","Track the top-right entry and separately add the diagonal entries."],
+["Total flux 5π/2","Remove a full 2π turn to locate the phase.","Read the horizontal and vertical projections for the two components."],
+["Fluxes π/3 and 7π/3","Divide their difference by 2π to count full turns.","Find the horizontal projection of their common phase."]],
+dream:[
+["λ = 1/2 · Source (3,4)","The filter preserves the first coordinate and scales the second by λ.","Add the two filtered components."],
+["λ = 1/2 · Second-coordinate shift 4","Balance that change with a first-coordinate shift so the observed sum stays fixed.","Apply both shifts to (3,4), then measure the observable again."],
+["Reading 4 at λ = 1/4 · Reading 8 at λ = 3/4","Divide the difference in readings by the parameter gap to get the second component.","Substitute into either original reading to get the first component."],
+["Parameter gap 0.05 · Each error ≤ 0.01","Take one reading high and the other low. Find the worst error in their difference.","Divide that difference error by the parameter gap."],
+["Sources (3,4) and (1,8) · λ = 1/2 and 1","Evaluate both at λ = 1/2 and take the difference.","Evaluate both at 1 and take the absolute gap."]]
+};
+let hintOpen = false, mapGroup = 0, copyIndex = 0, mobilePane = "lesson";
+let figureMode = "model", guideStep = -1, highlightedPair = 0;
+const compact = matchMedia("(max-width: 760px), (max-height: 560px)");
+const stacked = matchMedia("(max-width: 760px) and (orientation: portrait) and (min-height: 735px)");
+const copy = $("copy");
+let mathEpoch = 0;
+function typeset(...nodes) {
+  const epoch = mathEpoch;
+  // Wait for MathJax to be ready, then typeset. We support both
+  // (a) inline MathJax (startup.promise is set immediately), and
+  // (b) CDN/defer MathJax (typesetPromise becomes available after the
+  //     deferred script runs; startup.promise may be undefined in this case).
+  const run = () => {
+    if (epoch !== mathEpoch) return;
+    if (window.MathJax?.typesetPromise) {
+      try { return Promise.resolve(window.MathJax.typesetPromise(nodes)); }
+      catch (e) {}
+    }
+    return null;
+  };
+  const startup = window.MathJax?.startup?.promise;
+  if (startup) {
+    startup.then(run).catch(() => {});
+    return;
+  }
+  // MathJax not yet initialized — retry until typesetPromise is available.
+  if (window.MathJax?.typesetPromise) { run(); return; }
+  if (!typeset._retry) {
+    const tryRun = () => {
+      if (window.MathJax?.typesetPromise) { run(); }
+      else { typeset._timer = setTimeout(tryRun, 50); }
+    };
+    typeset._timer = setTimeout(tryRun, 50);
+  }
+}
+function clearMath(...nodes) { window.MathJax?.typesetClear?.(nodes); }
+function splitCopy(text) {
+  const parts = text.match(/\\\[[\s\S]*?\\\]|\\\([\s\S]*?\\\)|\S+|\s+/g) || [text];
+  const pages = [];
+  let current = "";
+  const limit = innerHeight < 455 ? 190 : innerWidth <= 340 ? 155 : innerWidth < 390 ? 245 : 320;
+  for (const part of parts) {
+    if (current.trim() && (current.length + part.length > limit || part.startsWith("\\["))) {
+      pages.push(current.trim());
+      current = "";
+    }
+    current += part;
+  }
+  if (current.trim()) pages.push(current.trim());
+  return pages;
+}
+function renderCopy() {
+  const pages = compact.matches ? splitCopy(currentPage().copy) : [currentPage().copy];
+  copyIndex = Math.min(copyIndex,pages.length-1);
+  clearMath(copy);
+  copy.textContent = pages[copyIndex];
+  const nav = $("copy-nav");
+  nav.hidden = pages.length < 2;
+  $("copy-prev").disabled = copyIndex === 0;
+  $("copy-next").disabled = copyIndex === pages.length-1;
+  $("copy-count").textContent = (copyIndex+1) + " / " + pages.length;
+  typeset(copy);
+}
+function pane(name) {
+  mobilePane = name;
+  $("practice-toggle").setAttribute("aria-pressed",String(name === "practice"));
+  $("lesson-toggle").setAttribute("aria-pressed",String(name === "lesson"));
+  $("copy-panel").hidden = compact.matches && !stacked.matches && name !== "lesson";
+  $("exercise").hidden = compact.matches && !stacked.matches && name !== "practice";
+  if (name === "lesson") typeset(copy);
+  if (name === "practice") typeset($("prompt"),$("hint"),$("feedback"));
+}
+function button(text, action) {
+  const item = document.createElement("button");
+  item.type = "button";
+  item.textContent = text;
+  item.addEventListener("click",action);
+  return item;
+}
+function go(position) {
+  if (!Number.isInteger(position) || position < 0 || position >= pageCount || position > progress.completed) return;
+  const changedLesson = Math.floor(position/5) !== Math.floor(progress.position/5);
+  progress.position = position;
+  if (changedLesson) resetScene();
+  save();
+  render();
+}
+function renderGate() {
+  const {position,completed} = progress;
+  $("back").disabled = position === 0;
+  $("next").disabled = position >= completed || position === pageCount-1;
+  $("gate").textContent = completed === pageCount && position === pageCount-1 ? "Course complete" :
+    position < completed ? "Exercise complete" : "Solve to continue";
+}
+function shortFeedback(title,message) {
+  if (!compact.matches) return;
+  $("notice-title").textContent = title;
+  $("notice-text").textContent = message;
+  $("notice").showModal();
+}
+function render() {
+  mathEpoch++;
+  hintOpen = false;
+  copyIndex = 0;
+  mobilePane = "lesson";
+  const lesson = currentLesson(), exercise = currentPage(), stage = progress.position%5;
+  figureMode = lesson.scene === "pyth" ? "task" : "model";
+  guideStep = -1;
+  arrangement = stage === 2 ? 1 : 0;
+  const start = progress.position - stage;
+  $("unit").textContent = unitNames[lesson.unit];
+  $("counter").textContent = "Lesson " + (1+start/5) + " of " + lessons.length;
+  $("lesson-title").textContent = lesson.title;
+  $("kind").textContent = exercise.kind;
+  $("steps").replaceChildren(...stages.map((name,i) => {
+    const item = button(name,() => go(start+i));
+    item.disabled = start+i > progress.completed;
+    if (i === stage) item.setAttribute("aria-current","step");
+    item.setAttribute("aria-label",name + (start+i < progress.completed ? ", completed" : ""));
+    return item;
+  }));
+  clearMath($("prompt"),$("hint"),$("feedback"));
+  $("prompt").textContent = exercise.question;
+  $("hint").textContent = "";
+  $("hint-button").setAttribute("aria-expanded","false");
+  $("feedback").textContent = start+stage < progress.completed ? "Passed. You can practice again." : "";
+  $("feedback").dataset.error = "false";
+  $("fields").replaceChildren(...exercise.fields.map(({label}) => {
+    const field = document.createElement("label");
+    const input = document.createElement("input");
+    input.type = "text";
+    input.inputMode = "text";
+    input.autocomplete = "off";
+    input.maxLength = 48;
+    field.append(label,input);
+    return field;
+  }));
+  pane(mobilePane);
+  renderCopy();
+  renderGate();
+  sceneControls();
+  drawScene();
+  typeset($("prompt"));
+}
+function number(text) {
+  const value = text.trim().replace(/[−–]/g,"-").replace(/\s*\/\s*/g,"/").replace(",",".");
+  if (!/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:\/[+-]?(?:\d+(?:\.\d*)?|\.\d+))?$/.test(value)) return NaN;
+  const [a,b=1] = value.split("/").map(Number);
+  return b ? a/b : NaN;
+}
+$("exercise").onsubmit = event => {
+  event.preventDefault();
+  const exercise = currentPage();
+  const wrong = [];
+  all("#fields input").forEach((input, index) => {
+    const {label,target} = exercise.fields[index];
+    const answer = number(input.value);
+    const ok = Number.isFinite(answer) && Math.abs(answer-target) <= 1e-6*Math.max(1,Math.abs(target));
+    input.setAttribute("aria-invalid",String(!ok));
+    if (!ok) wrong.push(label);
+  });
+  const feedback = $("feedback");
+  clearMath(feedback);
+  feedback.dataset.error = String(wrong.length > 0);
+  if (wrong.length) {
+    feedback.textContent = "Check " + wrong.join(", ") + ". Use a number or fraction.";
+    typeset(feedback);
+    shortFeedback("Try again",feedback.textContent);
+    return;
+  }
+  if (progress.completed === progress.position) {
+    progress.completed++;
+    save();
+  }
+  feedback.textContent = exercise.explain;
+  typeset(feedback);
+  shortFeedback("Exercise complete",exercise.explain);
+  renderGate();
+};
+$("hint-button").onclick = () => {
+  if (compact.matches) {
+    shortFeedback("Hint",currentPage().hint);
+    return;
+  }
+  hintOpen = !hintOpen;
+  clearMath($("hint"));
+  $("hint").textContent = hintOpen ? currentPage().hint : "";
+  $("hint-button").setAttribute("aria-expanded",String(hintOpen));
+  if (hintOpen) typeset($("hint"));
+};
+$("back").onclick = () => go(progress.position-1);
+$("next").onclick = () => go(progress.position+1);
+$("copy-prev").onclick = () => { copyIndex--; renderCopy(); };
+$("copy-next").onclick = () => { copyIndex++; renderCopy(); };
+$("lesson-toggle").onclick = () => pane("lesson");
+$("practice-toggle").onclick = () => pane("practice");
+$("show-me").onclick = () => {
+  if (figureMode === "task" && guideStep >= 0) {
+    guideStep = -1;
+    redrawFigure("show-me");
+    return;
+  }
+  setGuide(0,"show-me");
+};
+all("[data-close]").forEach(control => control.onclick = () => $(control.dataset.close).close());
+const groupSize = () => innerHeight < 500 ? 3 : 6;
+function drawMap() {
+  const size = groupSize(), end = Math.ceil(lessons.length/size)-1;
+  mapGroup = Math.min(mapGroup,end);
+  const start = mapGroup*size;
+  $("map-summary").textContent = "Lessons " + (start+1) + "–" + Math.min(start+size,lessons.length) + " of " + lessons.length;
+  $("map-items").replaceChildren(...lessons.slice(start,start+size).map((lesson,index) => {
+    const target = (start+index)*5;
+    const item = button(lesson.title,() => { $("map").close(); go(target); });
+    item.className = "map-item";
+    item.disabled = target > progress.completed;
+    const badge = document.createElement("span");
+    badge.textContent = target+5 <= progress.completed ? "Complete" : item.disabled ? "Locked" : "Open";
+    const label = document.createElement("span");
+    label.textContent = item.textContent;
+    item.replaceChildren(label,badge);
+    return item;
+  }));
+  $("map-prev").disabled = mapGroup === 0;
+  $("map-next").disabled = mapGroup === end;
+}
+$("map-open").onclick = () => {
+  mapGroup = Math.floor(progress.position/(5*groupSize()));
+  drawMap();
+  $("map").showModal();
+};
+$("map-prev").onclick = () => { mapGroup--; drawMap(); };
+$("map-next").onclick = () => { mapGroup++; drawMap(); };
+function progressSummary() {
+  $("progress-summary").textContent = progress.completed + " of " + pageCount + " required exercises passed. " +
+    (saved ? "Progress saves in this browser." : "Browser storage is unavailable. Export a backup to keep your work.");
+}
+$("progress-open").onclick = () => { progressSummary(); $("progress").showModal(); };
+$("export").onclick = () => {
+  const url = URL.createObjectURL(new Blob([JSON.stringify(progress,null,2)],{type:"application/json"}));
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = "math-forge-progress.json";
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(url),2000);
+  $("progress-status").textContent = "Progress backup created.";
+};
+$("import-open").onclick = () => $("import").click();
+$("import").onchange = async event => {
+  const file = event.target.files[0];
+  event.target.value = "";
+  if (!file) return;
+  const status = $("progress-status");
+  try {
+    if (file.size > 1e6) throw Error("This file exceeds the size of a course backup.");
+    const data = parse(await file.text());
+    const imported = validate(data);
+    if (!imported) throw Error(data?.quizPassed && data?.proofPassed ?
+      "This is a v5 backup. The derivation exercises use new completion records." : "This file is not a valid Math Forge derivations backup.");
+    if (imported.completed < progress.completed) {
+      status.textContent = "Kept your current progress because it has more completed exercises.";
+      return;
+    }
+    progress = imported;
+    resetScene();
+    save();
+    render();
+    progressSummary();
+    status.textContent = "Progress restored.";
+  } catch (error) { status.textContent = error.message; }
+};
+window.addEventListener("resize",() => {
+  pane(mobilePane);
+  renderCopy();
+  if ($("map").open) drawMap();
+  if (reply) paginateReply();
+});
+ // VISUALS
+
+const svg = $("scene");
+const colors = {ink:"#203d37", line:"#aac0b3", green:"#19735f", rust:"#a74435", amber:"#936023", pale:"#d8ebe2", gold:"#efdbad", blue:"#cfe6ec"};
+const {ink,line:muted,green,rust,amber,pale,gold,blue} = colors;
+const sliderValues = {};
+let arrangement = 0;
+function resetScene() { arrangement = 0; }
+function element(tag,attrs={},text) {
+  const item = document.createElementNS("http://www.w3.org/2000/svg",tag);
+  for (const [key,value] of Object.entries(attrs)) item.setAttribute(key,value);
+  if (text !== undefined) item.textContent = text;
+  svg.append(item);
+  return item;
+}
+function line(x1,y1,x2,y2,color=muted,width=2,dash="") {
+  return element("line",{x1,y1,x2,y2,stroke:color,"stroke-width":width,"stroke-dasharray":dash,"stroke-linecap":"round"});
+}
+function text(x,y,value,color=ink,size=19) {
+  return element("text",{x,y,fill:color,"font-size":size,"text-anchor":"middle","font-weight":600},value);
+}
+function poly(points,fill="none",stroke=green,width=2,dash="") {
+  return element("polygon",{points:points.map(point=>point.join(",")).join(" "),fill,stroke,"stroke-width":width,"stroke-dasharray":dash});
+}
+function rect(x,y,width,height,fill="none",stroke=muted) {
+  return element("rect",{x,y,width,height,fill,stroke,"stroke-width":2});
+}
+function dot(x,y,color=green,r=6) { return element("circle",{cx:x,cy:y,r,fill:color}); }
+function circle(x,y,r,stroke=muted) { return element("circle",{cx:x,cy:y,r,fill:"none",stroke,"stroke-width":2}); }
+function arrow(x,y,u,v,color=green) {
+  line(x,y,u,v,color,3);
+  const angle = Math.atan2(v-y,u-x);
+  if (Math.hypot(u-x,v-y)>5) poly([[u,v],[u-12*Math.cos(angle-.45),v-12*Math.sin(angle-.45)],
+    [u-12*Math.cos(angle+.45),v-12*Math.sin(angle+.45)]],color,color,1);
+}
+function axes(x=310,y=198) {
+  line(70,y,550,y);
+  line(x,30,x,355);
+}
+function trace(fn,start,end,count=72,color=green,width=3,dash="") {
+  const points = Array.from({length:count+1},(_,i)=>fn(start+i*(end-start)/count));
+  return element("polyline",{points:points.map(p=>p.join(",")).join(" "),fill:"none",stroke:color,"stroke-width":width,"stroke-dasharray":dash,"stroke-linejoin":"round"});
+}
+const specs = {
+  pyth:["Same pieces, different gaps",[["a",3,1,12,1],["b",4,1,12,1]]],
+  distance:["A diagonal built from two steps",[["Δx",6,1,9,1],["Δy",-3,-7,7,1]]],
+  trig:["Signed projections of a unit vector",[["Angle",37,0,360,1]]],
+  function:["A horizontal line finds inverse images",[["Target",4,0,9,.25]]],
+  limit:["Translate an output band into an input band",[["Tolerance",1.5,.2,3,.1]]],
+  slope:["A secant approaches a tangent",[["Step h",.8,-1.4,1.4,.1]]],
+  integral:["Area from increasingly thin rectangles",[["Bins",4,2,24,1]]],
+  linear:["Image of the unit square",[["Blend",1,0,1,.05]]],
+  area:["Shear the edge and keep the height",[["Shear k",2,-3,3,.25]]],
+  jacobian:["Exact local image and linear prediction",[["Step size",.55,.04,.65,.01],["Base x",2,1,3,.1]]],
+  polar:["A patch in polar coordinates",[["Radius",3,1,4.5,.1]]],
+  fiber:["A level line clipped by the unit square",[["Level",.6,0,2,.02]]],
+  kernel:["From weighted samples to an integral",[["Bins",2,2,16,1]]],
+  minkowski:["A boost reshapes coordinates and preserves q",[["Scale k",1.5,.5,2.4,.1]]],
+  circulation:["Trace a positively oriented rectangle",[["Width",3,1,4,.25]]],
+  wilson:["Shift one vertex reference around a loop",[["Gauge shift",30,-90,90,5]]],
+  dream:["Two sources and their observable curves",[["λ",.5,0,1,.025]]]
+};
+const round = x => Number(x.toFixed(3));
+const guideData = () => walkthroughs[currentLesson().id][progress.position%5];
+function redrawFigure(focusId) {
+  sceneControls();
+  drawScene();
+  if (focusId) $(focusId)?.focus({preventScroll:true});
+}
+function setGuide(index,focusId) {
+  figureMode = "task";
+  guideStep = index;
+  highlightedPair = 0;
+  if (currentLesson().scene === "pyth") {
+    const stage = progress.position%5;
+    if (stage === 0 || stage === 2 || stage === 4) arrangement = index === 0 ? (stage === 4 ? 1 : 0) : (stage === 4 ? 0 : 1);
+  }
+  redrawFigure(focusId);
+}
+function sceneControls() {
+  const scene = currentLesson().scene;
+  const [title,fields] = specs[scene];
+  const task = figureMode === "task";
+  svg.closest("main").classList.toggle("guiding",task && guideStep >= 0);
+  svg.closest("figure").classList.toggle("task",task);
+  $("show-me").setAttribute("aria-pressed",String(task && guideStep >= 0));
+  $("scene-name").textContent = task ? "Exercise diagram · "+stages[progress.position%5] :
+    (scene === "pyth" ? title+" · Explore model" : title+(scene==="linear" ? " · Full map" : " · Model"));
+  const controls = $("controls");
+  controls.replaceChildren();
+  const values = sliderValues[scene] ||= fields.map(([,value])=>value);
+  if (!task) fields.forEach(([name,,min,max,step],i) => {
+    const label = document.createElement("label");
+    const input = document.createElement("input");
+    input.type = "range";
+    Object.assign(input,{min,max,step,value:values[i]});
+    input.oninput = () => { values[i] = Number(input.value); drawScene(); };
+    label.append(name,input);
+    controls.append(label);
+  });
+  if (scene === "pyth" && (!task || [0,2,4].includes(progress.position%5))) {
+    const toggle = button(task ? "Switch packing" : "Rearrange pieces",() => {
+      arrangement = 1-arrangement;
+      redrawFigure("packing");
+    });
+    toggle.id = "packing";
+    controls.append(toggle);
+  }
+  if (task && guideStep >= 0) {
+    ["1 · Locate","2 · Set up"].forEach((label,index) => {
+      const item = button(label,() => setGuide(index,"guide-"+index));
+      item.id = "guide-"+index;
+      item.className = "guide-step";
+      item.setAttribute("aria-pressed",String(guideStep === index));
+      controls.append(item);
+    });
+    if (scene === "pyth" && progress.position%5 === 2 && guideStep === 1 && arrangement) {
+      const pair = button("Other pair",() => {
+        highlightedPair = 1-highlightedPair;
+        drawScene();
+      });
+      controls.append(pair);
+    }
+  } else if (task) {
+    const item = button("Start guide",() => setGuide(0,"guide-0"));
+    controls.append(item);
+  }
+  const view = button(task ? "Explore model" : "Exercise view",() => {
+    figureMode = task ? "model" : "task";
+    guideStep = -1;
+    arrangement = figureMode === "task" && progress.position%5 === 2 ? 1 : 0;
+    redrawFigure("figure-view");
+  });
+  view.id = "figure-view";
+  controls.append(view);
+  if (task && guideStep >= 0) {
+    const done = button("Back to work",() => {
+      guideStep = -1;
+      pane("practice");
+      redrawFigure("show-me");
+    });
+    done.id = "guide-done";
+    controls.append(done);
+  }
+}
+function finishDrawing(note) {
+  svg.prepend(element("desc",{id:"scene-description"},note));
+  $("readout").textContent = note;
+}
+function labeledLines(value,x,y,max=48,size=22,color=ink) {
+  const lines = [];
+  let run = "";
+  for (const word of value.split(" ")) {
+    const next = run ? run+" "+word : word;
+    if (run && next.length > max) { lines.push(run); run=word; }
+    else run=next;
+  }
+  if (run) lines.push(run);
+  lines.forEach((row,i) => text(x,y+i*(size+9),row,color,size));
+}
+function drawExerciseBoard() {
+  const [given,locate,setup] = guideData();
+  const index = Math.max(0,guideStep);
+  rect(46,31,528,113,pale,muted);
+  text(310,60,"Given",green,17);
+  labeledLines(given,310,96,44,23);
+  arrow(310,151,310,182,green);
+  rect(46,192,528,156,"#fbfcf8",muted);
+  text(310,224,index ? "Set up the calculation" : "Locate the quantities",green,17);
+  labeledLines(index ? setup : locate,310,262,48,21);
+  const labels = currentPage().fields.map(field=>field.label).join(" · ");
+  labeledLines(labels,310,378,56,17,amber);
+  finishDrawing(given+". "+(index ? setup : locate));
+}
+function exerciseNote() {
+  return guideData()[guideStep+1];
+}
+function drawDistanceExercise(stage) {
+  if (stage===3) {
+    axes(234,171);
+    const center=[294,201], radius=150, x=center[0]+90;
+    circle(...center,radius,green);
+    line(x,38,x,365,rust,3,"6 5");
+    line(...center,x,center[1],green,4);
+    dot(...center);
+    text(251,232,"(2, −1)");
+    text(x+36,58,"x = 5",rust);
+    if (guideStep>=0) {
+      const offset=Math.sqrt(radius*radius-90*90);
+      for (const y of [center[1]-offset,center[1]+offset]) {
+        line(...center,x,y,amber,3);
+        dot(x,y,rust);
+        text(x+21,y,"?",rust);
+      }
+    }
+  } else {
+    const [start,end] = [[[-2,5],[4,2]],[[4,2],[-2,5]],[[-4,2],[2,10]]][stage];
+    const map = ([x,y])=>[306+x*34,342-y*26];
+    const p=map(start), q=map(end), elbow=[q[0],p[1]];
+    axes(306,342);
+    poly([p,elbow,q],pale,muted);
+    arrow(...p,...elbow,guideStep===1 ? muted : rust);
+    arrow(...elbow,...q,guideStep===1 ? rust : green);
+    line(...p,...q,amber,3,"7 5");
+    dot(...p); dot(...q);
+    text(p[0],p[1]+32,"Start ("+start.join(", ")+")");
+    text(q[0],q[1]-17,"End ("+end.join(", ")+")");
+  }
+  finishDrawing(exerciseNote());
+}
+function drawIntegralExercise(stage) {
+  const bins=stage===0 ? 4 : 8, left=110, right=510, base=339, height=250;
+  const width=(right-left)/bins;
+  axes(left,base);
+  for (let i=0;i<bins;i++) {
+    const h=height*(stage===0 ? i+1 : i)/bins;
+    rect(left+i*width,base-h,width,h,blue,green);
+    if (stage===1 && guideStep===1) rect(left+i*width,base-h-height/bins,width,height/bins,gold,amber);
+  }
+  line(left,base,right,base-height,rust,3);
+  text(left,369,"0"); text(right,369,"2");
+  const sample=stage===0 ? 1 : 0;
+  dot(left+sample*width,base-sample*height/bins,rust);
+  finishDrawing(exerciseNote());
+}
+function drawTrigExercise(stage) {
+  const [u,v]=[[12/13,5/13],[.8,.6],[-12/13,5/13],[-.8,.6],[.6,.8]][stage];
+  const cx=310, cy=205, r=139;
+  const rotated=stage===4 && guideStep===1;
+  const x=cx+r*(rotated ? -v : u), y=cy-r*(rotated ? u : v);
+  axes(cx,cy);
+  circle(cx,cy,r);
+  line(cx,cy,x,cy,rust,guideStep===1 ? 4 : 3);
+  line(x,cy,x,y,amber,guideStep===1 ? 4 : 3,"6 5");
+  arrow(cx,cy,x,y);
+  dot(x,y);
+  const labels=["(12, 5)","(8, 6)","Quadrant II","Radius 20","(3/5, 4/5)"];
+  text(x,y-15,rotated ? "After the turn" : labels[stage]);
+  finishDrawing(exerciseNote());
+}
+function drawFiberExercise(lesson,stage) {
+  if (lesson==="coarea" && stage===3) {
+    const base=335, ridge=95, left=120, middle=310, right=500;
+    axes(left,base);
+    poly([[left,base],[left+95,base-120],[left+95,base]],blue,green);
+    poly([[right,base],[right-95,base-120],[right-95,base]],guideStep===1 ? gold : "none",amber);
+    line(left,base,middle,ridge,green,3); line(middle,ridge,right,base,green,3);
+    text(left+95,368,"0.5"); text(right-95,368,"1.5");
+  } else {
+    const p=(x,y)=>[160+300*x,349-300*y];
+    const s=lesson==="fibers" ? (stage===0 ? .5 : 1.4) : stage===0 ? .6 : guideStep===1 ? 1.25 : .25;
+    const ends=t=>[p(Math.max(0,t-1),Math.min(1,t)),p(Math.min(1,t),Math.max(0,t-1))];
+    rect(160,49,300,300,"#f4f8f1",ink);
+    const [a,b]=ends(s);
+    if (lesson==="coarea" && stage===0 && guideStep===1) {
+      const [c,d]=ends(s+.2);
+      poly([a,b,d,c],gold,amber,2);
+    }
+    line(...a,...b,rust,4);
+    dot(...a); dot(...b);
+    text(310,389,"Level "+s);
+  }
+  finishDrawing(exerciseNote());
+}
+function drawScene() {
+  svg.replaceChildren();
+  const {scene,id} = currentLesson();
+  const stage = progress.position%5;
+  const exercise = figureMode === "task";
+  if (exercise && scene !== "pyth") {
+    if (scene==="distance" && stage<4) drawDistanceExercise(stage);
+    else if (scene==="integral" && stage<2) drawIntegralExercise(stage);
+    else if (id==="trig") drawTrigExercise(stage);
+    else if ((id==="fibers" && [0,3].includes(stage)) || (id==="coarea" && [0,1,3].includes(stage))) drawFiberExercise(id,stage);
+    else drawExerciseBoard();
+    return;
+  }
+  if (exercise && stage === 3) {
+    const floorY=329, wallX=185, roofY=95, footX=310;
+    poly([[wallX,floorY],[wallX,roofY],[footX,floorY]],pale,ink,3);
+    rect(wallX,floorY-17,17,17,"none",ink);
+    line(wallX,roofY,footX,floorY,rust,5);
+    line(wallX,floorY,footX,floorY,green,guideStep===1 ? 7 : 3);
+    text(149,210,"15");
+    text(273,193,"17",rust);
+    text((wallX+footX)/2,365,"x",green,27);
+    const [given,locate,setup]=guideData();
+    finishDrawing(guideStep<0 ? given+" · Find the floor distance x." : guideStep===0 ? locate : setup);
+    return;
+  }
+  const [a,b] = exercise ? [[6,8],[8,8*Math.tan(32*Math.PI/180)],[5,12],[],[8,15]][stage] : sliderValues[scene];
+  let note = "";
+  switch (scene) {
+    case "pyth": {
+      const s=a+b, scale=305/s, base=[157.5,45];
+      const point=([x,y])=>[base[0]+x*scale,base[1]+y*scale];
+      const square=(x,y,w)=>[[x,y],[x+w,y],[x+w,y+w],[x,y+w]];
+      rect(...base,305,305,blue,ink);
+      const rightCorners=arrangement ? [[0,a],[s,0],[a,s],[a,a]] : [[0,0],[s,0],[s,s],[0,s]];
+      if (arrangement) {
+        poly(square(0,0,a).map(point),blue);
+        poly(square(a,a,b).map(point),gold);
+      } else poly([[a,0],[s,a],[b,s],[0,b]].map(point),blue);
+      const directions=[[1,0,0,1],[0,1,-1,0],[-1,0,0,-1],[0,-1,1,0]];
+      const fills=["#aad4c1","#86b9ab","#a9c6a5","#c0dcb8"];
+      rightCorners.forEach(([x,y],i) => {
+        const [ax,ay,bx,by]=directions[i], p=[x+ax*a,y+ay*a], q=[x+bx*b,y+by*b];
+        poly([[x,y],p,q].map(point),fills[i],ink,exercise && guideStep===1 && stage!==1 ? 3 : 2);
+        text(...point([(x+p[0]+q[0])/3,(y+p[1]+q[1])/3+.015*s]),"ABCD"[i],ink,16);
+      });
+      if (arrangement) {
+        text(...point([a/2,a/2+.018*s]),"a²",ink,Math.min(27,Math.max(9,.36*a*scale)));
+        text(...point([a+b/2,a+b/2+.018*s]),"b²",ink,Math.min(27,Math.max(9,.36*b*scale)));
+      } else text(310,207,"c²",ink,32);
+      if (exercise && stage===1) {
+        const [x,y]=point([a,0]), theta=32*Math.PI/180;
+        const p=t=>[x+29*Math.cos(t),y+29*Math.sin(t)];
+        trace(p,Math.PI-theta,Math.PI,20,rust,4);
+        trace(p,0,Math.PI/2-theta,20,amber,4);
+        trace(t=>[x+45*Math.cos(t),y+45*Math.sin(t)],Math.PI/2-theta,Math.PI-theta,24,green,4);
+        text(x-58,y+22,"32°",rust,19);
+        text(x+55,y+25,"?",amber,20);
+        text(x-4,y+67,"?",green,21);
+        note = guideStep<0 ? "The three marked angles meet along the top edge." : guideData()[guideStep+1];
+      } else {
+        const highlight = exercise && guideStep===0 && stage!==4;
+        line(158,370,462,370,green,highlight ? 5 : 2);
+        line(158,362,158,378,green); line(462,362,462,378,green);
+        text(310,395,exercise ? a+" + "+b : "a + b");
+        if (exercise && arrangement && guideStep===1 && stage===2) {
+          const [left,top]=point(highlightedPair ? [0,a] : [a,0]);
+          const width=(highlightedPair ? a : b)*scale, height=(highlightedPair ? b : a)*scale;
+          rect(left+3,top+3,width-6,height-6,"none",rust).setAttribute("stroke-width","4");
+          text(left+width/2,top+18,"5 × 12",rust,17);
+        }
+        note = exercise
+          ? (guideStep<0 ? "Legs "+a+" and "+b+" · Green pieces are covered. Blue and gold are uncovered." : guideData()[guideStep+1])
+          : "Explore with a = "+a+" and b = "+b+". Four triangles cover "+(2*a*b)+" square units in this model.";
+      }
+      break;
+    }
+    case "distance": {
+      const p=[126,188], q=[126+a*42,188-b*23];
+      axes(p[0],p[1]);
+      poly([p,[q[0],p[1]],q],pale);
+      line(...p,...q,rust,3);
+      dot(...p); dot(...q);
+      text((p[0]+q[0])/2,p[1]-12,"Δx");
+      text(q[0]+24,(p[1]+q[1])/2+6,"Δy");
+      note="Signed steps ("+a+", "+b+") · Diagonal length "+round(Math.hypot(a,b));
+      break;
+    }
+    case "trig": {
+      axes(310,198); circle(310,198,137);
+      const radians=a*Math.PI/180, x=310+137*Math.cos(radians),y=198-137*Math.sin(radians);
+      line(310,198,x,198,rust,4); line(x,198,x,y,amber,4,"6 5");
+      arrow(310,198,x,y); dot(x,y);
+      text(568,202,"x"); text(309,24,"y");
+      note=a+"° · cos "+round(Math.cos(radians))+" · sin "+round(Math.sin(radians));
+      break;
+    }
+    case "function": {
+      axes(310,337); trace(x=>[310+x*62,337-x*x*30],-3.15,3.15);
+      line(89,337-a*30,530,337-a*30,rust,2,"8 6");
+      for (const x of [-Math.sqrt(a),Math.sqrt(a)]) dot(310+x*62,337-a*30,rust);
+      note="Target "+a+" · Input"+(a?"s ±"+round(Math.sqrt(a)):" 0");
+      break;
+    }
+    case "limit": {
+      axes();
+      rect(310-a*43/3,35,2*a*43/3,325,blue,"none");
+      rect(73,198-a*37,474,2*a*37,gold,"none");
+      line(244,368,376,28,green,3);
+      line(73,198,548,198,muted,1,"7 5"); line(310,31,310,367,muted,1,"7 5");
+      dot(310,198);
+      text(480,192,"y near 7"); text(310,390,"x near 2");
+      note="Output tolerance "+a+" · Input tolerance "+round(a/3);
+      break;
+    }
+    case "slope": {
+      axes(125,330);
+      const p=x=>[125+100*x,330-24*x*x], u=2+a, m=4+a;
+      trace(p,0,3.53);
+      line(145,330-24*(4+m*(.2-2)),478,330-24*(4+m*(3.53-2)),rust,2,"7 5");
+      dot(...p(2)); dot(...p(u),rust);
+      note="Secant step "+a+" · "+(a?"Slope "+round(m):"Tangent slope 4");
+      break;
+    }
+    case "integral": {
+      axes(124,335);
+      for(let i=0;i<a;i++) rect(124+i*370/a,335-(i+1)*245/a,370/a,(i+1)*245/a,blue,green);
+      line(124,335,494,90,rust,3);
+      text(504,365,"x = 2");
+      note=a+" right-endpoint rectangles · Sum "+round(2+2/a);
+      break;
+    }
+    case "linear":
+    case "area": {
+      axes(245,302);
+      const transform = scene==="linear" ? (x,y)=>[245+55*((1+a)*x+a*y),302-55*(a*x+(1+a)*y)] :
+        (x,y)=>[245+55*(2*x+a*y),302-55*3*y];
+      for(let i=-1;i<=2;i++) {
+        line(...transform(i,0),...transform(i,1),muted,1);
+        line(...transform(0,i),...transform(1,i),muted,1);
+      }
+      poly([transform(0,0),transform(1,0),transform(1,1),transform(0,1)],pale);
+      arrow(...transform(0,0),...transform(1,0)); arrow(...transform(0,0),...transform(0,1),rust);
+      note=scene==="area"?"Perpendicular height 3 · Area 6":"Image columns ("+round(1+a)+", "+a+") and ("+a+", "+round(1+a)+")";
+      break;
+    }
+    case "jacobian": {
+      axes(145,326);
+      const f=(h,k)=>[145+105*(h+2*k+k*k),326-105*(h+b*k+h*k)];
+      const l=(h,k)=>[145+105*(h+2*k),326-105*(h+b*k)];
+      for(const [p,q] of [[[0,0],[a,0]],[[a,0],[a,a]],[[a,a],[0,a]],[[0,a],[0,0]]]) {
+        trace(t=>f(p[0]+t*(q[0]-p[0]),p[1]+t*(q[1]-p[1])),0,1,25);
+        line(...l(...p),...l(...q),rust,2,"8 7");
+      }
+      dot(145,326);
+      note="Step "+a+" · Base ("+b+", 1) · "+(b===2?"Dashed linear image collapses to a line.":"Dashed linear image has area "+round(a*a*Math.abs(b-2))+".");
+      break;
+    }
+    case "polar": {
+      const p=(r,t)=>[220+46*r*Math.cos(t),287-46*r*Math.sin(t)];
+      axes(220,287);
+      for(const r of [a,a+.65]) trace(t=>p(r,t),.24,.91);
+      for(const t of [.24,.91]) line(...p(a,t),...p(a+.65,t),rust,3);
+      line(220,287,...p(a,.24),muted,2,"5 6");
+      note="Radius "+a+" · Same angle spans a longer arc farther out.";
+      break;
+    }
+    case "fiber": {
+      const p=(x,y)=>[160+x*300,349-y*300];
+      rect(160,49,300,300,"#f4f8f1",ink);
+      for(let s=.1;s<2;s+=.1) {
+        line(...p(Math.max(0,s-1),Math.min(1,s)),...p(Math.min(1,s),Math.max(0,s-1)),muted,1);
+      }
+      const [x1,y1]=p(Math.max(0,a-1),Math.min(1,a)), [x2,y2]=p(Math.min(1,a),Math.max(0,a-1));
+      line(x1,y1,x2,y2,rust,5); dot(x1,y1); dot(x2,y2);
+      text(155,371,"(0,0)");text(463,47,"(1,1)");
+      note="Level "+a+" · Fiber length "+round(Math.SQRT2*Math.min(a,2-a));
+      break;
+    }
+    case "kernel": {
+      axes(105,330);
+      const f=y=>(1+2*y)*y, p=(x,y)=>[105+420*x,330-83*y];
+      for(let i=0;i<a;i++) rect(105+i*420/a,330-83*f((i+.5)/a),420/a,83*f((i+.5)/a),blue,green);
+      trace(y=>p(y,f(y)),0,1,80,rust);
+      note=a+" midpoint bins · Integrand (1 + 2y)y";
+      break;
+    }
+    case "minkowski": {
+      axes(310,342);
+      line(310,342,565,87,amber,2); line(310,342,55,87,amber,2);
+      const p=(t,x)=>[310+31*x,342-31*t];
+      trace(t=>p(t,Math.sqrt(t*t-16)),4,10,60,muted,2);
+      trace(t=>p(t,-Math.sqrt(t*t-16)),4,10,60,muted,2);
+      const t=(8*a+2/a)/2, x=(8*a-2/a)/2;
+      dot(...p(5,3),rust); dot(...p(t,x));
+      text(309,25,"t");text(568,349,"x");
+      note="Boost k = "+a+" · q = "+round(x*x-t*t)+" · (t′, x′) = ("+round(t)+", "+round(x)+")";
+      break;
+    }
+    case "circulation": {
+      const left=160, right=160+a*79, top=92,bottom=291;
+      rect(left,top,right-left,bottom-top,pale);
+      arrow(left,bottom,right,bottom);
+      arrow(right,bottom,right,top,rust);
+      arrow(right,top,left,top);
+      arrow(left,top,left,bottom);
+      text((left+right)/2,331,"width "+a);
+      text(109,196,"h = 2");
+      note="B = 4 · Right edge adds "+round(8*a)+" · Other edges contribute 0.";
+      break;
+    }
+    case "wilson": {
+      const p=[[152,300],[468,300],[468,100],[152,100]];
+      poly(p,pale,muted);
+      p.forEach(([x,y],i) => {
+        const [u,v]=p[(i+1)%4];
+        arrow(x+(u-x)*.24,y+(v-y)*.24,x+(u-x)*.76,y+(v-y)*.76,i<2?rust:green);
+        dot(x,y,i===1?rust:green,8);
+      });
+      text(309,338,(60+a)+"°",rust); text(519,205,(120-a)+"°",rust);
+      text(309,83,"240°"); text(105,205,"−90°");
+      text(310,200,"Loop phase 330°");
+      note="Vertex shift "+a+"° · The two adjacent edges compensate.";
+      break;
+    }
+    case "dream": {
+      axes(130,336);
+      const p=(l,o)=>[130+373*l,336-28*o];
+      line(...p(0,3),...p(1,7),green,4);
+      line(...p(0,1),...p(1,9),rust,4);
+      line(...p(a,0),...p(a,9),amber,2,"5 5");
+      dot(...p(a,3+4*a)); dot(...p(a,1+8*a),rust,4);
+      text(517,366,"λ"); text(136,52,"Observation");
+      note="λ = "+a+" · Source A gives "+round(3+4*a)+" · Source B gives "+round(1+8*a);
+      break;
+    }
+  }
+  finishDrawing(note);
+}
+ // TUTOR
+
+let groqPrefs = {model:"",storage:"memory",mode:"Socratic", ...parse(store("localStorage",prefsKey))};
+let memoryKey = "";
+let reply = "", replyPages = [], replyIndex = 0, asking = false;
+const key = () => memoryKey || store("sessionStorage",groqKey) || store("localStorage",groqKey) || "";
+const errorText = error => error.name === "TimeoutError" ? "Groq timed out. Try again." :
+  error instanceof TypeError ? "Could not reach Groq. Check connectivity and try opening the file in your browser." : error.message;
+async function groq(path, token, body) {
+  const headers = {Authorization:"Bearer "+token};
+  if (body) headers["Content-Type"] = "application/json";
+  const response = await fetch(endpoint+path,{method:body?"POST":"GET",headers,
+    body:body?JSON.stringify(body):undefined,signal:AbortSignal.timeout(45000)});
+  if (!response.ok) {
+    const errors = {400:"Groq rejected the request. Check that this model supports chat.",401:"Groq rejected the API key.",403:"Groq denied access for this key or project.",429:"Groq rate limit reached. Wait and retry."};
+    throw Error(errors[response.status] || "Groq returned HTTP "+response.status+".");
+  }
+  return response.json();
+}
+function settings(show) {
+  $("tutor-chat").hidden = show;
+  $("tutor-settings").hidden = !show;
+  if (show) {
+    $("token").value = key();
+    $("model").value = groqPrefs.model;
+    $("storage").value = ["memory","session","local"].includes(groqPrefs.storage) ? groqPrefs.storage : "memory";
+  } else if (reply) paginateReply();
+}
+$("tutor-open").onclick = () => {
+  settings(!key() || !groqPrefs.model);
+  $("mode").value = groqPrefs.mode;
+  $("tutor").showModal();
+  if (reply && !$("tutor-chat").hidden) paginateReply();
+};
+$("settings-open").onclick = () => settings(true);
+$("chat-open").onclick = () => settings(false);
+$("tutor").addEventListener("close",() => { $("token").value = ""; });
+$("mode").onchange = () => {
+  groqPrefs.mode = $("mode").value;
+  store("localStorage",prefsKey,JSON.stringify(groqPrefs));
+};
+$("discover").onclick = async () => {
+  const status = $("settings-status");
+  const token = $("token").value.trim();
+  if (!token) { status.textContent = "Enter a Groq API key."; return; }
+  $("discover").disabled = true;
+  status.textContent = "Checking the key…";
+  try {
+    const {data} = await groq("/models",token);
+    const ids = data.filter(model => model.active !== false && typeof model.id === "string").map(model=>model.id).sort();
+    $("models").replaceChildren(...ids.map(id => {
+      const option = document.createElement("option");
+      option.value = id;
+      return option;
+    }));
+    if (!$("model").value && ids.includes("openai/gpt-oss-20b")) $("model").value = "openai/gpt-oss-20b";
+    status.textContent = ids.length + " models loaded. Choose a chat model and save.";
+  } catch (error) { status.textContent = errorText(error); }
+  finally { $("discover").disabled = false; }
+};
+$("save-groq").onclick = () => {
+  const token = $("token").value.trim(), model = $("model").value.trim(), storage = $("storage").value;
+  if (!token || !model) { $("settings-status").textContent = "Enter a key and a chat model ID."; return; }
+  memoryKey = token;
+  store("sessionStorage",groqKey,null);
+  store("localStorage",groqKey,null);
+  const persisted = storage === "memory" || store(storage==="local"?"localStorage":"sessionStorage",groqKey,token);
+  groqPrefs = {...groqPrefs,model,storage:persisted ? storage : "memory"};
+  store("localStorage",prefsKey,JSON.stringify(groqPrefs));
+  $("token").value = "";
+  $("settings-status").textContent = "";
+  $("tutor-status").textContent = persisted ? "Settings saved." : "Browser storage is unavailable. The key is available for this page only.";
+  settings(false);
+};
+$("forget").onclick = () => {
+  memoryKey = "";
+  store("sessionStorage",groqKey,null);
+  store("localStorage",groqKey,null);
+  $("token").value = "";
+  $("settings-status").textContent = "Key cleared from this page and browser storage.";
+};
+function showReply(show) {
+  $("reply-view").hidden = !show;
+  $("ask-form").hidden = show;
+  $("reply-open").hidden = show || !reply;
+  if (show) paginateReply();
+}
+function paginateReply() {
+  const cap = innerHeight < 420 ? 230 : innerWidth < 600 ? 390 : 680;
+  const tokens = reply.match(/\\\[[\s\S]*?\\\]|\\\([\s\S]*?\\\)|\$\$[\s\S]*?\$\$|\$[^\n$]+\$|\s+|[^\s$\\]+|[$\\]/g) || [];
+  replyPages = [];
+  let part = "";
+  for (const token of tokens) {
+    if (part.trim() && (part.length + token.length > cap || (part.match(/\n/g)?.length || 0)>6)) {
+      replyPages.push(part.trim());
+      part = "";
+    }
+    part += token;
+  }
+  if (part.trim()) replyPages.push(part.trim());
+  replyIndex = Math.max(0,Math.min(replyIndex,replyPages.length-1));
+  drawReply();
+}
+function drawReply() {
+  const output = $("tutor-output");
+  clearMath(output);
+  output.textContent = replyPages[replyIndex] || "";
+  $("tutor-pages").hidden = replyPages.length < 2;
+  $("tutor-count").textContent = (replyIndex+1) + " / " + replyPages.length;
+  $("tutor-prev").disabled = replyIndex<=0;
+  $("tutor-next").disabled = replyIndex>=replyPages.length-1;
+  typeset(output);
+}
+$("reply-open").onclick = () => showReply(true);
+$("ask-again").onclick = () => showReply(false);
+$("tutor-prev").onclick = () => { replyIndex--; drawReply(); };
+$("tutor-next").onclick = () => { replyIndex++; drawReply(); };
+$("ask-form").onsubmit = async event => {
+  event.preventDefault();
+  if (asking) return;
+  if (!key() || !groqPrefs.model) { settings(true); return; }
+  const question = $("question").value.trim();
+  if (!question) return;
+  const lesson = currentLesson(), exercise = currentPage(), mode = $("mode").value;
+  const status = $("tutor-status");
+  $("ask").disabled = true;
+  asking = true;
+  status.textContent = "Asking Groq…";
+  try {
+    const data = await groq("/chat/completions",key(),{model:groqPrefs.model,max_completion_tokens:1100,messages:[
+      {role:"system",content:"Teach mathematical derivation from a picture, calculation or definition. Use the selected teaching mode. Distinguish theorems, proofs, proof sketches and DREAM hypotheses. Use \\( … \\) for inline LaTeX and \\[ … \\] for display. Keep formulas short and use intermediate steps. For a required exercise that is still open, give a targeted hint or a parallel example with other numbers. Never supply gate answers or claim to update progress."},
+      {role:"user",content:"Mode: "+mode+"\nLesson: "+lesson.title+"\nStage: "+stages[progress.position%5]+
+        "\nReading: "+exercise.copy+"\nRequired exercise: "+exercise.question+
+        "\nExercise passed: "+(progress.position<progress.completed)+"\nQuestion: "+question}
+    ]});
+    reply = data.choices?.[0]?.message?.content || "";
+    if (!reply.trim()) throw Error("Groq returned an empty response. Try a shorter question or a different chat model.");
+    replyIndex = 0;
+    status.textContent = "";
+    showReply(true);
+  } catch (error) { status.textContent = errorText(error); }
+  finally { asking = false; $("ask").disabled = false; }
+};
+save();
+render();
+
+</script>
+</body>
+</html>
