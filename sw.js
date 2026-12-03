@@ -1,7 +1,7 @@
 // DREAM Service Worker — PWA offline support
 // Caches the app shell and serves stale-while-revalidate for pages
 
-const CACHE_VERSION = 'dream-v156-ru-f-blocks-h-cf-25';
+const CACHE_VERSION = 'dream-v157-math-forge-derivations';
 const STATIC_CACHE = `${CACHE_VERSION}-static`;
 const RUNTIME_CACHE = `${CACHE_VERSION}-runtime`;
 
@@ -39,8 +39,10 @@ const PRECACHE_URLS = [
   './t71-toy_ru.html',
   './en/math-recharge.html',
   './en/math-forge.html',
+  './en/math-forge-mt.html',
   './ru/math-recharge.html',
   './ru/math-forge.html',
+  './ru/math-forge-mt.html',
   // NOTE: dream-zoom.html is intentionally NOT precached — it changes
   // frequently and we always want the freshest version. It will be fetched
   // network-first by the navigation handler below.
