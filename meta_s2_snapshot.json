@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-02",
+  "date": "2026-12-04",
   "n": 357,
   "n_total": 401,
   "n_censored": 21,
@@ -45,7 +45,7 @@
   "delta_aic_gamma": 3.62,
   "delta_aic_lognormal": 57.2,
   "delta_aic_exponential": 110.1,
-  "delta_bic": -76.96,
+  "delta_bic": -76.97,
   "gmm_mean_1": 1.079,
   "gmm_mean_2": 2.492,
   "gmm_weight_1": 87.3,
