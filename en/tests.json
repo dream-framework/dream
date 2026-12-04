@@ -1,5 +1,5 @@
 {
-  "exported_at": "2026-12-04T08:07:55Z",
+  "exported_at": "2026-12-04T21:06:11Z",
   "total_tests": 401,
   "fields": [
     "id",
@@ -1249,10 +1249,10 @@
       "r2": 0.9953,
       "verdict": "D_LT_1",
       "model_verdict": "S2_LOSES",
-      "delta_aicc": 371.3,
+      "delta_aicc": 371.2,
       "best_alt": "S2_DUST",
-      "model_note": "S2 loses to S2_DUST (ΔAICc=371.30). S2+dust fit: D1=0.9951, D2=0.749, R²=0.9993, AICc=-2145.80. S2+dust does NOT beat S2_DUST — needs investigation.",
-      "narrative": "D_eff=0.5598, R²=0.9953. D_eff=0.560 < 1 (probe-scale effective parameter). Interference: single-scale S2 insufficient, S2_DUST absorbs overlapping processes (ΔAICc=371.30). Not \"S2 false\" — additional structure detected.",
+      "model_note": "S2 loses to S2_DUST (ΔAICc=371.20). S2+dust fit: D1=0.9953, D2=0.7487, R²=0.9993, AICc=-2145.84. S2+dust does NOT beat S2_DUST — needs investigation.",
+      "narrative": "D_eff=0.5598, R²=0.9953. D_eff=0.560 < 1 (probe-scale effective parameter). Interference: single-scale S2 insufficient, S2_DUST absorbs overlapping processes (ΔAICc=371.20). Not \"S2 false\" — additional structure detected.",
       "source": "auto-scan 2026-08-04",
       "date": "2026-08-04",
       "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=VIXCLS"
