@@ -1,6 +1,6 @@
 {
-  "exported_at": "2026-12-04T21:06:11Z",
-  "total_tests": 401,
+  "exported_at": "2026-12-05T08:04:24Z",
+  "total_tests": 402,
   "fields": [
     "id",
     "name",
@@ -6246,6 +6246,22 @@
       "source": "auto-scan 2026-12-02",
       "date": "2026-12-02",
       "url": "10.5281/zenodo.24735697"
+    },
+    {
+      "id": "",
+      "name": "Zenodo: How Many Adults Sit a Government Aptitude Exam? Si",
+      "domain": "scouting",
+      "D": 1.2376,
+      "r2": 0.8745,
+      "verdict": "D_GT_1",
+      "model_verdict": "S2_LOSES",
+      "delta_aicc": 8.7,
+      "best_alt": "S2_DUST",
+      "model_note": "S2 loses to S2_DUST (ΔAICc=8.7).",
+      "narrative": "D_eff=1.2376, R²=0.8745. D_eff=1.238 > 1 (эффективный параметр масштаба зонда). Интерференция: одномасштабная S2 недостаточна, S2_DUST поглощает перекрывающиеся процессы (ΔAICc=8.70). Не \"S2 ложна\" — обнаружена дополнительная структура.",
+      "source": "auto-scan 2026-12-05",
+      "date": "2026-12-05",
+      "url": "10.5281/zenodo.24856207"
     }
   ]
 }
