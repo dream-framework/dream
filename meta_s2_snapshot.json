@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-07",
+  "date": "2026-12-08",
   "n": 359,
   "n_total": 403,
   "n_censored": 21,
@@ -36,7 +36,7 @@
   "r2_lin_delta": 0.0,
   "quad_coeff": -0.0074,
   "pl_exponent": 1.0058,
-  "ad_stat": 5.0026,
+  "ad_stat": 5.0025,
   "aic_weibull": 772.9,
   "aic_gamma": 776.48,
   "aic_lognormal": 830.47,
