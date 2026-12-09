@@ -1,6 +1,6 @@
 {
-  "exported_at": "2026-12-08T18:50:07Z",
-  "total_tests": 403,
+  "exported_at": "2026-12-09T11:43:56Z",
+  "total_tests": 405,
   "fields": [
     "id",
     "name",
@@ -1281,10 +1281,10 @@
       "r2": 0.9999,
       "verdict": "D_NEAR_1",
       "model_verdict": "S2_LOSES",
-      "delta_aicc": 10.27,
+      "delta_aicc": 10.31,
       "best_alt": "BIEXP",
-      "model_note": "S2 loses to BIEXP (ΔAICc=10.27). S2+dust fit: D1=1.0112, D2=2.2156, R²=0.9999, AICc=-3381.42. S2+dust does NOT beat BIEXP — needs investigation.",
-      "narrative": "D_eff=0.9620, R²=0.9999. D_eff=0.962 ≈ 1 (probe-scale effective parameter). Interference: single-scale S2 insufficient, BIEXP absorbs overlapping processes (ΔAICc=10.27). Not \"S2 false\" — additional structure detected.",
+      "model_note": "S2 loses to BIEXP (ΔAICc=10.31). S2+dust fit: D1=1.0109, D2=2.2152, R²=0.9999, AICc=-3380.88. S2+dust does NOT beat BIEXP — needs investigation.",
+      "narrative": "D_eff=0.9620, R²=0.9999. D_eff=0.962 ≈ 1 (probe-scale effective parameter). Interference: single-scale S2 insufficient, BIEXP absorbs overlapping processes (ΔAICc=10.31). Not \"S2 false\" — additional structure detected.",
       "source": "auto-scan 2026-08-04",
       "date": "2026-08-04",
       "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS10"
@@ -6278,6 +6278,38 @@
       "source": "auto-scan 2026-12-07",
       "date": "2026-12-07",
       "url": "10.5281/zenodo.24913614"
+    },
+    {
+      "id": "",
+      "name": "Zenodo: Socioeconomic Status and City Morphology Jointly S",
+      "domain": "scouting",
+      "D": 1.0644,
+      "r2": 1.0,
+      "verdict": "D_NEAR_1",
+      "model_verdict": "S2_LOSES",
+      "delta_aicc": 2571.1,
+      "best_alt": "S2_DUST",
+      "model_note": "S2 loses to S2_DUST (ΔAICc=2571.1).",
+      "narrative": "D_eff=1.0644, R²=1.0000. D_eff=1.064 ≈ 1 (probe-scale effective parameter). Interference: single-scale S2 insufficient, S2_DUST absorbs overlapping processes (ΔAICc=2571.10). Not \"S2 false\" — additional structure detected.",
+      "source": "auto-scan 2026-12-09",
+      "date": "2026-12-09",
+      "url": "10.5281/zenodo.23318644"
+    },
+    {
+      "id": "",
+      "name": "Zenodo: Regression dilution of design floods from bias-cor",
+      "domain": "scouting",
+      "D": 1.3082,
+      "r2": 0.9985,
+      "verdict": "D_GT_1",
+      "model_verdict": "S2_LOSES",
+      "delta_aicc": 38.34,
+      "best_alt": "S2_DUST",
+      "model_note": "S2 loses to S2_DUST (ΔAICc=38.34).",
+      "narrative": "D_eff=1.3082, R²=0.9985. D_eff=1.308 > 1 (probe-scale effective parameter). Interference: single-scale S2 insufficient, S2_DUST absorbs overlapping processes (ΔAICc=38.34). Not \"S2 false\" — additional structure detected.",
+      "source": "auto-scan 2026-12-09",
+      "date": "2026-12-09",
+      "url": "10.5281/zenodo.25009675"
     }
   ]
 }

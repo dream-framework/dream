@@ -1,6 +1,6 @@
 {
-  "exported_at": "2026-12-08T18:50:07Z",
-  "total_tests": 403,
+  "exported_at": "2026-12-09T11:43:56Z",
+  "total_tests": 405,
   "fields": [
     "id",
     "name",
@@ -6278,6 +6278,38 @@
       "source": "auto-scan 2026-12-07",
       "date": "2026-12-07",
       "url": "10.5281/zenodo.24913614"
+    },
+    {
+      "id": "",
+      "name": "Zenodo: Socioeconomic Status and City Morphology Jointly S",
+      "domain": "scouting",
+      "D": 1.0644,
+      "r2": 1.0,
+      "verdict": "D_NEAR_1",
+      "model_verdict": "S2_LOSES",
+      "delta_aicc": 2571.1,
+      "best_alt": "S2_DUST",
+      "model_note": "S2 loses to S2_DUST (ΔAICc=2571.1).",
+      "narrative": "D_eff=1.0644, R²=1.0000. D_eff=1.064 ≈ 1 (эффективный параметр масштаба зонда). Интерференция: одномасштабная S2 недостаточна, S2_DUST поглощает перекрывающиеся процессы (ΔAICc=2571.10). Не \"S2 ложна\" — обнаружена дополнительная структура.",
+      "source": "auto-scan 2026-12-09",
+      "date": "2026-12-09",
+      "url": "10.5281/zenodo.23318644"
+    },
+    {
+      "id": "",
+      "name": "Zenodo: Regression dilution of design floods from bias-cor",
+      "domain": "scouting",
+      "D": 1.3082,
+      "r2": 0.9985,
+      "verdict": "D_GT_1",
+      "model_verdict": "S2_LOSES",
+      "delta_aicc": 38.34,
+      "best_alt": "S2_DUST",
+      "model_note": "S2 loses to S2_DUST (ΔAICc=38.34).",
+      "narrative": "D_eff=1.3082, R²=0.9985. D_eff=1.308 > 1 (эффективный параметр масштаба зонда). Интерференция: одномасштабная S2 недостаточна, S2_DUST поглощает перекрывающиеся процессы (ΔAICc=38.34). Не \"S2 ложна\" — обнаружена дополнительная структура.",
+      "source": "auto-scan 2026-12-09",
+      "date": "2026-12-09",
+      "url": "10.5281/zenodo.25009675"
     }
   ]
 }
