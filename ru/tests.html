@@ -275,7 +275,7 @@
 </div>
 
 <script>
-const LAST_REFRESH = "9 Dec 2026 22:21 EST";
+const LAST_REFRESH = "10 Dec 2026 18:06 EST";
 /* ============================================================================
    D.R.E.A.M — Данные реестра тестов
    ----------------------------------------------------------------------------
@@ -703,6 +703,9 @@ const TESTS = [
   ,{id:"",name:"Zenodo: Starlink Satellite Orbital Decay and Space Weather",domain:"scouting",D:1.0011,r2:1.0000,verdict:"D_NEAR_1",model_verdict:"S2_LOSES",delta_aicc:23.8600,best_alt:"S2_DUST",model_note:"S2 loses to S2_DUST (ΔAICc=23.86).",narrative:"D_eff=1.0011, R²=1.0000. D_eff=1.001 ≈ 1 (эффективный параметр масштаба зонда). Интерференция: одномасштабная S2 недостаточна, S2_DUST поглощает перекрывающиеся процессы (ΔAICc=23.86). Не \"S2 ложна\" — обнаружена дополнительная структура.",source:"auto-scan 2026-12-07",date:"2026-12-07",url:"10.5281/zenodo.24913614",image:null}
   ,{id:"",name:"Zenodo: Socioeconomic Status and City Morphology Jointly S",domain:"scouting",D:1.0644,r2:1.0000,verdict:"D_NEAR_1",model_verdict:"S2_LOSES",delta_aicc:2571.1000,best_alt:"S2_DUST",model_note:"S2 loses to S2_DUST (ΔAICc=2571.1).",narrative:"D_eff=1.0644, R²=1.0000. D_eff=1.064 ≈ 1 (эффективный параметр масштаба зонда). Интерференция: одномасштабная S2 недостаточна, S2_DUST поглощает перекрывающиеся процессы (ΔAICc=2571.10). Не \"S2 ложна\" — обнаружена дополнительная структура.",source:"auto-scan 2026-12-09",date:"2026-12-09",url:"10.5281/zenodo.23318644",image:null}
   ,{id:"",name:"Zenodo: Regression dilution of design floods from bias-cor",domain:"scouting",D:1.3082,r2:0.9985,verdict:"D_GT_1",model_verdict:"S2_LOSES",delta_aicc:38.3400,best_alt:"S2_DUST",model_note:"S2 loses to S2_DUST (ΔAICc=38.34).",narrative:"D_eff=1.3082, R²=0.9985. D_eff=1.308 > 1 (эффективный параметр масштаба зонда). Интерференция: одномасштабная S2 недостаточна, S2_DUST поглощает перекрывающиеся процессы (ΔAICc=38.34). Не \"S2 ложна\" — обнаружена дополнительная структура.",source:"auto-scan 2026-12-09",date:"2026-12-09",url:"10.5281/zenodo.25009675",image:null}
+  ,{id:"",name:"Zenodo: Data supporting \"Hydrological connectivity regulat",domain:"scouting",D:1.3783,r2:0.9985,verdict:"D_GT_1",model_verdict:"S2_LOSES",delta_aicc:298.9700,best_alt:"S2_DUST",model_note:"S2 loses to S2_DUST (ΔAICc=298.97).",narrative:"D_eff=1.3783, R²=0.9985. D_eff=1.378 > 1 (эффективный параметр масштаба зонда). Интерференция: одномасштабная S2 недостаточна, S2_DUST поглощает перекрывающиеся процессы (ΔAICc=298.97). Не \"S2 ложна\" — обнаружена дополнительная структура.",source:"auto-scan 2026-12-10",date:"2026-12-10",url:"10.5281/zenodo.25072543",image:null}
+  ,{id:"",name:"Zenodo: Data supporting \"Hydrological connectivity regulat",domain:"scouting",D:1.3809,r2:0.9984,verdict:"D_GT_1",model_verdict:"S2_LOSES",delta_aicc:302.8100,best_alt:"S2_DUST",model_note:"S2 loses to S2_DUST (ΔAICc=302.81).",narrative:"D_eff=1.3809, R²=0.9984. D_eff=1.381 > 1 (эффективный параметр масштаба зонда). Интерференция: одномасштабная S2 недостаточна, S2_DUST поглощает перекрывающиеся процессы (ΔAICc=302.81). Не \"S2 ложна\" — обнаружена дополнительная структура.",source:"auto-scan 2026-12-10",date:"2026-12-10",url:"10.5281/zenodo.25072543",image:null}
+  ,{id:"",name:"Zenodo: Data supporting \"Hydrological connectivity regulat",domain:"scouting",D:1.5375,r2:0.8229,verdict:"D_GT_1",model_verdict:"S2_LOSES",delta_aicc:19.9900,best_alt:"GAUSS",model_note:"S2 loses to GAUSS (ΔAICc=19.99).",narrative:"D_eff=1.5375, R²=0.8229. D_eff=1.538 > 1 (эффективный параметр масштаба зонда). Интерференция: одномасштабная S2 недостаточна, GAUSS поглощает перекрывающиеся процессы (ΔAICc=19.99). Не \"S2 ложна\" — обнаружена дополнительная структура.",source:"auto-scan 2026-12-10",date:"2026-12-10",url:"10.5281/zenodo.25072543",image:null}
 
 ];
 
@@ -988,33 +991,33 @@ document.addEventListener('DOMContentLoaded', () => {
 // META-S2: Display canonical values from server-side computation
 // ═══════════════════════════════════════════════════════════════
 const META_S2_SNAPSHOT = {
-  "n": 361,
-  "d_mle": 1.6325,
-  "lam_mle": 1.4048,
+  "n": 364,
+  "d_mle": 1.6403,
+  "lam_mle": 1.4069,
   "ks_p": 0.0,
   "ks_p_lilliefors": 0.0002,
-  "ks_stat_obs": 0.1248,
+  "ks_stat_obs": 0.1257,
   "ks_boot_mean": 0.0328,
-  "ks_boot_95": 0.0467,
-  "d_direct": 2.0939,
-  "r2_direct": 0.9791,
-  "d_linear": 1.6268,
-  "r2_linear": 0.9687,
+  "ks_boot_95": 0.0469,
+  "d_direct": 2.1211,
+  "r2_direct": 0.9786,
+  "d_linear": 1.6317,
+  "r2_linear": 0.9681,
   "natural": 114,
-  "extraction": 247,
-  "mean": 1.2574,
-  "median": 1.2301,
-  "total": 405,
-  "compared": 389,
+  "extraction": 250,
+  "mean": 1.2589,
+  "median": 1.2377,
+  "total": 408,
+  "compared": 392,
   "noise": 9,
   "rejected": 0,
-  "ad_stat": 5.1333,
+  "ad_stat": 5.3536,
   "delta_aic_weibull": 0.0,
-  "delta_aic_gamma": 3.59,
-  "delta_aic_lognormal": 58.1,
-  "silverman_p": 0.705,
+  "delta_aic_gamma": 3.91,
+  "delta_aic_lognormal": 59.64,
+  "silverman_p": 0.755,
   "boot_lo": 1.06,
-  "boot_hi": 1.726,
+  "boot_hi": 1.735,
   "date": "2026-12-10"
 };
 

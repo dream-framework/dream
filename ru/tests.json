@@ -1,6 +1,6 @@
 {
-  "exported_at": "2026-12-10T03:21:20Z",
-  "total_tests": 405,
+  "exported_at": "2026-12-10T23:06:54Z",
+  "total_tests": 408,
   "fields": [
     "id",
     "name",
@@ -6310,6 +6310,54 @@
       "source": "auto-scan 2026-12-09",
       "date": "2026-12-09",
       "url": "10.5281/zenodo.25009675"
+    },
+    {
+      "id": "",
+      "name": "Zenodo: Data supporting \"Hydrological connectivity regulat",
+      "domain": "scouting",
+      "D": 1.3783,
+      "r2": 0.9985,
+      "verdict": "D_GT_1",
+      "model_verdict": "S2_LOSES",
+      "delta_aicc": 298.97,
+      "best_alt": "S2_DUST",
+      "model_note": "S2 loses to S2_DUST (ΔAICc=298.97).",
+      "narrative": "D_eff=1.3783, R²=0.9985. D_eff=1.378 > 1 (эффективный параметр масштаба зонда). Интерференция: одномасштабная S2 недостаточна, S2_DUST поглощает перекрывающиеся процессы (ΔAICc=298.97). Не \"S2 ложна\" — обнаружена дополнительная структура.",
+      "source": "auto-scan 2026-12-10",
+      "date": "2026-12-10",
+      "url": "10.5281/zenodo.25072543"
+    },
+    {
+      "id": "",
+      "name": "Zenodo: Data supporting \"Hydrological connectivity regulat",
+      "domain": "scouting",
+      "D": 1.3809,
+      "r2": 0.9984,
+      "verdict": "D_GT_1",
+      "model_verdict": "S2_LOSES",
+      "delta_aicc": 302.81,
+      "best_alt": "S2_DUST",
+      "model_note": "S2 loses to S2_DUST (ΔAICc=302.81).",
+      "narrative": "D_eff=1.3809, R²=0.9984. D_eff=1.381 > 1 (эффективный параметр масштаба зонда). Интерференция: одномасштабная S2 недостаточна, S2_DUST поглощает перекрывающиеся процессы (ΔAICc=302.81). Не \"S2 ложна\" — обнаружена дополнительная структура.",
+      "source": "auto-scan 2026-12-10",
+      "date": "2026-12-10",
+      "url": "10.5281/zenodo.25072543"
+    },
+    {
+      "id": "",
+      "name": "Zenodo: Data supporting \"Hydrological connectivity regulat",
+      "domain": "scouting",
+      "D": 1.5375,
+      "r2": 0.8229,
+      "verdict": "D_GT_1",
+      "model_verdict": "S2_LOSES",
+      "delta_aicc": 19.99,
+      "best_alt": "GAUSS",
+      "model_note": "S2 loses to GAUSS (ΔAICc=19.99).",
+      "narrative": "D_eff=1.5375, R²=0.8229. D_eff=1.538 > 1 (эффективный параметр масштаба зонда). Интерференция: одномасштабная S2 недостаточна, GAUSS поглощает перекрывающиеся процессы (ΔAICc=19.99). Не \"S2 ложна\" — обнаружена дополнительная структура.",
+      "source": "auto-scan 2026-12-10",
+      "date": "2026-12-10",
+      "url": "10.5281/zenodo.25072543"
     }
   ]
 }
