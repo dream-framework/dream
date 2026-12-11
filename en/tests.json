@@ -1,6 +1,6 @@
 {
-  "exported_at": "2026-12-10T23:06:54Z",
-  "total_tests": 408,
+  "exported_at": "2026-12-11T15:29:41Z",
+  "total_tests": 409,
   "fields": [
     "id",
     "name",
@@ -1245,14 +1245,14 @@
       "id": "",
       "name": "FRED VIXCLS (VIX Volatility Index) (ACF retention)",
       "domain": "financial",
-      "D": 0.5596,
+      "D": 0.5594,
       "r2": 0.9953,
       "verdict": "D_LT_1",
       "model_verdict": "S2_LOSES",
-      "delta_aicc": 371.96,
+      "delta_aicc": 372.43,
       "best_alt": "S2_DUST",
-      "model_note": "S2 loses to S2_DUST (ΔAICc=371.96). S2+dust fit: D1=0.9948, D2=0.7495, R²=0.9993, AICc=-2145.25. S2+dust does NOT beat S2_DUST — needs investigation.",
-      "narrative": "D_eff=0.5596, R²=0.9953. D_eff=0.560 < 1 (probe-scale effective parameter). Interference: single-scale S2 insufficient, S2_DUST absorbs overlapping processes (ΔAICc=371.96). Not \"S2 false\" — additional structure detected.",
+      "model_note": "S2 loses to S2_DUST (ΔAICc=372.43). S2+dust fit: D1=0.9949, D2=0.7492, R²=0.9993, AICc=-2144.80. S2+dust does NOT beat S2_DUST — needs investigation.",
+      "narrative": "D_eff=0.5594, R²=0.9953. D_eff=0.559 < 1 (probe-scale effective parameter). Interference: single-scale S2 insufficient, S2_DUST absorbs overlapping processes (ΔAICc=372.43). Not \"S2 false\" — additional structure detected.",
       "source": "auto-scan 2026-08-04",
       "date": "2026-08-04",
       "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=VIXCLS"
@@ -6358,6 +6358,22 @@
       "source": "auto-scan 2026-12-10",
       "date": "2026-12-10",
       "url": "10.5281/zenodo.25072543"
+    },
+    {
+      "id": "",
+      "name": "Zenodo: The data for \"The dark matter content of Milky Way",
+      "domain": "scouting",
+      "D": 1.0711,
+      "r2": 0.9996,
+      "verdict": "D_NEAR_1",
+      "model_verdict": "S2_LOSES",
+      "delta_aicc": 13.36,
+      "best_alt": "EXP",
+      "model_note": "S2 loses to EXP (ΔAICc=13.36).",
+      "narrative": "D_eff=1.0711, R²=0.9996. D_eff=1.071 ≈ 1 (probe-scale effective parameter). Interference: single-scale S2 insufficient, EXP absorbs overlapping processes (ΔAICc=13.36). Not \"S2 false\" — additional structure detected.",
+      "source": "auto-scan 2026-12-11",
+      "date": "2026-12-11",
+      "url": "10.5281/zenodo.25093415"
     }
   ]
 }

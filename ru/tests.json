@@ -1,6 +1,6 @@
 {
-  "exported_at": "2026-12-10T23:06:54Z",
-  "total_tests": 408,
+  "exported_at": "2026-12-11T15:29:41Z",
+  "total_tests": 409,
   "fields": [
     "id",
     "name",
@@ -6358,6 +6358,22 @@
       "source": "auto-scan 2026-12-10",
       "date": "2026-12-10",
       "url": "10.5281/zenodo.25072543"
+    },
+    {
+      "id": "",
+      "name": "Zenodo: The data for \"The dark matter content of Milky Way",
+      "domain": "scouting",
+      "D": 1.0711,
+      "r2": 0.9996,
+      "verdict": "D_NEAR_1",
+      "model_verdict": "S2_LOSES",
+      "delta_aicc": 13.36,
+      "best_alt": "EXP",
+      "model_note": "S2 loses to EXP (ΔAICc=13.36).",
+      "narrative": "D_eff=1.0711, R²=0.9996. D_eff=1.071 ≈ 1 (эффективный параметр масштаба зонда). Интерференция: одномасштабная S2 недостаточна, EXP поглощает перекрывающиеся процессы (ΔAICc=13.36). Не \"S2 ложна\" — обнаружена дополнительная структура.",
+      "source": "auto-scan 2026-12-11",
+      "date": "2026-12-11",
+      "url": "10.5281/zenodo.25093415"
     }
   ]
 }
