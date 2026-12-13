@@ -1,6 +1,6 @@
 {
-  "exported_at": "2026-12-12T09:52:05Z",
-  "total_tests": 409,
+  "exported_at": "2026-12-13T04:46:45Z",
+  "total_tests": 413,
   "fields": [
     "id",
     "name",
@@ -6374,6 +6374,70 @@
       "source": "auto-scan 2026-12-11",
       "date": "2026-12-11",
       "url": "10.5281/zenodo.25093415"
+    },
+    {
+      "id": "",
+      "name": "Zenodo: Processed whole-blood expression data and labels f",
+      "domain": "scouting",
+      "D": 0.3508,
+      "r2": 0.9205,
+      "verdict": "D_LT_1",
+      "model_verdict": "S2_WINS",
+      "delta_aicc": -6.1,
+      "best_alt": "S2_DUST",
+      "model_note": "S2 beats S2_DUST (ΔAICc=-6.1).",
+      "narrative": "D_eff=0.3508, R²=0.9205. D_eff=0.351 < 1 (эффективный параметр масштаба зонда). Одномасштабная S2 адекватна (превосходит S2_DUST, ΔAICc=-6.10).",
+      "source": "auto-scan 2026-12-13",
+      "date": "2026-12-13",
+      "url": "10.5281/zenodo.25142307"
+    },
+    {
+      "id": "",
+      "name": "Zenodo: Processed whole-blood expression data and labels f",
+      "domain": "scouting",
+      "D": 1.4935,
+      "r2": 0.9908,
+      "verdict": "D_GT_1",
+      "model_verdict": "S2_LOSES",
+      "delta_aicc": 553.46,
+      "best_alt": "S2_DUST",
+      "model_note": "S2 loses to S2_DUST (ΔAICc=553.46).",
+      "narrative": "D_eff=1.4935, R²=0.9908. D_eff=1.494 > 1 (эффективный параметр масштаба зонда). Интерференция: одномасштабная S2 недостаточна, S2_DUST поглощает перекрывающиеся процессы (ΔAICc=553.46). Не \"S2 ложна\" — обнаружена дополнительная структура.",
+      "source": "auto-scan 2026-12-13",
+      "date": "2026-12-13",
+      "url": "10.5281/zenodo.25142307"
+    },
+    {
+      "id": "",
+      "name": "Zenodo: Processed whole-blood expression data and labels f",
+      "domain": "scouting",
+      "D": 1.5147,
+      "r2": 0.9909,
+      "verdict": "D_GT_1",
+      "model_verdict": "S2_LOSES",
+      "delta_aicc": 569.29,
+      "best_alt": "S2_DUST",
+      "model_note": "S2 loses to S2_DUST (ΔAICc=569.29).",
+      "narrative": "D_eff=1.5147, R²=0.9909. D_eff=1.515 > 1 (эффективный параметр масштаба зонда). Интерференция: одномасштабная S2 недостаточна, S2_DUST поглощает перекрывающиеся процессы (ΔAICc=569.29). Не \"S2 ложна\" — обнаружена дополнительная структура.",
+      "source": "auto-scan 2026-12-13",
+      "date": "2026-12-13",
+      "url": "10.5281/zenodo.25142307"
+    },
+    {
+      "id": "",
+      "name": "Zenodo: Processed whole-blood expression data and labels f",
+      "domain": "scouting",
+      "D": 3.0365,
+      "r2": 0.772,
+      "verdict": "D_GT_1",
+      "model_verdict": "S2_LOSES",
+      "delta_aicc": 2.63,
+      "best_alt": "EXP",
+      "model_note": "S2 loses to EXP (ΔAICc=2.63).",
+      "narrative": "D_eff=3.0365, R²=0.7720. D_eff=3.037 > 1 (эффективный параметр масштаба зонда). Интерференция: одномасштабная S2 недостаточна, EXP поглощает перекрывающиеся процессы (ΔAICc=2.63). Не \"S2 ложна\" — обнаружена дополнительная структура.",
+      "source": "auto-scan 2026-12-13",
+      "date": "2026-12-13",
+      "url": "10.5281/zenodo.25142307"
     }
   ]
 }
