@@ -1,6 +1,6 @@
 {
-  "exported_at": "2026-12-13T22:03:02Z",
-  "total_tests": 413,
+  "exported_at": "2026-12-14T14:31:31Z",
+  "total_tests": 414,
   "fields": [
     "id",
     "name",
@@ -6438,6 +6438,22 @@
       "source": "auto-scan 2026-12-13",
       "date": "2026-12-13",
       "url": "10.5281/zenodo.25142307"
+    },
+    {
+      "id": "",
+      "name": "Zenodo: Oprocentowanie lokat i kont oszczędnościowych w ba",
+      "domain": "scouting",
+      "D": 2.8394,
+      "r2": 0.6913,
+      "verdict": "D_GT_1",
+      "model_verdict": "S2_LOSES",
+      "delta_aicc": 2.06,
+      "best_alt": "GAUSS",
+      "model_note": "S2 loses to GAUSS (ΔAICc=2.06).",
+      "narrative": "D_eff=2.8394, R²=0.6913. D_eff=2.839 > 1 (эффективный параметр масштаба зонда). Интерференция: одномасштабная S2 недостаточна, GAUSS поглощает перекрывающиеся процессы (ΔAICc=2.06). Не \"S2 ложна\" — обнаружена дополнительная структура.",
+      "source": "auto-scan 2026-12-14",
+      "date": "2026-12-14",
+      "url": "10.5281/zenodo.25196916"
     }
   ]
 }
