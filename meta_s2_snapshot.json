@@ -46,7 +46,7 @@
   "delta_aic_lognormal": 61.03,
   "delta_aic_exponential": 113.68,
   "delta_bic": -78.92,
-  "gmm_mean_1": 2.467,
+  "gmm_mean_1": 2.468,
   "gmm_mean_2": 1.071,
   "gmm_weight_1": 13.2,
   "gmm_weight_2": 86.8,
