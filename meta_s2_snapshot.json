@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-19",
+  "date": "2026-12-20",
   "n": 375,
   "n_total": 419,
   "n_censored": 21,
@@ -7,7 +7,7 @@
   "n_compared": 403,
   "n_noise": 9,
   "n_rejected": 0,
-  "mean": 1.2563,
+  "mean": 1.2562,
   "median": 1.2376,
   "std": 0.8011,
   "geom_mean": 0.988,
