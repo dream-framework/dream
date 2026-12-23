@@ -1,6 +1,6 @@
 {
-  "exported_at": "2026-12-23T06:19:42Z",
-  "total_tests": 426,
+  "exported_at": "2026-12-23T14:06:34Z",
+  "total_tests": 427,
   "fields": [
     "id",
     "name",
@@ -6646,6 +6646,22 @@
       "source": "auto-scan 2026-12-23",
       "date": "2026-12-23",
       "url": "10.5281/zenodo.25512984"
+    },
+    {
+      "id": "",
+      "name": "Zenodo: From the Andaman Basin to the Golden Lane: KrakaWi",
+      "domain": "scouting",
+      "D": 1.8615,
+      "r2": 0.9716,
+      "verdict": "D_GT_1",
+      "model_verdict": "S2_LOSES",
+      "delta_aicc": 2.43,
+      "best_alt": "S2_DUST",
+      "model_note": "S2 loses to S2_DUST (ΔAICc=2.43).",
+      "narrative": "D_eff=1.8615, R²=0.9716. D_eff=1.861 > 1 (эффективный параметр масштаба зонда). Интерференция: одномасштабная S2 недостаточна, S2_DUST поглощает перекрывающиеся процессы (ΔAICc=2.43). Не \"S2 ложна\" — обнаружена дополнительная структура.",
+      "source": "auto-scan 2026-12-23",
+      "date": "2026-12-23",
+      "url": "10.5281/zenodo.25568860"
     }
   ]
 }
