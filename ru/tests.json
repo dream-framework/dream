@@ -1,6 +1,6 @@
 {
-  "exported_at": "2026-12-22T23:21:27Z",
-  "total_tests": 425,
+  "exported_at": "2026-12-23T06:19:42Z",
+  "total_tests": 426,
   "fields": [
     "id",
     "name",
@@ -1923,7 +1923,7 @@
       "model_verdict": "S2_LOSES",
       "delta_aicc": 17.03,
       "best_alt": "BIEXP",
-      "model_note": "S2 loses to BIEXP (ΔAICc=17.03). S2+dust fit: D1=0.6438, D2=7.246, R²=0.4930, AICc=-979.08. S2+dust does NOT beat BIEXP — needs investigation.",
+      "model_note": "S2 loses to BIEXP (ΔAICc=17.03). S2+dust fit: D1=0.6438, D2=7.225, R²=0.4930, AICc=-979.08. S2+dust does NOT beat BIEXP — needs investigation.",
       "narrative": "D_eff=0.1861, R²=0.4325. D_eff=0.186 < 1 (эффективный параметр масштаба зонда). Интерференция: одномасштабная S2 недостаточна, BIEXP поглощает перекрывающиеся процессы (ΔAICc=17.03). Не \"S2 ложна\" — обнаружена дополнительная структура.",
       "source": "auto-scan 2026-08-04",
       "date": "2026-08-04",
@@ -6630,6 +6630,22 @@
       "source": "auto-scan 2026-12-22",
       "date": "2026-12-22",
       "url": "10.5281/zenodo.25507381"
+    },
+    {
+      "id": "",
+      "name": "Zenodo: Data Library: Tracking Induced Travel from Highway",
+      "domain": "scouting",
+      "D": 1.3145,
+      "r2": 0.9984,
+      "verdict": "D_GT_1",
+      "model_verdict": "S2_LOSES",
+      "delta_aicc": 46.38,
+      "best_alt": "S2_DUST",
+      "model_note": "S2 loses to S2_DUST (ΔAICc=46.38).",
+      "narrative": "D_eff=1.3145, R²=0.9984. D_eff=1.315 > 1 (эффективный параметр масштаба зонда). Интерференция: одномасштабная S2 недостаточна, S2_DUST поглощает перекрывающиеся процессы (ΔAICc=46.38). Не \"S2 ложна\" — обнаружена дополнительная структура.",
+      "source": "auto-scan 2026-12-23",
+      "date": "2026-12-23",
+      "url": "10.5281/zenodo.25512984"
     }
   ]
 }
