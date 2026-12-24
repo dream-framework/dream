@@ -1,6 +1,6 @@
 {
-  "exported_at": "2026-12-23T23:22:26Z",
-  "total_tests": 427,
+  "exported_at": "2026-12-24T06:25:33Z",
+  "total_tests": 428,
   "fields": [
     "id",
     "name",
@@ -6662,6 +6662,22 @@
       "source": "auto-scan 2026-12-23",
       "date": "2026-12-23",
       "url": "10.5281/zenodo.25568860"
+    },
+    {
+      "id": "",
+      "name": "Zenodo: Re-query plan and sample for: Automated registry–p",
+      "domain": "scouting",
+      "D": 0.3197,
+      "r2": 0.807,
+      "verdict": "D_LT_1",
+      "model_verdict": "S2_LOSES",
+      "delta_aicc": 87.23,
+      "best_alt": "S2_DUST",
+      "model_note": "S2 loses to S2_DUST (ΔAICc=87.23).",
+      "narrative": "D_eff=0.3197, R²=0.8070. D_eff=0.320 < 1 (эффективный параметр масштаба зонда). Интерференция: одномасштабная S2 недостаточна, S2_DUST поглощает перекрывающиеся процессы (ΔAICc=87.23). Не \"S2 ложна\" — обнаружена дополнительная структура.",
+      "source": "auto-scan 2026-12-24",
+      "date": "2026-12-24",
+      "url": "10.5281/zenodo.25590508"
     }
   ]
 }
