@@ -1,6 +1,6 @@
 {
-  "exported_at": "2026-12-24T23:09:28Z",
-  "total_tests": 428,
+  "exported_at": "2026-12-25T06:24:42Z",
+  "total_tests": 431,
   "fields": [
     "id",
     "name",
@@ -6678,6 +6678,54 @@
       "source": "auto-scan 2026-12-24",
       "date": "2026-12-24",
       "url": "10.5281/zenodo.25590508"
+    },
+    {
+      "id": "",
+      "name": "Zenodo: Alternating Nucleon Model Predictions of SRC Scali",
+      "domain": "scouting",
+      "D": 1.3082,
+      "r2": 0.9986,
+      "verdict": "D_GT_1",
+      "model_verdict": "S2_LOSES",
+      "delta_aicc": 88.6,
+      "best_alt": "S2_DUST",
+      "model_note": "S2 loses to S2_DUST (ΔAICc=88.6).",
+      "narrative": "D_eff=1.3082, R²=0.9986. D_eff=1.308 > 1 (эффективный параметр масштаба зонда). Интерференция: одномасштабная S2 недостаточна, S2_DUST поглощает перекрывающиеся процессы (ΔAICc=88.60). Не \"S2 ложна\" — обнаружена дополнительная структура.",
+      "source": "auto-scan 2026-12-25",
+      "date": "2026-12-25",
+      "url": "10.5281/zenodo.25617236"
+    },
+    {
+      "id": "",
+      "name": "Zenodo: Alternating Nucleon Model Predictions of SRC Scali",
+      "domain": "scouting",
+      "D": 0.9385,
+      "r2": 1.0,
+      "verdict": "D_NEAR_1",
+      "model_verdict": "S2_LOSES",
+      "delta_aicc": 231.29,
+      "best_alt": "S2_DUST",
+      "model_note": "S2 loses to S2_DUST (ΔAICc=231.29).",
+      "narrative": "D_eff=0.9385, R²=1.0000. D_eff=0.939 ≈ 1 (эффективный параметр масштаба зонда). Интерференция: одномасштабная S2 недостаточна, S2_DUST поглощает перекрывающиеся процессы (ΔAICc=231.29). Не \"S2 ложна\" — обнаружена дополнительная структура.",
+      "source": "auto-scan 2026-12-25",
+      "date": "2026-12-25",
+      "url": "10.5281/zenodo.25617236"
+    },
+    {
+      "id": "",
+      "name": "Zenodo: J062303.0+135225: a red dwarf that faded by 89% in",
+      "domain": "scouting",
+      "D": 0.9537,
+      "r2": 0.9987,
+      "verdict": "D_NEAR_1",
+      "model_verdict": "S2_LOSES",
+      "delta_aicc": 775.18,
+      "best_alt": "S2_DUST",
+      "model_note": "S2 loses to S2_DUST (ΔAICc=775.18).",
+      "narrative": "D_eff=0.9537, R²=0.9987. D_eff=0.954 ≈ 1 (эффективный параметр масштаба зонда). Интерференция: одномасштабная S2 недостаточна, S2_DUST поглощает перекрывающиеся процессы (ΔAICc=775.18). Не \"S2 ложна\" — обнаружена дополнительная структура.",
+      "source": "auto-scan 2026-12-25",
+      "date": "2026-12-25",
+      "url": "10.5281/zenodo.25621947"
     }
   ]
 }
