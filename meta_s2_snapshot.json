@@ -44,7 +44,7 @@
   "delta_aic_weibull": 0.0,
   "delta_aic_gamma": 3.72,
   "delta_aic_lognormal": 60.98,
-  "delta_aic_exponential": 117.81,
+  "delta_aic_exponential": 117.8,
   "delta_bic": -87.65,
   "gmm_mean_1": 1.073,
   "gmm_mean_2": 2.557,
